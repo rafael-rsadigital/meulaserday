@@ -450,10 +450,10 @@ export const clinicas: Clinica[] = [
     },
     formacao: 'Esteticista · Fisioterapia em formação',
     equipamento: null,
-    modelo: 'consultar',
-    cardMeta: 'Data: consultar no WhatsApp',
+    modelo: 'data-marcada',
+    cardMeta: 'Próxima data: quarta-feira, 30 de dezembro de 2026',
     resumoCard:
-      'Depilação a laser no Jardim Helena Maria, em Guarujá. Data, áreas e valores pelo WhatsApp.',
+      'Depilação a laser no Jardim Helena Maria, em Guarujá. Áreas e valores pelo WhatsApp.',
     servicos: [
       'Depilação a laser',
       'Estética facial e corporal',
@@ -477,16 +477,17 @@ export const clinicas: Clinica[] = [
     ],
     sobre: [
       'Joana é esteticista e está cursando Fisioterapia. Atende no Jardim Helena Maria, no Guarujá, com estética facial e corporal e pós-operatório especializado.',
-      'No Instagram dela, @joannaestetica, ela divulga depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. Data do laser, áreas e valores ela passa no WhatsApp.',
+      'No Instagram dela, @joannaestetica, ela divulga depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. O próximo Laser Day é na quarta-feira, 30 de dezembro de 2026. Áreas e valores ela passa no WhatsApp.',
     ],
-    proximaData: null,
+    proximaData: 'quarta-feira, 30 de dezembro de 2026',
+    proximaDataISO: '2026-12-30',
     areas: null,
     valores: null,
     mapaEmbedUrl:
       'https://www.google.com/maps?q=Av.%20Ademar%20de%20Barros%2C%202131%2C%20Jardim%20Helena%20Maria%2C%20Guaruj%C3%A1%20-%20SP%2C%2011430-003&output=embed',
     titulo: 'Depilação a Laser no Guarujá (Jardim Helena Maria) | Joana Esteticista',
     descricao:
-      'Depilação a laser no Jardim Helena Maria, Guarujá, com Joana Esteticista. Consulte data, áreas e valores no WhatsApp (13) 99767-6727.',
+      'Depilação a laser no Jardim Helena Maria, Guarujá, com Joana Esteticista. Próximo Laser Day: 30 de dezembro de 2026. Áreas e valores no WhatsApp.',
     faq: [
       {
         pergunta: 'Onde fica o atendimento?',
@@ -496,7 +497,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Quando é o próximo Laser Day?',
         resposta:
-          'Quem confirma a data é a Joana, no WhatsApp (13) 99767-6727. Pergunte também áreas e valores antes de agendar.',
+          'O próximo é na quarta-feira, 30 de dezembro de 2026, com horário agendado. Garanta o seu pelo WhatsApp (13) 99767-6727.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser?',
@@ -531,7 +532,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Como agendar no Guarujá?',
         resposta:
-          'Chame no WhatsApp (13) 99767-6727 e diga que veio pelo Meu Laser Day. Ela confirma data, áreas e valores.',
+          'Chame no WhatsApp (13) 99767-6727 e diga que veio pelo Meu Laser Day. Ela confirma horário, áreas e valores.',
       },
     ],
   },

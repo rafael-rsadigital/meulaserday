@@ -274,7 +274,9 @@ const schema = {
               ? c.modelo === 'equipamento-proprio'
                 ? `${c.equipamento}, próprio da clínica`
                 : `${c.equipamento}, no Laser Day`
-              : 'Data e valores no WhatsApp'}
+              : c.proximaData
+                ? `Próxima data: ${c.proximaData}`
+                : 'Data e valores no WhatsApp'}
           </span>
         </div>
         <div class="trust-item">
@@ -303,11 +305,19 @@ const schema = {
       <div class="steps">
         <article class="step">
           <span class="step-number">1</span>
-          <h3>{c.modelo === 'equipamento-proprio' ? 'Escolha o horário' : 'Pergunte a data'}</h3>
+          <h3>
+            {c.modelo === 'equipamento-proprio'
+              ? 'Escolha o horário'
+              : c.proximaData
+                ? 'Reserve seu horário'
+                : 'Pergunte a data'}
+          </h3>
           <p>
             {c.modelo === 'equipamento-proprio'
               ? 'Chame no WhatsApp, confirme áreas e valores e combine o horário.'
-              : 'Chame no WhatsApp e confirme a próxima data, as áreas e os valores.'}
+              : c.proximaData
+                ? `Chame no WhatsApp e garanta seu horário no Laser Day de ${c.proximaData}.`
+                : 'Chame no WhatsApp e confirme a próxima data, as áreas e os valores.'}
           </p>
         </article>
         <article class="step">
@@ -544,11 +554,19 @@ const schema = {
     <div class="wrap">
       <div class="final-cta">
         <p class="eyebrow" style="color:#e3c3d3">{c.bairro} · {c.cidade}</p>
-        <h2>{c.modelo === 'equipamento-proprio' ? 'Quer agendar? Chame no WhatsApp.' : 'Próxima data? Pergunte no WhatsApp.'}</h2>
+        <h2>
+          {c.modelo === 'equipamento-proprio'
+            ? 'Quer agendar? Chame no WhatsApp.'
+            : c.proximaData
+              ? 'Garanta seu horário no WhatsApp.'
+              : 'Próxima data? Pergunte no WhatsApp.'}
+        </h2>
         <p>
           {c.modelo === 'equipamento-proprio'
             ? `Chame a ${c.profissional}, diga que veio pelo Meu Laser Day e combine horário, áreas e valores.`
-            : `Chame a ${c.nome}, diga que veio pelo Meu Laser Day e pergunte a data, as áreas e os valores.`}
+            : c.proximaData
+              ? `O próximo Laser Day é ${c.proximaData}. Chame a ${c.nome}, diga que veio pelo Meu Laser Day e confirme horário, áreas e valores.`
+              : `Chame a ${c.nome}, diga que veio pelo Meu Laser Day e pergunte a data, as áreas e os valores.`}
         </p>
         <div class="result-actions">
           <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">

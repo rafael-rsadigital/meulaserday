@@ -20,6 +20,14 @@ const dadosBusca = clinicas.map((c) => ({
   urlCidade: urlCidade(c.cidadeSlug),
   whats: whatsappClinica(c),
 }));
+// Agenda da home: Laser Days com data, em ordem, e quem tem equipamento próprio.
+const agenda = [...clinicas].sort((a, b) =>
+  (a.proximaDataISO ?? '9999-12-31').localeCompare(b.proximaDataISO ?? '9999-12-31'),
+);
+const dataCurta = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
+const diaSemana = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -64,18 +72,41 @@ const schema = {
           {cidades.map((cidade) => <a class="chip" href={urlCidade(cidade.slug)}>{cidade.nome} – {cidade.estado}</a>)}
         </div>
         <div class="search-result" id="busca-home-resultado" aria-live="polite"></div>
-        {
-          clinicas
-            .filter((c) => c.proximaData)
-            .slice(0, 1)
-            .map((c) => (
-              <p class="next-date">
-                <span>Próximo Laser Day</span>
-                {c.cidade} · {c.proximaData} · {c.nome}{' '}
-                <a href={urlClinica(c)}>Ver clínica →</a>
-              </p>
-            ))
-        }
+        <div class="agenda">
+          <p class="agenda-head">Próximas datas</p>
+          <ul class="agenda-list">
+            {
+              agenda.map((c) => (
+                <li>
+                  <div class="agenda-when">
+                    {c.proximaDataISO ? (
+                      <>
+                        <strong>{dataCurta(c.proximaDataISO)}</strong>
+                        <span>
+                          {diaSemana(c.proximaDataISO)} · {c.cidade}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <strong>Datas flexíveis</strong>
+                        <span>equipamento próprio · {c.cidade}</span>
+                      </>
+                    )}
+                  </div>
+                  <div class="agenda-who">
+                    <a href={urlClinica(c)}>{c.nome}</a>
+                    <span>
+                      {c.bairro}, {c.cidade} – {c.estado}
+                    </span>
+                  </div>
+                  <a class="agenda-link" href={urlClinica(c)}>
+                    Ver clínica →
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
       <div class="guide-panel" aria-label="Como funciona">
         <div class="guide-panel-head">

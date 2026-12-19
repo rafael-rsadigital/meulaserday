@@ -98,15 +98,26 @@ button.chip:hover { color: var(--plum-deep); text-decoration-color: var(--plum);
 .toc-line a { color: var(--plum); text-underline-offset: 3px; text-decoration-color: #d8bcc9; }
 .service-list { color: var(--ink); font-weight: 600; font-size: 16px; line-height: 1.9; margin-top: 14px; }
 .clinic-card-meta { color: var(--plum); font-size: 14px; font-weight: 700; margin: 0 0 8px; }
-.next-date {
-  margin-top: 26px; padding-top: 16px; border-top: 1px solid #ddc3d2;
-  font-size: 15px; color: var(--ink); max-width: 620px; line-height: 1.7;
+/* Agenda da home: próximas datas e disponibilidade, em lista de filetes */
+.agenda { margin-top: 30px; max-width: 640px; }
+.agenda-head {
+  font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  color: var(--plum); margin: 0 0 4px;
 }
-.next-date span {
-  display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.6px;
-  text-transform: uppercase; color: var(--plum); margin-bottom: 2px;
+.agenda-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.agenda-list li {
+  display: grid; grid-template-columns: 168px 1fr auto; gap: 6px 18px; align-items: baseline;
+  padding: 13px 0; border-bottom: 1px solid #ddc3d2;
 }
-.next-date a { font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+.agenda-when strong { display: block; font-size: 17px; line-height: 1.25; }
+.agenda-when span, .agenda-who span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.agenda-who a { font-weight: 700; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.agenda-who a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.agenda-link { font-weight: 700; font-size: 14.5px; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .agenda-list li { grid-template-columns: 128px 1fr; }
+  .agenda-link { grid-column: 2; }
+}
 
 /* Hero / busca */
 .hero { padding: 56px 0 64px; background: linear-gradient(180deg, #f7edf1 0%, var(--paper) 100%); }
