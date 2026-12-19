@@ -49,7 +49,7 @@ export interface Clinica {
    */
   formatoPagina: 'onepage' | 'perfil-guia';
   /** Logotipo oficial da clínica, quando houver arquivo com qualidade. */
-  logo?: { src: string; alt: string; largura: number; altura: number };
+  logo?: { src: string; alt: string; largura: number; altura: number; fundo?: string };
   /** Identidade visual da LP da profissional. */
   tema: TemaClinica;
   /** Subtítulo fixo da LP: benefício, bairro/cidade e diferencial, sem data. */
@@ -559,7 +559,7 @@ export const clinicas: Clinica[] = [
     subtitulo:
       'Estética facial e corporal no Jardim Helena Maria, no Guarujá: depilação a laser, pós-operatório especializado, limpeza de pele, microagulhamento, ultrassom estético e massagem, sempre com horário agendado e atendimento próximo.',
     diferenciais: ['Atendimento com horário agendado', 'Estética facial e corporal', 'Jardim Helena Maria, Guarujá'],
-    sobreTitulo: 'Sobre a Joana',
+    sobreTitulo: 'Sobre a Joanna',
     sessaoIntro:
       'Meu Laser Day é o dia que reservo para os atendimentos de depilação a laser aqui no Jardim Helena Maria. Você agenda seu horário, passa pela avaliação da pele antes de começar e recebe as orientações de preparo e cuidados depois da sessão.',
     sessaoPassos: [
@@ -577,8 +577,16 @@ export const clinicas: Clinica[] = [
       'Para saber qual procedimento é indicado para o seu caso, agende uma avaliação pelo WhatsApp.',
     ],
     slug: 'joannaestetica',
-    nome: 'Joana Esteticista',
-    profissional: 'Joana',
+    logo: {
+      src: '/assets/images/clinicas/joannaestetica/logo-joanna-estetica.jpg',
+      alt: 'Joanna Estética & Saúde',
+      largura: 591,
+      altura: 620,
+      fundo: '#faf7ee',
+    },
+    nome: 'Joanna Estética & Saúde',
+    nomeAnterior: 'Joana Esteticista',
+    profissional: 'Joanna',
     cidade: 'Guarujá',
     cidadeSlug: 'guaruja',
     estado: 'SP',
@@ -590,15 +598,15 @@ export const clinicas: Clinica[] = [
     instagram: '@joannaestetica',
     instagramUrl: 'https://www.instagram.com/joannaestetica/',
     foto: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
-    fotoAlt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
+    fotoAlt: 'Joanna, esteticista no Jardim Helena Maria, Guarujá',
     fotoLargura: 150,
     fotoAltura: 150,
     fotoDestaque: {
       src: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
-      alt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
+      alt: 'Joanna, esteticista no Jardim Helena Maria, Guarujá',
       largura: 150,
       altura: 150,
-      legenda: 'Joana.',
+      legenda: 'Joanna.',
       instagramUrl: 'https://www.instagram.com/joannaestetica/',
     },
     formacao: 'Esteticista · Fisioterapia em formação',
@@ -625,14 +633,14 @@ export const clinicas: Clinica[] = [
         titulo: 'Depilação a laser',
         descricao: 'Um pouco de como é o atendimento de depilação a laser.',
         poster: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
-        posterAlt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
+        posterAlt: 'Joanna, esteticista no Jardim Helena Maria, Guarujá',
         posterLargura: 150,
         posterAltura: 150,
         instagramUrl: 'https://www.instagram.com/reel/C-I3w2Pv74m/',
       },
     ],
     sobre: [
-      'A Joana Esteticista é uma clínica de estética no bairro Jardim Helena Maria, no Guarujá. Os atendimentos incluem depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, com horário agendado.',
+      'A Joanna Estética & Saúde é uma clínica de estética no bairro Jardim Helena Maria, no Guarujá. Os atendimentos incluem depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, com horário agendado.',
       'Na depilação a laser, a avaliação da pele é necessária antes da sessão para determinar os parâmetros adequados para cada área e tipo de pele.',
     ],
     proximaData: 'quarta-feira, 30 de dezembro de 2026',
@@ -641,9 +649,9 @@ export const clinicas: Clinica[] = [
     valores: null,
     mapaEmbedUrl:
       'https://www.google.com/maps?q=Av.%20Ademar%20de%20Barros%2C%202131%2C%20Jardim%20Helena%20Maria%2C%20Guaruj%C3%A1%20-%20SP%2C%2011430-003&output=embed',
-    titulo: 'Joana Esteticista | Depilação a laser no Jardim Helena Maria, Guarujá',
+    titulo: 'Joanna Estética & Saúde | Depilação a laser no Jardim Helena Maria, Guarujá',
     descricao:
-      'Joana Esteticista, no Jardim Helena Maria, Guarujá: depilação a laser, estética facial e corporal e pós-operatório especializado, com horário agendado. Áreas e valores no WhatsApp.',
+      'Joanna Estética & Saúde, no Jardim Helena Maria, Guarujá: depilação a laser, estética facial e corporal e pós-operatório especializado, com horário agendado. Áreas e valores no WhatsApp.',
     faq: [
       {
         pergunta: 'Onde fica o atendimento?',

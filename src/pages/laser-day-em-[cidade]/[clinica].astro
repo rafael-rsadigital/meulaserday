@@ -257,7 +257,7 @@ const schema = {
   style={`--lp:${c.tema.primaria};--lp-escura:${c.tema.primariaEscura};--lp-sec:${c.tema.secundaria};--lp-fundo:${c.tema.fundo};--lp-fundo-alt:${c.tema.fundoAlt}`}
 >
   {onepage && (
-    <header class="op-header">
+    <header class="op-header" style={c.logo?.fundo ? `background:${c.logo.fundo}` : undefined}>
       <a class="op-brand" href="#inicio" aria-label={`${c.nome} — início`}>
         {c.logo ? (
           <img
