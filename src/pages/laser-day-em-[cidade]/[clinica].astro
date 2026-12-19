@@ -24,8 +24,10 @@ const prepCidade = c.cidadeSlug === 'guaruja' ? 'no' : 'em';
 const laserDayCidade = `Laser Day ${prepCidade} ${c.cidade}`;
 const prepBairro = c.bairro === 'Enseada' ? 'na' : 'no';
 const tituloH1 = c.h1 ?? `${c.nome} ${prepBairro} ${c.bairro}, ${c.cidade}`;
-const [h1Marca, ...h1Resto] = tituloH1.split(', ');
-const h1Complemento = h1Resto.join(', ');
+// Cores intercaladas como no padrão original: só cidade e bairro em itálico
+// na cor da identidade, o restante do H1 em tom escuro.
+const h1Destaques = c.h1 ? [c.cidade, c.bairro] : [c.bairro];
+const h1Partes = tituloH1.split(new RegExp(`(${h1Destaques.join('|')})`));
 const whats = whatsappClinica(c);
 const storyItems = c.galeria.length
   ? c.galeria
@@ -312,7 +314,7 @@ const schema = {
           {!onepage && (
             <p class="eyebrow lp-eyebrow">{c.profissional} · {c.bairro}, {c.cidade} – {c.estado}</p>
           )}
-          <h1>{h1Complemento ? <>{h1Marca}, <em>{h1Complemento}</em></> : <>{c.nome} {prepBairro} <em>{c.bairro}</em>, {c.cidade}</>}</h1>
+          <h1>{h1Partes.map((parte) => (h1Destaques.includes(parte) ? <em>{parte}</em> : parte))}</h1>
           <p class="lead lp-lead">{c.subtitulo}</p>
           {!onepage && <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>}
 
