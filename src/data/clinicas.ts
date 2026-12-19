@@ -33,7 +33,31 @@ export interface VideoClinica {
   instagramUrl: string;
 }
 
+export interface TemaClinica {
+  primaria: string;
+  primariaEscura: string;
+  secundaria: string;
+  fundo: string;
+  fundoAlt: string;
+}
+
 export interface Clinica {
+  /** Identidade visual da LP da profissional. */
+  tema: TemaClinica;
+  /** Subtítulo fixo da LP: benefício, bairro/cidade e diferencial, sem data. */
+  subtitulo: string;
+  /** Diferenciais reais, em linha curta abaixo do subtítulo. */
+  diferenciais: string[];
+  /** Texto rico de abertura da seção sobre a profissional. */
+  sobreTitulo: string;
+  /** Como a sessão acontece, em texto próprio da profissional. */
+  sessaoIntro: string;
+  sessaoPassos: { titulo: string; texto: string }[];
+  /** Tecnologia/equipamento ou, sem aparelho confirmado, a avaliação. */
+  tecnologiaTitulo: string;
+  tecnologiaTexto: string[];
+  /** Para quem é o atendimento e como os outros serviços entram. */
+  atendimentoTexto: string[];
   /** Slug da landing page: /laser-day-em-<cidadeSlug>/<slug>/ */
   slug: string;
   nome: string;
@@ -100,6 +124,27 @@ export interface Clinica {
 
 export const clinicas: Clinica[] = [
   {
+    tema: { primaria: '#b84a12', primariaEscura: '#7c2d0e', secundaria: '#c98a1b', fundo: '#fff4e8', fundoAlt: '#fde8d7' },
+    subtitulo:
+      'Depilação a laser no Campo Grande com avaliação individual da pele e tecnologia Ácrus da HTM, para tratar os pelos com o acompanhamento de quem também cuida da sua pele em outros procedimentos.',
+    diferenciais: ['Avaliação da pele antes da sessão', 'Ácrus, da HTM', 'Campo Grande, Santos'],
+    sobreTitulo: 'Cuidado com a pele, do laser ao pós-sessão',
+    sessaoIntro:
+      'Meu Laser Day é o dia que reservo para concentrar os atendimentos de depilação a laser aqui no Campo Grande. Você chega com horário marcado, eu avalio sua pele e a área que quer tratar e só então ajusto o aparelho. Nada de sessão igual para todo mundo: fototipo, espessura do pelo e histórico da sua pele entram na decisão.',
+    sessaoPassos: [
+      { titulo: 'Você reserva seu horário', texto: 'Me chama no WhatsApp, me conta a área que quer tratar e eu confirmo disponibilidade, valores e as orientações de preparo para o seu caso.' },
+      { titulo: 'Eu avalio sua pele', texto: 'Antes da primeira sessão, olho pele, pelos e região. É essa avaliação que define se o laser é indicado para você e com quais parâmetros.' },
+      { titulo: 'Sessão e acompanhamento', texto: 'Você faz a sessão no horário marcado e sai com as orientações de cuidado. Nas sessões seguintes, acompanho como sua pele respondeu e ajusto o que for preciso.' },
+    ],
+    tecnologiaTitulo: 'Ácrus, da HTM',
+    tecnologiaTexto: [
+      'Trabalho com o Ácrus, da HTM, equipamento de depilação a laser que permite ajustar o tratamento às características de cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.',
+      'O laser age na estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. Sensação e número de sessões variam de pessoa para pessoa, por isso não prometo resultado nem prazo: prometo avaliação séria e acompanhamento.',
+    ],
+    atendimentoTexto: [
+      'Se você cansa de lâmina, cera e pelo encravado, a depilação a laser entra como tratamento progressivo, sessão a sessão. Na avaliação, conversamos sobre a área que incomoda, sua rotina e o que esperar do processo.',
+      'Como também trabalho com drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne, consigo olhar sua pele como um todo, não só a área do laser.',
+    ],
     slug: 'nathaliadias',
     nome: 'Natalia Dias Estética e Saúde',
     nomeAnterior: 'Natália Dias Esteticista',
@@ -196,8 +241,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Prazer, eu sou Natália Dias. Moro em Santos e sou formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte.',
-      'Atendo no Campo Grande. No meu Laser Day, uso o Ácrus, da HTM, e avalio a pele de cada cliente antes da sessão. Além do laser, trabalho com drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
+      'Sou Natália Dias, moro em Santos e sou formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. Atendo no Campo Grande, bairro onde construí minha clientela tratando pele de verdade, sem fórmula pronta.',
+      'No laser, meu compromisso é avaliação antes de sessão: pele negra, fototipo alto, pelo fino ou grosso, cada caso pede um ajuste. E como também atendo drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne, acompanho você além da depilação.',
     ],
     proximaData: 'sexta-feira, 15 de janeiro de 2027',
     proximaDataISO: '2027-01-15',
@@ -219,7 +264,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Quando é o próximo Laser Day?',
         resposta:
-          'Meu próximo Laser Day é na sexta-feira, 15 de janeiro de 2027, com horário agendado. Garanta o seu pelo meu WhatsApp (13) 97424-9589.',
+          'A data vigente fica no cartão de agendamento no topo desta página. Para garantir horário, me chama no WhatsApp (13) 97424-9589.',
       },
       {
         pergunta: 'Como funciona a depilação a laser?',
@@ -264,6 +309,27 @@ export const clinicas: Clinica[] = [
     ],
   },
   {
+    tema: { primaria: '#17624a', primariaEscura: '#0d3d2e', secundaria: '#b8862b', fundo: '#eef6f1', fundoAlt: '#dcefe3' },
+    subtitulo:
+      'Depilação a laser na Enseada com Ácrus HTM Triple Wave, avaliação sem custo e atendimento direto comigo, em horários amplos durante a semana.',
+    diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 57 avaliações'],
+    sobreTitulo: 'Mais de 8 anos cuidando de pele na Enseada',
+    sessaoIntro:
+      'Aqui na clínica, a depilação a laser faz parte da rotina: você agenda no horário que couber na sua semana, sem esperar uma data única. Começamos pela avaliação, sem custo, em que defino com você áreas, parâmetros e o caminho do tratamento.',
+    sessaoPassos: [
+      { titulo: 'Avaliação sem custo', texto: 'Conversamos sobre objetivo, pele e possibilidades. Eu te indico áreas e pacotes que fazem sentido, sem empurrar o que você não precisa.' },
+      { titulo: 'Parâmetros para a sua pele', texto: 'Ajusto o Ácrus Triple Wave ao seu fototipo e às características da área. O resfriamento do aparelho ajuda no conforto durante a sessão.' },
+      { titulo: 'Ciclos com reavaliação', texto: 'Trabalho em ciclos de 5 sessões, com reavaliação ao final de cada um. O tratamento completo costuma levar de 8 a 10 sessões, com intervalos de 30 a 45 dias.' },
+    ],
+    tecnologiaTitulo: 'Ácrus HTM Triple Wave',
+    tecnologiaTexto: [
+      'Uso o Ácrus HTM Triple Wave, equipamento de depilação a laser com resfriamento, que ajuda a tornar a sessão mais confortável.',
+      'Ajusto os parâmetros ao fototipo e às características de cada pele. É por isso que a avaliação vem antes de qualquer pacote: é ela que diz como o tratamento deve ser conduzido no seu caso.',
+    ],
+    atendimentoTexto: [
+      'Atendo axilas, virilha, rosto e buço, pernas, braços, costas, barba e tronco, com pacotes em ciclos de 5 sessões e valores publicados no meu site.',
+      'Além do laser, trabalho com drenagem linfática premium e tradicional, limpeza de pele e terapias faciais. Muita cliente chega por um tratamento e continua comigo nos outros, porque o atendimento é direto comigo, do começo ao fim.',
+    ],
     slug: 'graziellediniz',
     nome: 'Grazielle Diniz - Estética e Depilação a Laser',
     profissional: 'Grazielle Diniz',
@@ -368,8 +434,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Prazer, eu sou Grazielle Diniz. Sou formada em Cosmetologia e Estética e trabalho na área há mais de 8 anos. Você é atendida direto por mim, na Enseada, no Guarujá.',
-      'Faço a avaliação sem custo: nela, defino com você áreas, parâmetros e o caminho do tratamento.',
+      'Sou Grazielle Diniz, formada em Cosmetologia e Estética, com mais de 8 anos de área. Atendo na Enseada, no Guarujá, e você é atendida direto por mim em todas as etapas, da avaliação à última sessão.',
+      'Minha forma de trabalhar é simples: avaliação sem custo, explicação clara do tratamento e nada de pacote empurrado. As avaliações que minhas clientes deixam no Google contam melhor do que eu como é ser atendida aqui.',
     ],
     proximaData: null,
     areas: ['Axilas', 'Virilha', 'Rosto e buço', 'Pernas', 'Braços', 'Costas', 'Barba', 'Tronco'],
@@ -432,6 +498,27 @@ export const clinicas: Clinica[] = [
     ],
   },
   {
+    tema: { primaria: '#d95d14', primariaEscura: '#8a3410', secundaria: '#7a4a21', fundo: '#fff3e6', fundoAlt: '#ffe3cb' },
+    subtitulo:
+      'Depilação a laser no Jardim Helena Maria com atendimento próximo e o olhar de quem também trabalha estética facial, corporal e pós-operatório.',
+    diferenciais: ['Atendimento com horário agendado', 'Estética facial e corporal', 'Jardim Helena Maria, Guarujá'],
+    sobreTitulo: 'Estética com olhar de cuidado integral',
+    sessaoIntro:
+      'Meu Laser Day é o dia que reservo para os atendimentos de depilação a laser aqui no Jardim Helena Maria. Você agenda seu horário comigo, eu avalio sua pele antes de começar e te oriento sobre preparo e cuidados depois da sessão.',
+    sessaoPassos: [
+      { titulo: 'Você agenda comigo', texto: 'Me chama no WhatsApp, me conta a área que quer tratar e eu confirmo horário, valores e as orientações de preparo.' },
+      { titulo: 'Avaliação antes da sessão', texto: 'Olho sua pele, os pelos e a região. Se algo precisar de cuidado antes do laser, eu te falo com franqueza.' },
+      { titulo: 'Sessão e orientações', texto: 'Você faz a sessão no horário marcado e sai sabendo como cuidar da pele nos dias seguintes e quando voltar.' },
+    ],
+    tecnologiaTitulo: 'Avaliação antes de qualquer sessão',
+    tecnologiaTexto: [
+      'A depilação a laser é um tratamento progressivo: a luz atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões.',
+      'Sensação e número de sessões mudam conforme área, espessura do pelo, tom de pele e resposta do seu corpo. Por isso, antes de começar, eu avalio você e explico o que esperar, sem promessa de resultado.',
+    ],
+    atendimentoTexto: [
+      'Se a lâmina e a cera viraram rotina cansativa, o Laser Day é o momento de tratar os pelos com acompanhamento, sessão a sessão, aqui no bairro.',
+      'Também atendo estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem. Esse repertório me ajuda a enxergar sua pele além da área do laser.',
+    ],
     slug: 'joannaestetica',
     nome: 'Joana Esteticista',
     profissional: 'Joana',
@@ -486,8 +573,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Prazer, eu sou Joana. Sou esteticista e estou cursando Fisioterapia. Atendo no Jardim Helena Maria, no Guarujá, com estética facial e corporal e pós-operatório especializado.',
-      'No meu Instagram, @joannaestetica, divulgo depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. Meu próximo Laser Day é na quarta-feira, 30 de dezembro de 2026. Áreas e valores eu te passo no WhatsApp.',
+      'Sou Joana, esteticista e estudante de Fisioterapia. Atendo no Jardim Helena Maria, no Guarujá, com estética facial e corporal e pós-operatório especializado, sempre com horário agendado e atendimento próximo.',
+      'No meu Instagram, @joannaestetica, mostro meu trabalho com depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. Aqui na página você encontra o essencial; áreas e valores eu te passo no WhatsApp, conforme o seu caso.',
     ],
     proximaData: 'quarta-feira, 30 de dezembro de 2026',
     proximaDataISO: '2026-12-30',
@@ -497,7 +584,7 @@ export const clinicas: Clinica[] = [
       'https://www.google.com/maps?q=Av.%20Ademar%20de%20Barros%2C%202131%2C%20Jardim%20Helena%20Maria%2C%20Guaruj%C3%A1%20-%20SP%2C%2011430-003&output=embed',
     titulo: 'Depilação a Laser no Guarujá (Jardim Helena Maria) | Joana Esteticista',
     descricao:
-      'Depilação a laser no Jardim Helena Maria, Guarujá, com Joana Esteticista. Próximo Laser Day: 30 de dezembro de 2026. Áreas e valores no WhatsApp.',
+      'Depilação a laser no Jardim Helena Maria, Guarujá, com Joana Esteticista. Atendimento com horário agendado. Áreas e valores no WhatsApp.',
     faq: [
       {
         pergunta: 'Onde fica o atendimento?',
@@ -507,7 +594,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Quando é o próximo Laser Day?',
         resposta:
-          'Meu próximo Laser Day é na quarta-feira, 30 de dezembro de 2026, com horário agendado. Garanta o seu pelo meu WhatsApp (13) 99767-6727.',
+          'A data vigente fica no cartão de agendamento no topo desta página. Para garantir horário, me chama no WhatsApp (13) 99767-6727.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser?',

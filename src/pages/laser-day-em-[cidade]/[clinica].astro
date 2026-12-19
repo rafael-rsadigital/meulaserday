@@ -236,103 +236,53 @@ const schema = {
   preloadImage={c.fotoDestaque.src}
   paginaAtual="encontrar"
 >
-  <section class="landing-hero">
+
+<div
+  class="lp"
+  style={`--lp:${c.tema.primaria};--lp-escura:${c.tema.primariaEscura};--lp-sec:${c.tema.secundaria};--lp-fundo:${c.tema.fundo};--lp-fundo-alt:${c.tema.fundoAlt}`}
+>
+  <section class="landing-hero lp-hero">
     <div class="wrap">
       <p class="breadcrumb">
         <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> ·
         <a href={urlCidade(c.cidadeSlug)}>{c.cidade}</a> · {c.nome}
       </p>
-      <div class="landing-grid">
+      <div class="landing-grid lp-hero-grid">
         <div>
-          <p class="eyebrow">{c.modelo === 'equipamento-proprio' ? 'Depilação a laser' : 'Laser Day'} · {c.bairro}, {c.cidade} – {c.estado}</p>
+          <p class="eyebrow lp-eyebrow">{c.profissional} · {c.bairro}, {c.cidade} – {c.estado}</p>
           <h1>Depilação a laser em <em>{c.cidade}</em> com {c.profissional}</h1>
-          <p class="lead">
-            {
-              c.modelo === 'equipamento-proprio'
-                ? `Prazer, eu sou ${c.profissional}. Atendo na ${c.bairro}, em ${c.cidade}, e trabalho com o ${c.equipamento}.`
-                : c.equipamento
-                  ? `Prazer, eu sou ${c.profissional}. No meu Laser Day, no ${c.bairro}, em ${c.cidade}, uso o ${c.equipamento}. Antes da sessão, eu avalio sua pele.`
-                  : `Prazer, eu sou ${c.profissional}. Atendo no ${c.bairro}, em ${c.cidade}, e avalio sua pele antes da sessão.`
-            }
-            {c.proximaData
-              ? ` Meu próximo Laser Day é ${c.proximaData}. Áreas e valores eu te passo no WhatsApp.`
-              : c.modelo === 'equipamento-proprio'
-                ? ' Áreas e valores eu te passo no WhatsApp.'
-                : ' Data, áreas e valores: me pergunta no WhatsApp.'}
-          </p>
-          <div class="result-actions">
-            <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
-            <a class="button button-outline" href="#localizacao">Localização</a>
-          </div>
+          <p class="lead lp-lead">{c.subtitulo}</p>
+          <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>
 
-          <div class="info-panel">
-            <dl>
-              <div>
-                <dt>Meu espaço</dt>
-                <dd>{c.nome}</dd>
-              </div>
-              <div>
-                <dt>Meu endereço</dt>
-                <dd>{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</dd>
-              </div>
-              <div>
-                <dt>{c.modelo === 'equipamento-proprio' ? 'Meu agendamento' : 'Meu próximo Laser Day'}</dt>
-                <dd>
-                  {c.proximaData ??
-                    (c.modelo === 'equipamento-proprio'
-                      ? 'Horário a combinar'
-                      : 'Me pergunta no WhatsApp')}
-                </dd>
-              </div>
-              {
-                c.horarios && (
-                  <div>
-                    <dt>Meus horários</dt>
-                    <dd>{c.horarios}</dd>
-                  </div>
-                )
-              }
-              <div>
-                <dt>Áreas que atendo e valores</dt>
-                <dd>
-                  {c.areas ? c.areas.join(', ') : 'Eu te passo no WhatsApp'}
-                  {c.valores ? ` · ${c.valores}` : ''}
-                  {c.precosUrl && (
-                    <>
-                      {' '}
-                      <a href={c.precosUrl} target="_blank" rel="noopener noreferrer">
-                        Ver preços →
-                      </a>
-                    </>
-                  )}
-                </dd>
-              </div>
-              {
-                c.siteOficial && (
-                  <div>
-                    <dt>Meu site</dt>
-                    <dd>
-                      <a href={c.siteOficial} target="_blank" rel="noopener noreferrer">
-                        {c.siteOficial.replace('https://www.', '').replace(/\/$/, '')}
-                      </a>
-                    </dd>
-                  </div>
-                )
-              }
-              <div>
-                <dt>Fale comigo</dt>
-                <dd>
-                  <a href={`tel:+${c.whatsapp}`}>{c.whatsappExibicao}</a> ·
-                  <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer"> {c.instagram}</a>
-                </dd>
-              </div>
-            </dl>
+          <div class="lp-booking" aria-label="Agendamento">
+            <p class="lp-booking-rotulo">
+              {c.modelo === 'equipamento-proprio' ? 'Agende seu horário' : 'Próximo Laser Day'}
+            </p>
+            <p class="lp-booking-data">
+              {c.proximaData ??
+                (c.modelo === 'equipamento-proprio' ? 'Horário a combinar' : 'Data a confirmar comigo')}
+            </p>
+            <p class="lp-booking-local">
+              {c.endereco} · {c.bairro}, {c.cidade} – {c.estado}
+              {c.horarios ? ` · ${c.horarios}` : ''}
+            </p>
+            <div class="result-actions">
+              <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
+                Chamar no WhatsApp
+              </a>
+              <a class="button button-outline lp-button-outline" href="#localizacao">Como chegar</a>
+            </div>
+            <p class="lp-booking-contato">
+              <a href={`tel:+${c.whatsapp}`}>{c.whatsappExibicao}</a> ·
+              <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer">{c.instagram}</a>
+              {c.siteOficial && (
+                <> · <a href={c.siteOficial} target="_blank" rel="noopener noreferrer">meu site</a></>
+              )}
+            </p>
           </div>
         </div>
 
-        <figure class={c.fotoDestaque.largura <= 200 ? 'hero-photo hero-photo-pequena' : 'hero-photo'}>
+        <figure class={c.fotoDestaque.largura <= 200 ? 'hero-photo hero-photo-pequena lp-photo' : 'hero-photo lp-photo'}>
           <img
             src={c.fotoDestaque.src}
             alt={c.fotoDestaque.alt}
@@ -344,163 +294,151 @@ const schema = {
           <figcaption>{c.fotoDestaque.legenda}</figcaption>
         </figure>
       </div>
-
-      <div class="trust-bar" aria-label="Informações da clínica">
-        <div class="trust-item">
-          <strong>Minha formação</strong>
-          <span>{c.formacao}</span>
-        </div>
-        <div class="trust-item">
-          <strong>Onde atendo</strong>
-          <span>{c.bairro}, {c.cidade} – {c.estado}</span>
-        </div>
-        <div class="trust-item">
-          <strong>{c.equipamento ? 'Meu equipamento' : 'Meu agendamento'}</strong>
-          <span>
-            {c.equipamento
-              ? c.modelo === 'equipamento-proprio'
-                ? c.equipamento
-                : `${c.equipamento}, no meu Laser Day`
-              : c.proximaData
-                ? `Meu próximo Laser Day: ${c.proximaData}`
-                : 'Data e valores comigo no WhatsApp'}
-          </span>
-        </div>
-        <div class="trust-item">
-          <strong>{c.avaliacoes ? 'Minhas avaliações no Google' : 'Antes de começar'}</strong>
-          <span>
-            {c.avaliacoes
-              ? `${c.avaliacoes.nota} · ${c.avaliacoes.total} avaliações`
-              : 'Eu avalio sua pele e seus pelos'}
-          </span>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="section section-ivory" id="como-funciona" style="scroll-margin-top:90px">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Como funciona</p>
-        <h2>{c.modelo === 'equipamento-proprio' ? 'Como agendar comigo' : 'Como funciona meu Laser Day'}</h2>
+  <section class="section lp-section lp-section-clara" id="sobre" style="scroll-margin-top:90px">
+    <div class="wrap two-col lp-sobre-grid">
+      <figure class={c.fotoLargura <= 200 ? 'sobre-foto sobre-foto-pequena lp-photo' : 'sobre-foto lp-photo'}>
+        <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
+        <figcaption><strong>{c.nome}</strong> · {c.bairro}, {c.cidade} – {c.estado}</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow lp-eyebrow">Eu sou {c.profissional}</p>
+        <h2>{c.sobreTitulo}</h2>
+        {c.sobre.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
+        <p class="lp-formacao">{c.formacao}</p>
         <p>
-          {c.modelo === 'equipamento-proprio'
-            ? 'Meu aparelho fica aqui na clínica, então você agenda a sessão comigo no horário que couber na sua rotina. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'
-            : 'No dia marcado, eu recebo você com horário agendado. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'}
+          <a class="lp-link" href={c.instagramUrl} target="_blank" rel="noopener noreferrer">
+            Meu Instagram {c.instagram} →
+          </a>
+          {c.siteOficial && (
+            <>
+              <br />
+              <a class="lp-link" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site →</a>
+            </>
+          )}
         </p>
       </div>
-      <div class="steps">
-        <article class="step">
-          <span class="step-number">1</span>
-          <h3>
-            {c.modelo === 'equipamento-proprio'
-              ? 'Escolha seu horário comigo'
-              : c.proximaData
-                ? 'Reserve seu horário'
-                : 'Pergunte a data'}
-          </h3>
-          <p>
-            {c.modelo === 'equipamento-proprio'
-              ? 'Me chama no WhatsApp que eu confirmo áreas e valores e a gente combina o horário.'
-              : c.proximaData
-                ? `Me chama no WhatsApp e garante seu horário no meu Laser Day de ${c.proximaData}.`
-                : 'Me chama no WhatsApp que eu confirmo a próxima data, as áreas e os valores.'}
-          </p>
-        </article>
-        <article class="step">
-          <span class="step-number">2</span>
-          <h3>Eu avalio sua pele</h3>
-          <p>Antes de começar, eu avalio sua pele, os pelos e a área que você quer tratar.</p>
-        </article>
-        <article class="step">
-          <span class="step-number">3</span>
-          <h3>Sua sessão comigo</h3>
-          <p>Você faz a sessão no horário marcado e eu te passo as orientações para depois.</p>
-        </article>
+    </div>
+  </section>
+
+  <section class="section lp-section lp-section-tinta" id="como-funciona" style="scroll-margin-top:90px">
+    <div class="wrap">
+      <div class="section-head lp-head">
+        <p class="eyebrow lp-eyebrow">Como funciona</p>
+        <h2>{c.modelo === 'equipamento-proprio' ? 'Sua sessão comigo, passo a passo' : 'Meu Laser Day, passo a passo'}</h2>
+        <p>{c.sessaoIntro}</p>
       </div>
-      <div class="result-actions" style="margin-top:28px">
-        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="button button-outline" href="/guia/#preparo">Preparo</a>
+      <div class="steps lp-steps">
+        {c.sessaoPassos.map((passo, i) => (
+          <article class="step lp-step">
+            <span class="step-number lp-step-number">{i + 1}</span>
+            <h3>{passo.titulo}</h3>
+            <p>{passo.texto}</p>
+          </article>
+        ))}
+      </div>
+      <div class="result-actions" style="margin-top:26px">
+        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+        <a class="button button-outline lp-button-outline" href="/guia/#preparo">Como me preparar</a>
       </div>
     </div>
   </section>
 
-  {
-    c.equipamento && (
-      <section class="section section-teal" id="tecnologia" style="scroll-margin-top:90px">
-        <div class="wrap two-col">
-          <div>
-            <p class="eyebrow">Meu equipamento</p>
-            <h2>{c.equipamento}</h2>
-            <p style="color:var(--muted);font-size:17px">
-              {c.modelo === 'equipamento-proprio'
-                ? 'Ajusto os parâmetros ao fototipo e às características de cada pele, e o equipamento tem resfriamento.'
-                : `É o aparelho que uso no meu Laser Day. Ajusto o tratamento a cada pele, inclusive peles negras e fototipos mais altos, quando a minha avaliação indica.`}
-            </p>
-            <p style="color:var(--muted);font-size:17px">
-              Sensação e número de sessões variam de pessoa para pessoa. Por isso eu avalio
-              você antes da primeira sessão, sem promessa de resultado.
-            </p>
-            <a href="/guia/#sessoes" style="font-weight:700;text-decoration:none">
-              Sessões e dor, no guia →
-            </a>
-          </div>
-          {c.fotoEquipamento && (
-            <figure class="gallery-item">
-              <img
-                src={c.fotoEquipamento.src}
-                alt={c.fotoEquipamento.alt}
-                width={c.fotoEquipamento.largura}
-                height={c.fotoEquipamento.altura}
-                loading="lazy"
-                style="height:340px"
-              />
-              <figcaption>
-                {c.fotoEquipamento.legenda}{' '}
-                {c.fotoEquipamento.instagramUrl && (
-                  <a href={c.fotoEquipamento.instagramUrl} target="_blank" rel="noopener noreferrer">
-                    Ver no Instagram
-                  </a>
-                )}
-              </figcaption>
-            </figure>
-          )}
+  <section class="section lp-section lp-section-clara" id="tecnologia" style="scroll-margin-top:90px">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow lp-eyebrow">{c.equipamento ? 'Tecnologia' : 'Antes de começar'}</p>
+        <h2>{c.tecnologiaTitulo}</h2>
+        {c.tecnologiaTexto.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
+        <a class="lp-link" href="/guia/#sessoes">Sessões e dor, no guia →</a>
+      </div>
+      {c.fotoEquipamento ? (
+        <figure class="gallery-item lp-gallery-item">
+          <img
+            src={c.fotoEquipamento.src}
+            alt={c.fotoEquipamento.alt}
+            width={c.fotoEquipamento.largura}
+            height={c.fotoEquipamento.altura}
+            loading="lazy"
+            style="height:340px"
+          />
+          <figcaption>
+            {c.fotoEquipamento.legenda}{' '}
+            {c.fotoEquipamento.instagramUrl && (
+              <a href={c.fotoEquipamento.instagramUrl} target="_blank" rel="noopener noreferrer">Ver no Instagram</a>
+            )}
+          </figcaption>
+        </figure>
+      ) : (
+        <div class="lp-atendimento-card">
+          <h3>Para quem é</h3>
+          {c.atendimentoTexto.map((paragrafo) => <p>{paragrafo}</p>)}
         </div>
-      </section>
-    )
-  }
-
-  <section class="section section-rose" id="galeria" style="scroll-margin-top:90px">
-    <div class="wrap">
-      {c.galeria.length > 0 && (
-        <>
-          <div class="section-head">
-            <p class="eyebrow">Fotos</p>
-            <h2>Conheça meu espaço</h2>
-            <p>{c.galeriaDescricao ?? (c.siteOficial ? 'Fotos reais do meu atendimento.' : `Fotos do meu perfil ${c.instagram}.`)}</p>
-          </div>
-      <div class="gallery-grid">
-        {
-          c.galeria.map((midia) => (
-            <figure class="gallery-item">
-              {midia.instagramUrl || midia.link ? (
-                <a href={midia.instagramUrl ?? midia.link} target="_blank" rel="noopener noreferrer">
-                  <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
-                </a>
-              ) : (
-                <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
-              )}
-              <figcaption>{midia.legenda}</figcaption>
-            </figure>
-          ))
-        }
-          </div>
-        </>
       )}
+    </div>
+  </section>
 
-      {
-        c.videos.map((video) => (
-          <div class="video-card" style="margin-top:34px">
+  <section class="section lp-section lp-section-tinta" id="atendimento" style="scroll-margin-top:90px">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow lp-eyebrow">Atendimento</p>
+        <h2>Para quem é, e o que mais eu atendo</h2>
+        {c.atendimentoTexto.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
+        {c.areas && (
+          <>
+            <h3>Áreas que atendo</h3>
+            <p class="service-list lp-areas">{c.areas.join(' · ')}</p>
+          </>
+        )}
+        {c.valores && (
+          <p class="lp-texto">
+            {c.valores}.
+            {c.precosUrl && (
+              <> <a class="lp-link" href={c.precosUrl} target="_blank" rel="noopener noreferrer">Ver preços no meu site →</a></>
+            )}
+          </p>
+        )}
+        {!c.areas && <p class="lp-texto">Áreas e valores eu te passo no WhatsApp, conforme o seu caso.</p>}
+      </div>
+      <div>
+        <h3>Meus atendimentos</h3>
+        <ul class="lp-servicos">
+          {c.servicos.map((servico) => <li>{servico}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {(c.galeria.length > 0 || c.videos.length > 0) && (
+    <section class="section lp-section lp-section-clara" id="galeria" style="scroll-margin-top:90px">
+      <div class="wrap">
+        {c.galeria.length > 0 && (
+          <>
+            <div class="section-head lp-head">
+              <p class="eyebrow lp-eyebrow">Fotos</p>
+              <h2>Meu espaço e meu atendimento</h2>
+              <p>{c.galeriaDescricao ?? `Fotos do meu perfil ${c.instagram}.`}</p>
+            </div>
+            <div class="gallery-grid">
+              {c.galeria.map((midia) => (
+                <figure class="gallery-item lp-gallery-item">
+                  {midia.instagramUrl || midia.link ? (
+                    <a href={midia.instagramUrl ?? midia.link} target="_blank" rel="noopener noreferrer">
+                      <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
+                    </a>
+                  ) : (
+                    <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
+                  )}
+                  <figcaption>{midia.legenda}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
+        {c.videos.map((video) => (
+          <div class="video-card lp-video" style="margin-top:30px">
             <a class="video-thumb" href={video.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Assistir: ${video.titulo} (abre o Instagram)`}>
               <img
                 src={video.poster}
@@ -513,98 +451,58 @@ const schema = {
               <span class="video-play"><span>▶ Assistir</span></span>
             </a>
             <div>
-              <p class="eyebrow" style="color:#e3c3d3">Vídeo</p>
+              <p class="eyebrow lp-eyebrow-claro">Vídeo</p>
               <h3>{video.titulo}</h3>
               <p>{video.descricao}</p>
               <div class="result-actions">
-                <a class="button button-light" href={video.instagramUrl} target="_blank" rel="noopener noreferrer">
-                  Ver vídeo
-                </a>
-                <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
-                  WhatsApp
-                </a>
+                <a class="button button-light" href={video.instagramUrl} target="_blank" rel="noopener noreferrer">Ver vídeo</a>
+                <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">WhatsApp</a>
               </div>
             </div>
           </div>
-        ))
-      }
-    </div>
-  </section>
-
-  {
-    c.avaliacoes && (
-      <section class="section section-ivory" id="avaliacoes" style="scroll-margin-top:90px">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Avaliações no Google</p>
-            <h2>{c.avaliacoes.nota} ★ · {c.avaliacoes.total} avaliações</h2>
-            <p>É a nota e são os textos que minhas clientes deixaram no meu Perfil da Empresa no Google.</p>
-          </div>
-          <div class="reviews-grid">
-            {c.avaliacoes.depoimentos.map((d) => (
-              <blockquote class="review-card">
-                <p>“{d.texto}”</p>
-                <footer>{d.autor} · avaliação no Google</footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="section section-rose" id="sobre" style="scroll-margin-top:90px">
-    <div class="wrap two-col">
-      <figure class={c.fotoLargura <= 200 ? 'sobre-foto sobre-foto-pequena' : 'sobre-foto'}>
-        <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
-        <figcaption><strong>{c.nome}</strong> · {c.bairro}, {c.cidade} – {c.estado}</figcaption>
-      </figure>
-      <div>
-        <p class="eyebrow">Prazer</p>
-        <h2>Eu sou {c.profissional}</h2>
-        {c.sobre.map((p) => <p style="color:var(--muted);font-size:17px">{p}</p>)}
-        <h3 style="margin-top:26px">Outros atendimentos</h3>
-        <p style="color:var(--muted)">
-          Além do laser, também atendo o que está aqui embaixo. Condições e horários eu te passo no WhatsApp.
-        </p>
-        <p class="service-list">{c.servicos.filter((servico) => servico !== 'Depilação a laser').join(' · ')}</p>
-        <p style="margin-top:24px">
-          <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
-            Meu Instagram {c.instagram} →
-          </a>
-          {c.siteOficial && (
-            <>
-              <br />
-              <a href={c.siteOficial} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
-                Meu site →
-              </a>
-            </>
-          )}
-        </p>
+        ))}
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
-  <section class="section section-teal" id="localizacao" style="scroll-margin-top:90px">
+  {c.avaliacoes && (
+    <section class="section lp-section lp-section-tinta" id="avaliacoes" style="scroll-margin-top:90px">
+      <div class="wrap">
+        <div class="section-head lp-head">
+          <p class="eyebrow lp-eyebrow">Avaliações no Google</p>
+          <h2>{c.avaliacoes.nota} ★ · {c.avaliacoes.total} avaliações</h2>
+          <p>Nota e textos que minhas clientes deixaram no meu Perfil da Empresa no Google.</p>
+        </div>
+        <div class="reviews-grid">
+          {c.avaliacoes.depoimentos.map((d) => (
+            <blockquote class="review-card lp-review">
+              <p>“{d.texto}”</p>
+              <footer>{d.autor} · avaliação no Google</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section lp-section lp-section-clara" id="localizacao" style="scroll-margin-top:90px">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Onde atendo</p>
+        <p class="eyebrow lp-eyebrow">Onde atendo</p>
         <h2>{c.bairro}, <em>{c.cidade} – {c.estado}</em></h2>
-        <p style="color:var(--muted)">{c.endereco} – {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
-        <p style="color:var(--muted)">
+        <p class="lp-texto">{c.endereco} – {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
+        <p class="lp-texto">
           {c.modelo === 'equipamento-proprio'
-            ? `Atendo com horário agendado. Meus horários: ${c.horarios ?? ''}`
-            : 'Confirma seu horário comigo no WhatsApp antes de vir: meu Laser Day é em datas marcadas, não todo dia.'}
+            ? `Atendo com horário agendado${c.horarios ? `: ${c.horarios.toLowerCase()}` : ''}.`
+            : 'Meu Laser Day é em datas marcadas, com horário agendado. Confirma o seu comigo no WhatsApp antes de vir.'}
         </p>
-        <a href={mapsBusca} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
-          Abrir no Google Maps →
-        </a>
-        <p style="color:var(--muted);margin-top:26px">
+        <a class="lp-link" href={mapsBusca} target="_blank" rel="noopener noreferrer">Abrir no Google Maps →</a>
+        <p class="lp-texto" style="margin-top:24px">
           <a href={urlCidade(c.cidadeSlug)}>Depilação a laser em {c.cidade}</a><br />
           <a href="/clinicas/">Outras clínicas</a> · <a href="/guia/">Guia</a>
         </p>
       </div>
-      <div class="map-wrap">
+      <div class="map-wrap lp-map">
         <iframe
           src={c.mapaEmbedUrl}
           title={`Mapa de ${c.nome} em ${c.cidade}`}
@@ -615,50 +513,43 @@ const schema = {
     </div>
   </section>
 
-  <section class="section section-ivory" id="duvidas" style="scroll-margin-top:90px">
+  <section class="section lp-section lp-section-tinta" id="duvidas" style="scroll-margin-top:90px">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head lp-head">
+        <p class="eyebrow lp-eyebrow">Dúvidas</p>
         <h2>Perguntas que recebo</h2>
       </div>
-      <div class="faq-list">
-        {
-          c.faq.map((f, i) => (
-            <details open={i === 0}>
-              <summary>{f.pergunta}</summary>
-              <p>{f.resposta}</p>
-            </details>
-          ))
-        }
+      <div class="faq-list lp-faq">
+        {c.faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.pergunta}</summary>
+            <p>{f.resposta}</p>
+          </details>
+        ))}
       </div>
-      <p style="color:var(--muted);font-size:14px;margin-top:28px;max-width:820px">
-        Data, valores e agendamento eu confirmo com você no WhatsApp. A avaliação e o
-        procedimento são feitos por mim.
+      <p class="lp-nota">
+        Valores e agendamento eu confirmo com você no WhatsApp. A avaliação e o procedimento são feitos por mim.
       </p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section lp-section lp-section-clara">
     <div class="wrap">
-      <div class="final-cta">
-        <p class="eyebrow" style="color:#e3c3d3">{c.bairro} · {c.cidade}</p>
+      <div class="final-cta lp-final">
+        <p class="eyebrow lp-eyebrow-claro">{c.bairro} · {c.cidade}</p>
         <h2>
           {c.modelo === 'equipamento-proprio'
             ? 'Quer agendar comigo?'
             : c.proximaData
-              ? 'Garanta seu horário comigo.'
+              ? `Garanta seu horário: ${c.proximaData}`
               : 'Quer saber minha próxima data?'}
         </h2>
         <p>
-          {c.modelo === 'equipamento-proprio'
-            ? `Me chama no WhatsApp, diz que veio pelo Meu Laser Day e a gente combina horário, áreas e valores.`
-            : c.proximaData
-              ? `Meu próximo Laser Day é ${c.proximaData}. Me chama no WhatsApp, diz que veio pelo Meu Laser Day e eu confirmo horário, áreas e valores.`
-              : `Me chama no WhatsApp, diz que veio pelo Meu Laser Day e eu te passo a data, as áreas e os valores.`}
+          Me chama no WhatsApp, diz que veio pelo Meu Laser Day e eu confirmo
+          {c.modelo === 'equipamento-proprio' ? ' horário, áreas e valores.' : ' seu horário, áreas e valores.'}
         </p>
         <div class="result-actions">
-          <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
-            WhatsApp
-          </a>
+          <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
           <a class="button button-light" href={urlCidade(c.cidadeSlug)}>{c.cidade}</a>
         </div>
       </div>
@@ -671,4 +562,5 @@ const schema = {
   <script>
     document.body.classList.add('com-cta-fixo');
   </script>
+</div>
 </Base>
