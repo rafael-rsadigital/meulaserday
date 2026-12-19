@@ -48,6 +48,8 @@ export interface Clinica {
    * para o site oficial da clínica, sem competir com ele.
    */
   formatoPagina: 'onepage' | 'perfil-guia';
+  /** Logotipo oficial da clínica, quando houver arquivo com qualidade. */
+  logo?: { src: string; alt: string; largura: number; altura: number };
   /** Identidade visual da LP da profissional. */
   tema: TemaClinica;
   /** Subtítulo fixo da LP: benefício, bairro/cidade e diferencial, sem data. */
@@ -136,8 +138,8 @@ export const clinicas: Clinica[] = [
     formatoPagina: 'onepage',
     tema: { primaria: '#b84a12', primariaEscura: '#7c2d0e', secundaria: '#c98a1b', fundo: '#fff4e8', fundoAlt: '#fde8d7' },
     subtitulo:
-      'Depilação a laser no Campo Grande com avaliação individual da pele e tecnologia Ácrus da HTM, para tratar os pelos com o acompanhamento de quem também cuida da sua pele em outros procedimentos.',
-    diferenciais: ['Avaliação da pele antes da sessão', 'Ácrus, da HTM', 'Campo Grande, Santos'],
+      'Clínica de estética no Campo Grande, em Santos, com drenagem linfática, limpeza de pele, depilação a laser e cuidados para lipedema, gordura localizada, flacidez e acne. Atendimento direto comigo, com avaliação antes de cada procedimento.',
+    diferenciais: ['Avaliação antes da sessão', 'Ácrus, da HTM', 'Atendimento direto comigo'],
     sobreTitulo: 'Cuidado com a pele, do laser ao pós-sessão',
     sessaoIntro:
       'Meu Laser Day é o dia que reservo para concentrar os atendimentos de depilação a laser aqui no Campo Grande. Você chega com horário marcado, eu avalio sua pele e a área que quer tratar e só então ajusto o aparelho. Nada de sessão igual para todo mundo: fototipo, espessura do pelo e histórico da sua pele entram na decisão.',
@@ -313,7 +315,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Como agendar em Santos?',
         resposta:
-          'Me chama no WhatsApp (13) 97424-9589 e diz que veio pelo Meu Laser Day. Eu confirmo data, áreas e valores.',
+          'Me chama no WhatsApp (13) 97424-9589. Eu confirmo data, áreas e valores.',
       },
       {
         pergunta: 'Quem é Natália Dias?',
@@ -511,7 +513,7 @@ export const clinicas: Clinica[] = [
     formatoPagina: 'onepage',
     tema: { primaria: '#d95d14', primariaEscura: '#8a3410', secundaria: '#7a4a21', fundo: '#fff3e6', fundoAlt: '#ffe3cb' },
     subtitulo:
-      'Depilação a laser no Jardim Helena Maria com atendimento próximo e o olhar de quem também trabalha estética facial, corporal e pós-operatório.',
+      'Estética facial e corporal no Jardim Helena Maria, no Guarujá: depilação a laser, pós-operatório especializado, limpeza de pele, microagulhamento, ultrassom estético e massagem, sempre com horário agendado e atendimento próximo.',
     diferenciais: ['Atendimento com horário agendado', 'Estética facial e corporal', 'Jardim Helena Maria, Guarujá'],
     sobreTitulo: 'Estética com olhar de cuidado integral',
     sessaoIntro:
@@ -642,7 +644,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Como agendar no Guarujá?',
         resposta:
-          'Me chama no WhatsApp (13) 99767-6727 e diz que veio pelo Meu Laser Day. Eu confirmo horário, áreas e valores.',
+          'Me chama no WhatsApp (13) 99767-6727. Eu confirmo horário, áreas e valores.',
       },
     ],
   },

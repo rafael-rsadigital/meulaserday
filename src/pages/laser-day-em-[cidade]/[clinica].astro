@@ -249,8 +249,23 @@ const schema = {
 >
   {onepage && (
     <header class="op-header">
-      <a class="op-brand" href="#inicio">{c.nome}</a>
-      <nav class="op-nav" aria-label={`Navegação de ${c.nome}`}>
+      <a class="op-brand" href="#inicio" aria-label={`${c.nome} — início`}>
+        {c.logo ? (
+          <img class="op-logo" src={c.logo.src} alt={c.logo.alt} width={c.logo.largura} height={c.logo.altura} />
+        ) : (
+          c.nome
+        )}
+      </a>
+      <button
+        class="op-menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="op-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="op-nav" id="op-menu" aria-label={`Navegação de ${c.nome}`}>
         <a href="#inicio">Início</a>
         <a href="#laser-day">Laser Day</a>
         <a href="#sobre">Sobre</a>
@@ -259,7 +274,6 @@ const schema = {
         <a href="#localizacao">Localização</a>
         <a href="#contato">Contato</a>
       </nav>
-      <a class="button button-whats op-header-cta" href={whats} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </header>
   )}
 
@@ -394,7 +408,7 @@ const schema = {
       </div>
       <div class="result-actions" style="margin-top:26px">
         <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-        <a class="button button-outline lp-button-outline" href="/tecnologias/#preparo">Como me preparar</a>
+        {!onepage && <a class="button button-outline lp-button-outline" href="/tecnologias/#preparo">Como me preparar</a>}
       </div>
     </div>
   </section>
@@ -405,7 +419,7 @@ const schema = {
         <p class="eyebrow lp-eyebrow">{onepage ? '03 — Tecnologia' : c.equipamento ? 'Tecnologia' : 'Antes de começar'}</p>
         <h2>{c.tecnologiaTitulo}</h2>
         {c.tecnologiaTexto.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
-        <a class="lp-link" href="/tecnologias/#sessoes">Sessões e dor →</a>
+        {!onepage && <a class="lp-link" href="/tecnologias/#sessoes">Sessões e dor →</a>}
       </div>
       {c.fotoEquipamento ? (
         <figure class="gallery-item lp-gallery-item">
@@ -536,10 +550,12 @@ const schema = {
             : 'Meu Laser Day é em datas marcadas, com horário agendado. Confirma o seu comigo no WhatsApp antes de vir.'}
         </p>
         <a class="lp-link" href={mapsBusca} target="_blank" rel="noopener noreferrer">Abrir no Google Maps →</a>
-        <p class="lp-texto" style="margin-top:24px">
-          <a href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a><br />
-          <a href="/#proximos">Outras clínicas</a> · <a href="/tecnologias/">Tecnologias</a>
-        </p>
+        {!onepage && (
+          <p class="lp-texto" style="margin-top:24px">
+            <a href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a><br />
+            <a href="/#proximos">Outras clínicas</a> · <a href="/tecnologias/">Tecnologias</a>
+          </p>
+        )}
       </div>
       <div class="map-wrap lp-map">
         <iframe
@@ -584,7 +600,7 @@ const schema = {
               : 'Quer saber minha próxima data?'}
         </h2>
         <p>
-          Me chama no WhatsApp, diz que veio pelo MeuLaserDay e eu confirmo
+          {onepage ? 'Me chama no WhatsApp e eu confirmo' : 'Me chama no WhatsApp, diz que veio pelo MeuLaserDay e eu confirmo'}
           {c.modelo === 'equipamento-proprio' ? ' horário, áreas e valores.' : ' seu horário, áreas e valores.'}
         </p>
         {onepage && (
@@ -599,7 +615,7 @@ const schema = {
           {c.siteOficial && (
             <a class="button button-light" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site oficial</a>
           )}
-          <a class="button button-light" href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a>
+          {!onepage && <a class="button button-light" href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a>}
         </div>
       </div>
     </div>
@@ -611,9 +627,7 @@ const schema = {
         <div>
           <p class="op-footer-nome">{c.nome}</p>
           <p class="op-footer-endereco">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
-          <p class="op-footer-credito">
-            Página no <a href="/">Meu Laser Day</a> · <a href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a>
-          </p>
+          <p class="op-footer-credito">© {new Date().getFullYear()} {c.nome}. Todos os direitos reservados.</p>
         </div>
         <nav class="op-footer-nav" aria-label="Links da clínica">
           <a href="#laser-day">Laser Day</a>
@@ -626,11 +640,41 @@ const schema = {
     </footer>
   )}
 
-  <a class="button button-whats cta-fixo-mobile" href={whats} target="_blank" rel="noopener noreferrer">
-    Falar comigo no WhatsApp
-  </a>
+  {onepage ? (
+    <a
+      class="whats-flutuante"
+      href={whats}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Falar com ${c.profissional} no WhatsApp`}
+    >
+      <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+      </svg>
+    </a>
+  ) : (
+    <a class="button button-whats cta-fixo-mobile" href={whats} target="_blank" rel="noopener noreferrer">
+      Falar comigo no WhatsApp
+    </a>
+  )}
   <script>
     document.body.classList.add('com-cta-fixo');
+    const opToggle = document.querySelector('.op-menu-toggle');
+    const opNav = document.querySelector('.op-nav');
+    const fecharOpMenu = () => {
+      opNav?.classList.remove('open');
+      opToggle?.setAttribute('aria-expanded', 'false');
+      opToggle?.setAttribute('aria-label', 'Abrir menu');
+    };
+    opToggle?.addEventListener('click', () => {
+      const aberto = opNav?.classList.toggle('open');
+      opToggle.setAttribute('aria-expanded', String(Boolean(aberto)));
+      opToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    });
+    opNav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', fecharOpMenu));
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') fecharOpMenu();
+    });
   </script>
 </div>
 </Base>

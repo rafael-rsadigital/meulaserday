@@ -1372,3 +1372,55 @@ html:has(.onepage) { scroll-padding-top: 84px; }
 .tecnologias-categoria-head .section-head{margin-bottom:0}
 .tecnologias-categoria-img{width:100%;height:clamp(220px,30vw,340px);object-fit:cover;border-radius:10px;display:block}
 @media (max-width:760px){.tecnologias-categoria-head{grid-template-columns:1fr}.tecnologias-categoria-img{height:210px}}
+
+/* Onepage: hambúrguer no mobile, sem CTA no header, WhatsApp flutuante pequeno */
+.op-logo { display: block; max-height: 44px; width: auto; max-width: 220px; object-fit: contain; }
+.op-menu-toggle {
+  display: none; margin-left: auto; flex: none;
+  width: 44px; height: 44px; padding: 10px;
+  background: transparent; border: 1px solid color-mix(in srgb, var(--lp) 45%, white);
+  border-radius: 6px; cursor: pointer;
+}
+.op-menu-toggle span {
+  display: block; height: 2px; margin: 5px 0; border-radius: 2px;
+  background: var(--lp-escura);
+  transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) ease;
+}
+.op-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.op-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.op-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.op-menu-toggle:focus-visible, .whats-flutuante:focus-visible {
+  outline: 3px solid var(--lp-sec); outline-offset: 2px;
+}
+.whats-flutuante {
+  position: fixed; right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: #128c4a; color: #fff;
+  box-shadow: 0 10px 26px rgba(10, 90, 45, .38);
+  transition: transform var(--dur-ui) var(--ease-out), background var(--dur-ui) ease;
+}
+.whats-flutuante:hover { background: #0e7a3f; }
+.whats-flutuante:active { transform: scale(.94); }
+.onepage .op-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 900px) {
+  .op-header { flex-wrap: nowrap; padding-block: 8px; }
+  .op-brand { flex: 1 1 auto; }
+  .op-menu-toggle { display: block; }
+  .op-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    margin-left: 0; padding: 10px 20px 16px; overflow: visible;
+    background: #fffdf9;
+    box-shadow: 0 18px 30px rgba(60, 35, 54, .14);
+    border-bottom: 3px solid var(--lp);
+  }
+  .op-nav.open { display: flex; }
+  .op-nav a { flex: none; padding-inline: 6px; border-bottom: 1px solid color-mix(in srgb, var(--lp) 18%, white); }
+  .op-nav a:last-child { border-bottom: 0; }
+  html:has(.onepage) { scroll-padding-top: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-menu-toggle span, .whats-flutuante { transition-duration: 1ms; }
+  .whats-flutuante:active { transform: none; }
+}
