@@ -1,22 +1,22 @@
 # Meu Laser Day
 
-> Guia para encontrar clínicas que oferecem Laser Day de depilação a laser.
+> Guia de clínicas que fazem depilação a laser em datas programadas, o Laser Day.
 
-O Meu Laser Day ajuda quem procura depilação a laser a encontrar clínicas por cidade e bairro. Cada clínica participante tem uma landing page completa dentro do guia, com endereço, informações do atendimento e contato direto pelo WhatsApp. Datas, áreas, valores e agendamentos são confirmados diretamente com cada clínica.
+Quem procura depilação a laser encontra clínicas por cidade e bairro. Cada clínica tem página própria no guia, com endereço e WhatsApp. Data, áreas, valores e agendamento quem confirma é cada clínica.
 
 ## Para clínicas
 
-As landing pages são para profissionais que alugam o equipamento Ácrus, da HTM, com a Áurea Laser Locação (https://aurealaserlocacao.com.br/). Quem aluga ganha o cadastro no guia e a página completa da clínica, sem custo adicional.
+As páginas são para quem aluga o Ácrus, da HTM, com a Áurea Laser Locação (https://aurealaserlocacao.com.br/). Quem aluga entra no guia e ganha a página da clínica, sem custo adicional.
 
 ## Páginas principais
 
 - https://www.meulaserday.com.br/: guia do Laser Day, com busca por cidade e bairro.
 - https://www.meulaserday.com.br/clinicas/: clínicas participantes, com busca e filtro.
 - https://www.meulaserday.com.br/guia/: guia sobre Laser Day e depilação a laser (preparo, sessões, cuidados).
-- https://www.meulaserday.com.br/laser-day-em-santos/: Laser Day de depilação a laser em Santos, São Paulo.
+- https://www.meulaserday.com.br/laser-day-em-santos/: depilação a laser em Santos, São Paulo.
 - https://www.meulaserday.com.br/laser-day-em-santos/nathaliadias/: Natalia Dias Estética e Saúde, Campo Grande, Santos.
 - https://www.meulaserday.com.br/para-clinicas/: como clínicas aparecem no guia.
 
 ## Observação
 
-Cada clínica é responsável por seus procedimentos, avaliações, preços, condições, orientações e agendamentos. Confirme as informações diretamente com o estabelecimento.
+Cada clínica responde pelos seus procedimentos, preços e agendamentos. Confirme tudo direto com ela.

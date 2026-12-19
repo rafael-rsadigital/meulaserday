@@ -6,36 +6,36 @@ import { clinicas, urlClinica, whatsappLink, WHATSAPP_GUIA } from '../../data/cl
 const exemplo = clinicas[0];
 const whatsAtivar = whatsappLink(
   WHATSAPP_GUIA,
-  'Olá! Alugo (ou quero alugar) o equipamento com a Áurea Laser Locação e quero ativar o cadastro e a landing page da minha clínica no Meu Laser Day.',
+  'Olá! Alugo (ou quero alugar) o Ácrus com a Áurea e quero minha clínica no Meu Laser Day.',
 );
 const whatsCondicoes = whatsappLink(
   WHATSAPP_GUIA,
-  'Olá! Tenho uma clínica, ofereço Laser Day de depilação a laser e quero conhecer as condições para aparecer no Meu Laser Day.',
+  'Olá! Tenho uma clínica e quero saber como entrar no Meu Laser Day.',
 );
 ---
 
 <Base
-  title="Para clínicas: Laser Day no guia com landing page | Meu Laser Day"
-  description="Clínicas que alugam o Ácrus da HTM com a Áurea Laser Locação ganham cadastro no guia Meu Laser Day e uma landing page completa para divulgar o Laser Day."
+  title="Sua clínica no Meu Laser Day | Para clínicas"
+  description="Quem aluga o Ácrus da HTM com a Áurea Laser Locação entra no guia Meu Laser Day e ganha uma página própria para divulgar o Laser Day."
   canonicalPath="/para-clinicas/"
   paginaAtual="clinicas"
 >
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb"><a href="/">Início</a> · Para clínicas</p>
-      <p class="eyebrow">Para clínicas e profissionais</p>
-      <h1>Alugou a máquina, <em>ganhou a página</em></h1>
+      <p class="eyebrow">Para clínicas</p>
+      <h1>Aluga o Ácrus? <em>Sua clínica entra no guia.</em></h1>
       <p class="lead">
-        Quem aluga o equipamento <strong>Ácrus, da HTM</strong>, com a{' '}
+        Quem aluga o <strong>Ácrus, da HTM</strong>, com a{' '}
         <a href="https://aurealaserlocacao.com.br/" target="_blank" rel="noopener noreferrer">Áurea Laser Locação</a>{' '}
-        ganha o cadastro no guia Meu Laser Day e uma <strong>landing page completa da clínica</strong>
-        para divulgar o Laser Day de depilação a laser, sem custo adicional.
+        entra no Meu Laser Day e ganha uma <strong>página própria da clínica</strong> para divulgar
+        o Laser Day. Sem custo adicional.
       </p>
       <div class="result-actions" style="margin-top:24px">
         <a class="button button-whats" href={whatsAtivar} target="_blank" rel="noopener noreferrer">
-          Ativar minha página no guia
+          Ativar página
         </a>
-        <a class="button button-outline" href={urlClinica(exemplo)}>Ver exemplo real</a>
+        <a class="button button-outline" href={urlClinica(exemplo)}>Ver exemplo</a>
       </div>
     </div>
   </section>
@@ -43,28 +43,28 @@ const whatsCondicoes = whatsappLink(
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">O que está incluído</p>
-        <h2>Não é um cadastro simples. <em>É uma página sua.</em></h2>
+        <p class="eyebrow">O que entra</p>
+        <h2>Não é só um cadastro</h2>
         <p>
-          A página reúne as informações que a cliente procura antes de chamar no WhatsApp,
-          em um link próprio para compartilhar no Instagram, nos Stories e nas conversas.
+          Sua clínica ganha um link próprio, com tudo o que a cliente procura antes de chamar:
+          endereço, fotos, dúvidas e WhatsApp. Pronto para postar e compartilhar.
         </p>
       </div>
       <div class="steps">
         <article class="step">
           <span class="step-number">A</span>
-          <h3>Presença no guia</h3>
-          <p>Sua clínica aparece na busca por cidade e bairro e na página da sua cidade, junto das outras participantes.</p>
+          <h3>Aparece na busca</h3>
+          <p>Quem busca sua cidade ou bairro no guia encontra sua clínica.</p>
         </article>
         <article class="step">
           <span class="step-number">B</span>
-          <h3>Landing page completa</h3>
-          <p>Foto, sobre a profissional, endereço com mapa, dúvidas frequentes e botão de WhatsApp com mensagem que identifica a origem.</p>
+          <h3>Página própria</h3>
+          <p>Fotos, sobre você, endereço com mapa, dúvidas frequentes e botão de WhatsApp.</p>
         </article>
         <article class="step">
           <span class="step-number">C</span>
-          <h3>Contato direto com você</h3>
-          <p>A cliente fala direto no WhatsApp da sua clínica. Datas, áreas, valores e agendamento continuam sendo seus.</p>
+          <h3>Cliente fala com você</h3>
+          <p>Direto no seu WhatsApp. Data, áreas, valores e agenda continuam seus.</p>
         </article>
       </div>
     </div>
@@ -73,14 +73,13 @@ const whatsCondicoes = whatsappLink(
   <section class="section section-alt">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Exemplo real no guia</p>
-        <h2>Veja como fica a página de uma clínica participante</h2>
+        <p class="eyebrow">Exemplo</p>
+        <h2>Veja uma página no ar</h2>
         <p style="color:var(--muted)">
-          A página da {exemplo.nome}, no bairro {exemplo.bairro} em {exemplo.cidade}, já está no guia.
-          Abra para ver a estrutura que a sua clínica recebe: apresentação, localização, dúvidas frequentes
-          e contato direto.
+          A {exemplo.nome}, no {exemplo.bairro} em {exemplo.cidade}, já está no guia.
+          É essa estrutura que sua clínica recebe.
         </p>
-        <a class="button button-dark" href={urlClinica(exemplo)}>Abrir a página de exemplo</a>
+        <a class="button button-dark" href={urlClinica(exemplo)}>Abrir exemplo</a>
       </div>
       <ClinicCard clinica={exemplo} />
     </div>
@@ -89,40 +88,39 @@ const whatsCondicoes = whatsappLink(
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Como ativa</p>
-        <h2>Em três passos, <em>sem você montar nada</em></h2>
+        <p class="eyebrow">Como entrar</p>
+        <h2>Três passos</h2>
       </div>
       <div class="steps">
         <article class="step">
           <span class="step-number">1</span>
-          <h3>Alugue o Ácrus</h3>
-          <p>Agende a locação do equipamento com a Áurea Laser Locação para a data do seu Laser Day.</p>
+          <h3>Alugue o aparelho</h3>
+          <p>Reserve o Ácrus com a Áurea para a data do seu Laser Day.</p>
         </article>
         <article class="step">
           <span class="step-number">2</span>
-          <h3>Envie os dados da clínica</h3>
-          <p>Nome, endereço, WhatsApp, Instagram, foto e informações do atendimento. A página é montada para você.</p>
+          <h3>Mande os dados</h3>
+          <p>Nome, endereço, WhatsApp, Instagram e fotos. A página a gente monta.</p>
         </article>
         <article class="step">
           <span class="step-number">3</span>
-          <h3>Divulgue seu link</h3>
-          <p>Compartilhe a página no Instagram e no WhatsApp e receba as clientes direto no seu número.</p>
+          <h3>Divulgue o link</h3>
+          <p>Poste no Instagram, mande no WhatsApp e receba as clientes no seu número.</p>
         </article>
       </div>
 
       <div class="partner-band" style="margin-top:48px">
-        <p class="eyebrow">Ainda não aluga com a Áurea?</p>
-        <h2>Conheça a locação e o guia</h2>
+        <p class="eyebrow">Ainda não aluga?</p>
+        <h2>Fale com a Áurea</h2>
         <p>
-          Fale com a Áurea Laser Locação para conhecer as condições de locação do Ácrus
-          e de divulgação da sua clínica no Meu Laser Day.
+          Pergunte as condições de locação do Ácrus e como sua clínica entra no guia.
         </p>
         <div class="partner-actions">
           <a class="button button-light" href="https://aurealaserlocacao.com.br/" target="_blank" rel="noopener noreferrer">
-            aurealaserlocacao.com.br
+            Site da Áurea
           </a>
           <a class="button button-whats" href={whatsCondicoes} target="_blank" rel="noopener noreferrer">
-            Falar pelo WhatsApp
+            WhatsApp
           </a>
         </div>
       </div>

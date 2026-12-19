@@ -27,13 +27,13 @@ const schema = {
   url: 'https://meulaserday.com.br/',
   inLanguage: 'pt-BR',
   description:
-    'Guia para encontrar clínicas que oferecem Laser Day de depilação a laser, com página completa de cada clínica participante.',
+    'Guia de clínicas que fazem depilação a laser em datas programadas, o Laser Day, com página completa de cada clínica.',
 };
 ---
 
 <Base
-  title="Meu Laser Day | Encontre depilação a laser perto de você"
-  description="Guia do Laser Day: encontre clínicas de depilação a laser por cidade e bairro, veja a página completa de cada clínica e fale direto pelo WhatsApp."
+  title="Depilação a laser perto de você | Meu Laser Day"
+  description="Clínicas que fazem depilação a laser em datas programadas. Busque por cidade ou bairro e fale direto com a clínica pelo WhatsApp."
   canonicalPath="/"
   ogImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
   ogImageAlt="Equipamento de depilação a laser em um Laser Day"
@@ -42,68 +42,80 @@ const schema = {
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Guia do Laser Day · depilação a laser</p>
-        <h1>Encontre um <em>Laser Day</em> perto de você</h1>
+        <p class="eyebrow">Meu Laser Day</p>
+        <h1>Depilação a laser <em>perto de você</em></h1>
         <p class="lead">
-          O Meu Laser Day reúne clínicas que oferecem depilação a laser em dias programados.
-          Busque pela sua cidade ou bairro, conheça a clínica e fale direto com ela pelo WhatsApp.
+          Aqui você encontra clínicas que fazem depilação a laser em datas programadas, o Laser Day.
+          Busque sua cidade ou bairro e fale direto com a clínica.
         </p>
         <form class="search-box" id="busca-home" role="search">
           <input
             type="search"
             id="busca-home-input"
-            placeholder="Sua cidade ou bairro (ex.: Santos, Campo Grande)"
+            placeholder="Cidade ou bairro. Ex.: Santos"
             aria-label="Buscar clínica por cidade ou bairro"
             autocomplete="off"
           />
           <button class="button button-dark" type="submit">Buscar</button>
         </form>
         <div class="search-hints">
-          <span>Cidades no guia:</span>
+          <span>Já tem em:</span>
           {cidades.map((cidade) => <a class="chip" href={urlCidade(cidade.slug)}>{cidade.nome} – {cidade.estado}</a>)}
         </div>
         <div class="search-result" id="busca-home-resultado" aria-live="polite"></div>
+        {
+          clinicas
+            .filter((c) => c.proximaData)
+            .slice(0, 1)
+            .map((c) => (
+              <p class="next-date">
+                <span>Próximo Laser Day</span>
+                {c.cidade} · {c.proximaData} · {c.nome}{' '}
+                <a href={urlClinica(c)}>Ver clínica →</a>
+              </p>
+            ))
+        }
       </div>
-      <div class="guide-panel" aria-label="Como o guia Meu Laser Day funciona">
+      <div class="guide-panel" aria-label="Como funciona">
         <div class="guide-panel-head">
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
           <div>
-            <strong>Guia do Laser Day</strong>
-            <span>Depilação a laser, cidade por cidade</span>
+            <strong>Como funciona</strong>
+            <span>Em três passos</span>
           </div>
         </div>
         <ol class="guide-panel-steps">
           <li>
             <span class="step-number">1</span>
             <div>
-              <strong>Busque por cidade ou bairro</strong>
-              <p>Veja onde já tem clínica participante do guia.</p>
+              <strong>Busque sua cidade</strong>
+              <p>Ou o bairro. O guia mostra quem já participa.</p>
             </div>
           </li>
           <li>
             <span class="step-number">2</span>
             <div>
-              <strong>Abra a página completa da clínica</strong>
-              <p>Endereço, profissional, fotos, dúvidas e contato direto.</p>
+              <strong>Abra a página da clínica</strong>
+              <p>Endereço, fotos, dúvidas frequentes e contato.</p>
             </div>
           </li>
           <li>
             <span class="step-number">3</span>
             <div>
-              <strong>Consulte data e agende no WhatsApp</strong>
-              <p>Próximo Laser Day, áreas e valores direto com a clínica.</p>
+              <strong>Chame no WhatsApp</strong>
+              <p>Data, áreas e valores quem passa é a clínica.</p>
             </div>
           </li>
         </ol>
         <div class="guide-panel-cities">
-          <span>Cidades no guia</span>
+          <span>Onde já tem</span>
           <div class="chip-row" style="margin:0">
             {cidades.map((cidade) => (
               <a class="chip" href={urlCidade(cidade.slug)}>
-                Laser Day em {cidade.nome} – {cidade.estado}
+                {cidade.nome} – {cidade.estado}
               </a>
             ))}
-            <a class="chip chip-soft" href="/guia/">Guia: preparo e cuidados</a>
+            <a class="chip" href="/guia/">Guia</a>
           </div>
         </div>
       </div>
@@ -113,11 +125,10 @@ const schema = {
   <section class="section" id="proximos">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Clínicas participantes</p>
-        <h2>Laser Day para <em>conhecer e agendar</em></h2>
+        <p class="eyebrow">No guia</p>
+        <h2>Clínicas</h2>
         <p>
-          Cada clínica do guia tem uma página completa, com endereço, informações do atendimento e contato direto.
-          Datas, áreas e valores são confirmados pela própria clínica.
+          Cada clínica tem página própria aqui no guia. Data, áreas e valores você confirma com ela.
         </p>
       </div>
       <div class="cards-grid">
@@ -129,28 +140,28 @@ const schema = {
   <section class="section section-alt" id="como-funciona">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Para quem nunca fez</p>
-        <h2>Como funciona o <em>Laser Day</em></h2>
+        <p class="eyebrow">Nunca fez?</p>
+        <h2>O que é o Laser Day</h2>
         <p>
-          No Laser Day, a clínica recebe o equipamento de depilação a laser em uma data programada
-          e atende as clientes agendadas naquele dia.
+          A clínica não tem o aparelho o mês todo. Ela marca um dia, recebe o equipamento
+          e atende quem agendou. Esse dia é o Laser Day.
         </p>
       </div>
       <div class="steps">
         <article class="step">
           <span class="step-number">1</span>
-          <h3>Encontre a clínica</h3>
-          <p>Busque pela sua cidade ou bairro e abra a página completa da clínica participante.</p>
+          <h3>Escolha a clínica</h3>
+          <p>Busque por cidade ou bairro e abra a página dela.</p>
         </article>
         <article class="step">
           <span class="step-number">2</span>
-          <h3>Consulte data e condições</h3>
-          <p>Fale pelo WhatsApp para saber a próxima data, as áreas atendidas, os valores e as orientações de preparo.</p>
+          <h3>Pergunte a data</h3>
+          <p>No WhatsApp você confirma a próxima data, as áreas e os valores.</p>
         </article>
         <article class="step">
           <span class="step-number">3</span>
-          <h3>Agende e faça a avaliação</h3>
-          <p>A profissional avalia a sua pele e os pelos antes da sessão e orienta o protocolo adequado para você.</p>
+          <h3>Avaliação e sessão</h3>
+          <p>Antes da sessão, a profissional avalia sua pele e seus pelos.</p>
         </article>
       </div>
     </div>
@@ -159,24 +170,24 @@ const schema = {
   <section class="section" id="guia-rapido">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Guia rápido</p>
-        <h2>Antes de agendar, <em>tire suas dúvidas</em></h2>
+        <p class="eyebrow">Guia</p>
+        <h2>Dúvidas comuns</h2>
       </div>
       <div class="guide-grid">
         <article class="guide-card">
           <h3>O que é o Laser Day?</h3>
-          <p>É o dia programado em que a clínica realiza sessões de depilação a laser com equipamento locado para aquela data.</p>
-          <a href="/guia/#o-que-e">Entender como funciona →</a>
+          <p>O dia marcado em que a clínica atende com o aparelho de laser.</p>
+          <a href="/guia/#o-que-e">Como funciona →</a>
         </article>
         <article class="guide-card">
           <h3>Como me preparar?</h3>
-          <p>Preparo, cuidados com o sol e o que informar à profissional antes da sessão.</p>
-          <a href="/guia/#preparo">Ver o preparo →</a>
+          <p>O que fazer (e o que evitar) nos dias antes da sessão.</p>
+          <a href="/guia/#preparo">Preparo →</a>
         </article>
         <article class="guide-card">
           <h3>Dói? Quantas sessões?</h3>
-          <p>O que esperar da sensação e por que o número de sessões varia de pessoa para pessoa.</p>
-          <a href="/guia/#sessoes">Ler no guia →</a>
+          <p>A sensação na pele e por que o número de sessões muda de pessoa para pessoa.</p>
+          <a href="/guia/#sessoes">Sessões →</a>
         </article>
       </div>
     </div>
@@ -185,15 +196,15 @@ const schema = {
   <section class="section section-alt" id="cidades">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Onde já tem Laser Day</p>
-        <h2>Cidades <em>atendidas</em></h2>
-        <p>O guia está começando e novas clínicas entram conforme os cadastros são confirmados.</p>
+        <p class="eyebrow">Cidades</p>
+        <h2>Onde já tem</h2>
+        <p>O guia está começando. Novas cidades entram conforme as clínicas chegam.</p>
       </div>
       <div class="city-grid">
         {
           cidades.map((cidade) => (
             <a class="city-card" href={urlCidade(cidade.slug)}>
-              <span class="city-kicker">Laser Day em</span>
+              <span class="city-kicker">Depilação a laser</span>
               <strong>
                 {cidade.nome} – {cidade.estado}
               </strong>
@@ -208,14 +219,14 @@ const schema = {
   <section class="section">
     <div class="wrap">
       <div class="partner-band">
-        <p class="eyebrow">Para clínicas e profissionais</p>
-        <h2>Oferece Laser Day? <em style="color:#e3c3d3">Apareça no guia.</em></h2>
+        <p class="eyebrow">Para clínicas</p>
+        <h2>Tem clínica? <em style="color:#e3c3d3">Entre para o guia.</em></h2>
         <p>
-          Quem aluga o equipamento Ácrus, da HTM, com a Áurea Laser Locação ganha o cadastro no Meu Laser Day
-          e uma página completa da clínica para divulgar o Laser Day, sem custo adicional.
+          Quem aluga o Ácrus, da HTM, com a Áurea Laser Locação entra no guia e ganha uma página
+          própria para divulgar o Laser Day. Sem custo adicional.
         </p>
         <div class="partner-actions">
-          <a class="button button-light" href="/para-clinicas/">Como funciona para clínicas</a>
+          <a class="button button-light" href="/para-clinicas/">Para clínicas</a>
         </div>
       </div>
     </div>
@@ -247,9 +258,9 @@ const schema = {
           .map(
             (c) => `<div class="result-card">
               <h3>${c.nome}</h3>
-              <p>Laser Day de depilação a laser no bairro ${c.bairro}, em ${c.cidade} – ${c.estado}. Consulte a próxima data, áreas e valores pelo WhatsApp.</p>
+              <p>Depilação a laser no ${c.bairro}, em ${c.cidade} – ${c.estado}. Data, áreas e valores pelo WhatsApp.</p>
               <div class="result-actions">
-                <a class="button button-dark" href="${c.url}">Ver página da clínica</a>
+                <a class="button button-dark" href="${c.url}">Ver clínica</a>
                 <a class="button button-whats" href="${c.whats}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
               </div>
             </div>`,
@@ -257,14 +268,14 @@ const schema = {
           .join('');
       } else {
         const mensagem = encodeURIComponent(
-          `Olá! Procurei Laser Day de depilação a laser em "${input.value.trim()}" no Meu Laser Day e ainda não encontrei clínica. Podem me avisar quando tiver?`,
+          `Olá! Procurei depilação a laser em "${input.value.trim()}" no Meu Laser Day e ainda não tem clínica. Podem me avisar quando tiver?`,
         );
         resultado.innerHTML = `<div class="result-card">
-          <h3>Ainda não temos clínica em “${input.value.trim()}”</h3>
-          <p>O guia está começando e novas cidades entram conforme as clínicas são cadastradas. Deixe seu interesse pelo WhatsApp: isso ajuda a priorizar a sua cidade.</p>
+          <h3>Ainda não tem em “${input.value.trim()}”</h3>
+          <p>O guia está começando. Deixe seu interesse: ajuda a gente a priorizar sua cidade.</p>
           <div class="result-actions">
-            <a class="button button-whats" href="https://wa.me/${WHATSAPP_GUIA}?text=${mensagem}" target="_blank" rel="noopener noreferrer">Quero Laser Day na minha cidade</a>
-            <a class="button button-outline" href="/clinicas/">Ver clínicas do guia</a>
+            <a class="button button-whats" href="https://wa.me/${WHATSAPP_GUIA}?text=${mensagem}" target="_blank" rel="noopener noreferrer">Avisar interesse</a>
+            <a class="button button-outline" href="/clinicas/">Ver clínicas</a>
           </div>
         </div>`;
       }

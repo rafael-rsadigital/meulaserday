@@ -5,24 +5,24 @@ import { clinicas, cidades, whatsappLink, WHATSAPP_GUIA } from '../../data/clini
 
 const interesse = whatsappLink(
   WHATSAPP_GUIA,
-  'Olá! Procurei Laser Day de depilação a laser no Meu Laser Day e não encontrei clínica na minha cidade. Podem me avisar quando tiver?',
+  'Olá! Procurei depilação a laser no Meu Laser Day e ainda não tem clínica na minha cidade. Podem me avisar quando tiver?',
 );
 ---
 
 <Base
-  title="Clínicas com Laser Day de depilação a laser | Meu Laser Day"
-  description="Encontre clínicas participantes do Meu Laser Day por cidade e bairro. Veja a página completa de cada clínica e fale direto pelo WhatsApp."
+  title="Clínicas de depilação a laser | Meu Laser Day"
+  description="Clínicas que fazem depilação a laser em datas programadas, por cidade e bairro. Abra a página da clínica e fale direto pelo WhatsApp."
   canonicalPath="/clinicas/"
   paginaAtual="encontrar"
 >
   <section class="page-hero">
     <div class="wrap">
-      <p class="breadcrumb"><a href="/">Início</a> · Encontrar clínica</p>
-      <p class="eyebrow">Diretório Meu Laser Day</p>
-      <h1>Clínicas com <em>Laser Day</em></h1>
+      <p class="breadcrumb"><a href="/">Início</a> · Clínicas</p>
+      <p class="eyebrow">Diretório</p>
+      <h1>Clínicas no guia</h1>
       <p class="lead">
-        Busque por nome, cidade ou bairro. Cada clínica tem uma página completa,
-        com endereço e contato direto pelo WhatsApp.
+        Busque por cidade, bairro ou nome. Cada clínica tem página própria,
+        com endereço e WhatsApp.
       </p>
     </div>
   </section>
@@ -34,7 +34,7 @@ const interesse = whatsappLink(
           <input
             type="search"
             id="filtro-clinicas"
-            placeholder="Buscar por cidade, bairro ou clínica"
+            placeholder="Cidade, bairro ou clínica"
             aria-label="Filtrar clínicas por cidade, bairro ou nome"
             autocomplete="off"
           />
@@ -54,19 +54,18 @@ const interesse = whatsappLink(
       </div>
 
       <div class="empty-state" id="sem-resultado" hidden>
-        <h3>Nenhuma clínica encontrada para essa busca</h3>
+        <h3>Nada por aqui ainda</h3>
         <p>
-          O guia está começando e novas clínicas entram conforme os cadastros são confirmados.
-          Deixe seu interesse e avisamos quando houver Laser Day na sua cidade.
+          O guia está começando. Deixe seu interesse e avisamos quando chegar uma clínica na sua cidade.
         </p>
         <a class="button button-whats" href={interesse} target="_blank" rel="noopener noreferrer">
-          Quero Laser Day na minha cidade
+          Avisar interesse
         </a>
       </div>
 
       <p style="color:var(--muted);margin-top:34px;max-width:760px">
-        Não achou a sua cidade? O Meu Laser Day cresce com as clínicas que oferecem Laser Day com o equipamento
-        locado pela Áurea Laser Locação. <a href="/para-clinicas/">Sua clínica pode ser a próxima no guia.</a>
+        Sua cidade não está aqui? O guia cresce com as clínicas que alugam o aparelho com a
+        Áurea Laser Locação. <a href="/para-clinicas/">Tem clínica? Entre para o guia.</a>
       </p>
     </div>
   </section>

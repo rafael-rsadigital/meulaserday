@@ -61,8 +61,10 @@ export interface Clinica {
   galeria: MidiaClinica[];
   videos: VideoClinica[];
   sobre: string[];
-  /** Preencha só com data confirmada pela clínica. */
+  /** Preencha só com data confirmada pela clínica (texto exibido). */
   proximaData: string | null;
+  /** Mesma data em ISO (AAAA-MM-DD), para o schema de evento. */
+  proximaDataISO?: string;
   /** Preencha só com áreas confirmadas pela clínica. */
   areas: string[] | null;
   /** Preencha só com valores confirmados pela clínica. */
@@ -97,7 +99,7 @@ export const clinicas: Clinica[] = [
       alt: 'Natália Dias ao lado do equipamento de depilação a laser Ácrus da HTM, em Santos',
       largura: 1080,
       altura: 1350,
-      legenda: 'Natália Dias com o equipamento Ácrus, da HTM, usado no Laser Day em Santos.',
+      legenda: 'Natália Dias com o Ácrus, da HTM, aparelho do Laser Day.',
       instagramUrl: 'https://www.instagram.com/p/DfpVCu2jqk-/',
     },
     formacao: 'Estética e Cosmética desde 2020 (Faculdade São Judas, Campus Unimonte)',
@@ -117,7 +119,7 @@ export const clinicas: Clinica[] = [
         alt: 'Natália Dias segurando a ponteira do laser Ácrus da HTM no Laser Day em Santos',
         largura: 1080,
         altura: 1350,
-        legenda: 'Depilação a laser com o Ácrus, da HTM. Veja o post completo no Instagram.',
+        legenda: 'Depilação a laser com o Ácrus, da HTM.',
         instagramUrl: 'https://www.instagram.com/p/DfpVCu2jqk-/',
       },
       {
@@ -125,7 +127,7 @@ export const clinicas: Clinica[] = [
         alt: 'Equipamento de depilação a laser Ácrus da HTM usado no Laser Day da Natália Dias em Santos',
         largura: 640,
         altura: 432,
-        legenda: 'O equipamento Ácrus, da HTM, em um Laser Day da clínica. Assista ao reel no Instagram.',
+        legenda: 'O Ácrus, da HTM, num Laser Day da clínica.',
         instagramUrl: 'https://www.instagram.com/reel/De2eUwNB83A/',
       },
       {
@@ -133,7 +135,7 @@ export const clinicas: Clinica[] = [
         alt: 'Natália Dias apresentando a limpeza de pele personalizada em Santos',
         largura: 1080,
         altura: 1350,
-        legenda: 'Limpeza de pele personalizada, outro atendimento da clínica em Santos.',
+        legenda: 'Limpeza de pele, outro atendimento da clínica.',
         instagramUrl: 'https://www.instagram.com/p/Dcv7ywzjkc3/',
       },
       {
@@ -141,15 +143,15 @@ export const clinicas: Clinica[] = [
         alt: 'Feedback de cliente sobre limpeza de pele publicado no Instagram da Natália Dias',
         largura: 1080,
         altura: 1440,
-        legenda: 'Feedback de cliente publicado pela própria clínica no Instagram.',
+        legenda: 'Retorno de uma cliente, publicado no Instagram da clínica.',
         instagramUrl: 'https://www.instagram.com/p/DdaHWO0OWat/',
       },
     ],
     videos: [
       {
-        titulo: 'Como foi um Laser Day na clínica',
+        titulo: 'Um Laser Day na clínica',
         descricao:
-          'Registro em vídeo de um dia de Laser Day com a Natália Dias em Santos, publicado no Instagram dela. Toque para assistir.',
+          'Vídeo de um dia de Laser Day com a Natália, postado no Instagram dela.',
         poster: '/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg',
         posterAlt: 'Equipamento Ácrus da HTM em um Laser Day em Santos',
         posterLargura: 640,
@@ -158,69 +160,70 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Natália Dias reside em Santos e é formada em Estética e Cosmética desde 2020 pela Faculdade São Judas, Campus Unimonte.',
-      'No bairro Campo Grande, realiza o Laser Day de depilação a laser com o equipamento Ácrus, da HTM, com avaliação individual da pele antes da sessão. Além do laser, atende com drenagem linfática, limpeza de pele e cuidados voltados a lipedema, gordura localizada, flacidez e acne, como divulga no perfil dela.',
+      'Natália Dias mora em Santos e é formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte.',
+      'Atende no Campo Grande. No Laser Day, usa o Ácrus, da HTM, e avalia a pele de cada cliente antes da sessão. Fora do laser, trabalha com drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
     ],
-    proximaData: null,
+    proximaData: 'sexta-feira, 15 de janeiro de 2027',
+    proximaDataISO: '2027-01-15',
     areas: null,
     valores: null,
     mapaEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3646.1211772072147!2d-46.33567412465792!3d-23.95615477853069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce032a8b5eac59%3A0x7b6a66f386e91e09!2sNat%C3%A1lia%20Dias%20Esteticista!5e0!3m2!1spt-BR!2sbr!4v1795032109300!5m2!1spt-BR!2sbr',
     faq: [
       {
-        pergunta: 'Onde fica a clínica de depilação a laser?',
+        pergunta: 'Onde fica a clínica?',
         resposta:
           'A clínica fica na Rua Espírito Santo, 35, no bairro Campo Grande, em Santos – SP, CEP 11075-390.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser em Santos?',
         resposta:
-          'O valor depende da área escolhida e das condições do Laser Day. A Natália informa áreas, valores e formas de pagamento pelo WhatsApp (13) 97424-9589, antes do agendamento.',
+          'Depende da área. A Natália passa áreas, valores e pagamento pelo WhatsApp (13) 97424-9589, antes de você agendar.',
       },
       {
         pergunta: 'Quando é o próximo Laser Day?',
         resposta:
-          'O Laser Day acontece em datas programadas, com horários agendados. Consulte a próxima data e a disponibilidade pelo WhatsApp (13) 97424-9589.',
+          'O próximo é na sexta-feira, 15 de janeiro de 2027, com horário agendado. Garanta o seu pelo WhatsApp (13) 97424-9589.',
       },
       {
         pergunta: 'Como funciona a depilação a laser?',
         resposta:
-          'A luz do laser é direcionada ao pelo para atingir sua estrutura e reduzir progressivamente o crescimento. O equipamento e os parâmetros precisam ser definidos pela profissional após avaliar a pele, os pelos e a área.',
+          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. Aparelho e intensidade quem define é a profissional, depois de avaliar sua pele.',
       },
       {
         pergunta: 'Depilação a laser dói?',
         resposta:
-          'A sensação varia conforme a área e a sensibilidade de cada pessoa. É comum perceber aquecimento ou pequenos beliscões. A profissional orienta o preparo e o procedimento adequado para cada caso.',
+          'Depende da área e da sua sensibilidade. O comum é sentir o calor e uns beliscões rápidos. A Natália te orienta antes.',
       },
       {
         pergunta: 'Quantas sessões são necessárias?',
         resposta:
-          'Não existe um número igual para todo mundo. A quantidade depende da área, do ciclo de crescimento dos pelos, da espessura, do tom de pele e da resposta individual ao tratamento.',
+          'Não tem número fixo. Muda com a área, a espessura do pelo, o tom de pele e como seu corpo responde.',
       },
       {
         pergunta: 'Quais áreas podem ser tratadas?',
         resposta:
-          'As áreas atendidas e as condições do Laser Day são informadas diretamente pela clínica. Fale com a Natália para consultar as opções disponíveis em Santos.',
+          'Quem passa as áreas e as condições é a clínica. Pergunte para a Natália no WhatsApp.',
       },
       {
         pergunta: 'Como devo me preparar para a sessão?',
         resposta:
-          'A clínica pode orientar a evitar métodos que retirem o pelo pela raiz, proteger a pele do sol e informar medicamentos, produtos e condições de pele. Siga as recomendações recebidas no agendamento.',
+          'Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento. As orientações certas vêm no agendamento.',
       },
       {
         pergunta: 'A depilação a laser é indicada para todos os tipos de pele?',
         resposta:
-          'Depende da avaliação. No Laser Day da Natália, o equipamento é o Ácrus, da HTM, e o tratamento é ajustado às características de cada pele, incluindo a possibilidade de atender peles negras e fototipos mais altos quando a avaliação indica. A profissional analisa pele, pelos, região e histórico antes de iniciar.',
+          'Depende da avaliação. O aparelho é o Ácrus, da HTM, e o tratamento é ajustado a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.',
       },
       {
         pergunta: 'Como agendar em Santos?',
         resposta:
-          'Envie uma mensagem pelo WhatsApp (13) 97424-9589 e informe que veio pelo Meu Laser Day. A clínica confirma áreas, valores, datas e disponibilidade.',
+          'Chame no WhatsApp (13) 97424-9589 e diga que veio pelo Meu Laser Day. Ela confirma data, áreas e valores.',
       },
       {
         pergunta: 'Quem é Natália Dias?',
         resposta:
-          'Natália Dias reside em Santos e é formada em Estética e Cosmética desde 2020 pela Faculdade São Judas, Campus Unimonte. Na clínica, realiza atendimentos de depilação a laser entre outros procedimentos estéticos.',
+          'Mora em Santos e é formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. Atende no Campo Grande com depilação a laser e outros procedimentos de estética.',
       },
     ],
   },
@@ -261,7 +264,9 @@ export const whatsappLink = (numero: string, mensagem: string) =>
 export const whatsappClinica = (c: Clinica) =>
   whatsappLink(
     c.whatsapp,
-    `Olá! Vim pelo site Meu Laser Day e quero consultar a próxima data, as áreas e os valores do Laser Day de depilação a laser da ${c.nome} em ${c.cidade}.`,
+    c.proximaData
+      ? `Olá! Vim pelo Meu Laser Day e quero saber sobre o Laser Day de ${c.proximaData} em ${c.cidade}: áreas, valores e horários.`
+      : `Olá! Vim pelo Meu Laser Day e quero saber a próxima data, as áreas e os valores do Laser Day em ${c.cidade}.`,
   );
 
 /** WhatsApp do Meu Laser Day / Áurea Laser (cadastro e interesse por cidade). */

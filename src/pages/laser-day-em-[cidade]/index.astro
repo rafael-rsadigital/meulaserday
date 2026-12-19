@@ -14,22 +14,22 @@ const bairros = cidade.bairros.join(', ');
 const faq = [
   {
     pergunta: `Onde fazer depilação a laser em ${cidade.nome}?`,
-    resposta: `No guia Meu Laser Day, você encontra clínica participante no bairro ${bairros}, em ${cidade.nome} – ${cidade.estado}. Abra a página da clínica para ver endereço, mapa e contato direto pelo WhatsApp.`,
+    resposta: `No guia, a clínica de ${cidade.nome} fica no bairro ${bairros}. Na página dela você vê endereço, mapa e WhatsApp.`,
   },
   {
     pergunta: `Como funciona o Laser Day em ${cidade.nome}?`,
     resposta:
-      'No Laser Day, a clínica atende sessões de depilação a laser em uma data programada, com equipamento locado para aquele dia. A próxima data, as áreas atendidas e os valores são confirmados diretamente com a clínica pelo WhatsApp.',
+      'A clínica marca um dia, recebe o aparelho de laser e atende quem agendou. A próxima data, as áreas e os valores você confirma com ela no WhatsApp.',
   },
   {
     pergunta: 'Preciso de avaliação antes da sessão?',
     resposta:
-      'Sim. A profissional avalia a pele, os pelos e a área a ser tratada para definir o protocolo adequado. Informe medicamentos, produtos em uso e condições de pele ao agendar.',
+      'Sim. Antes da sessão, a profissional avalia sua pele, os pelos e a área. Conte se usa algum medicamento ou produto na pele.',
   },
   {
     pergunta: 'Como agendar?',
     resposta:
-      'Entre na página da clínica aqui do guia e toque no botão de WhatsApp. A mensagem já identifica que você veio pelo Meu Laser Day, e a clínica confirma data, áreas, valores e disponibilidade.',
+      'Abra a página da clínica aqui do guia e chame no WhatsApp. A mensagem já avisa que você veio pelo Meu Laser Day.',
   },
 ];
 
@@ -38,7 +38,7 @@ const schema = {
   '@graph': [
     {
       '@type': 'ItemList',
-      name: `Clínicas com Laser Day de depilação a laser em ${cidade.nome}`,
+      name: `Clínicas de depilação a laser em ${cidade.nome}`,
       itemListElement: clinicas.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
@@ -62,7 +62,7 @@ const schema = {
         {
           '@type': 'ListItem',
           position: 3,
-          name: `Laser Day em ${cidade.nome}`,
+          name: `Depilação a laser em ${cidade.nome}`,
           item: new URL(urlCidade(cidade.slug), Astro.site).href,
         },
       ],
@@ -72,8 +72,8 @@ const schema = {
 ---
 
 <Base
-  title={`Depilação a laser em ${cidade.nome} | Laser Day | Meu Laser Day`}
-  description={`Encontre Laser Day de depilação a laser em ${cidade.nome} – ${cidade.estado}: clínica participante no bairro ${bairros}, com página completa e contato direto pelo WhatsApp.`}
+  title={`Depilação a Laser em ${cidade.nome} | Laser Day`}
+  description={`Depilação a laser em ${cidade.nome} – ${cidade.estado}, no bairro ${bairros}. Veja a clínica do guia, o endereço e fale direto pelo WhatsApp.`}
   canonicalPath={urlCidade(cidade.slug)}
   schema={schema}
   paginaAtual="encontrar"
@@ -81,17 +81,16 @@ const schema = {
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb">
-        <a href="/">Início</a> · <a href="/clinicas/">Encontrar clínica</a> · Laser Day em {cidade.nome}
+        <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> · {cidade.nome}
       </p>
-      <p class="eyebrow">{cidade.nome} · {cidade.estado}</p>
-      <h1>Laser Day de depilação a laser em <em>{cidade.nome}</em></h1>
+      <p class="eyebrow">Laser Day · {cidade.nome} – {cidade.estado}</p>
+      <h1>Depilação a laser em <em>{cidade.nome}</em></h1>
       <p class="lead">
-        Clínica participante do guia no bairro {bairros}. Veja a página completa,
-        consulte a próxima data e fale direto pelo WhatsApp.
+        No guia, a clínica de {cidade.nome} fica no bairro {bairros}.
+        Áreas e valores você confirma com ela.
       </p>
-      <p class="chip-row" style="margin-top:20px">
-        <span class="chip">Bairros atendidos: {bairros}</span>
-        <span class="chip chip-soft">Consultar próxima data com a clínica</span>
+      <p class="meta-line">
+        Bairro: {bairros} · Próxima data: {clinicas[0]?.proximaData ?? 'consultar com a clínica'}
       </p>
     </div>
   </section>
@@ -102,8 +101,8 @@ const schema = {
         {clinicas.map((clinica) => <ClinicCard clinica={clinica} />)}
       </div>
       <p style="color:var(--muted);margin-top:30px;max-width:760px">
-        Tem uma clínica em {cidade.nome} e oferece Laser Day?
-        <a href="/para-clinicas/">Veja como aparecer no guia com uma página completa.</a>
+        Tem clínica em {cidade.nome}?{' '}
+        <a href="/para-clinicas/">Entre para o guia.</a>
       </p>
     </div>
   </section>
@@ -111,8 +110,7 @@ const schema = {
   <section class="section section-alt">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Dúvidas de quem procura em {cidade.nome}</p>
-        <h2>Antes de <em>agendar</em></h2>
+        <h2>Perguntas frequentes</h2>
       </div>
       <div class="faq-list">
         {
@@ -125,8 +123,7 @@ const schema = {
         }
       </div>
       <p style="color:var(--muted);margin-top:26px">
-        Quer entender melhor antes? <a href="/guia/">Leia o guia do Laser Day</a>:
-        preparo, sessões, dor e cuidados.
+        Primeira vez? <a href="/guia/">Leia o guia</a>: preparo, sessões, dor e cuidados.
       </p>
     </div>
   </section>

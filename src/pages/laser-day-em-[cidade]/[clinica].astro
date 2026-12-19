@@ -37,7 +37,7 @@ const schema = {
       image: [c.fotoDestaque.src, c.foto, ...c.galeria.map((g) => g.src)].map(
         (src) => new URL(src, Astro.site).href,
       ),
-      description: `Laser Day de depilação a laser em ${c.cidade} com ${c.nome}, no bairro ${c.bairro}, com equipamento ${c.equipamento} e avaliação individual da pele.`,
+      description: `Depilação a laser em ${c.cidade} com ${c.nome}, no bairro ${c.bairro}. Laser Day com equipamento ${c.equipamento} e avaliação da pele antes da sessão.`,
       telephone: `+${c.whatsapp}`,
       sameAs: [c.instagramUrl],
       address: {
@@ -80,6 +80,31 @@ const schema = {
       about: { '@id': `${urlPagina}#business` },
       primaryImageOfPage: new URL(c.fotoDestaque.src, Astro.site).href,
     },
+    ...(c.proximaDataISO
+      ? [
+          {
+            '@type': 'Event',
+            name: `Laser Day em ${c.cidade} — ${c.nome}`,
+            startDate: c.proximaDataISO,
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            location: {
+              '@type': 'Place',
+              name: c.nome,
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: c.endereco,
+                addressLocality: c.cidade,
+                addressRegion: c.estado,
+                postalCode: c.cep,
+                addressCountry: 'BR',
+              },
+            },
+            organizer: { '@id': `${urlPagina}#business` },
+            url: urlPagina,
+          },
+        ]
+      : []),
     {
       '@type': 'FAQPage',
       mainEntity: c.faq.map((f) => ({
@@ -95,7 +120,7 @@ const schema = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: `Laser Day em ${c.cidade}`,
+          name: `Depilação a laser em ${c.cidade}`,
           item: new URL(urlCidade(c.cidadeSlug), Astro.site).href,
         },
         { '@type': 'ListItem', position: 3, name: c.nome, item: urlPagina },
@@ -119,25 +144,25 @@ const schema = {
   <section class="landing-hero">
     <div class="wrap">
       <p class="breadcrumb">
-        <a href="/">Início</a> · <a href="/clinicas/">Encontrar clínica</a> ·
-        <a href={urlCidade(c.cidadeSlug)}>Laser Day em {c.cidade}</a> · {c.nome}
+        <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> ·
+        <a href={urlCidade(c.cidadeSlug)}>{c.cidade}</a> · {c.nome}
       </p>
       <div class="landing-grid">
         <div>
           <p class="eyebrow">Laser Day · {c.bairro}, {c.cidade} – {c.estado}</p>
           <h1>Depilação a laser em <em>{c.cidade}</em> com {c.profissional}</h1>
           <p class="lead">
-            O Laser Day da {c.nome} acontece no bairro {c.bairro}, em {c.cidade}, com o equipamento{' '}
-            {c.equipamento} e avaliação individual da pele antes da sessão.
+            Laser Day no {c.bairro}, em {c.cidade}, com o {c.equipamento}.
+            Antes da sessão, {c.profissional} avalia sua pele.
             {c.proximaData
-              ? ` Próxima data: ${c.proximaData}.`
-              : ' Consulte a próxima data, as áreas atendidas e os valores pelo WhatsApp.'}
+              ? ` Próxima data: ${c.proximaData}. Áreas e valores no WhatsApp.`
+              : ' Data, áreas e valores: consulte no WhatsApp.'}
           </p>
           <div class="result-actions">
             <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
-              Consultar pelo WhatsApp
+              WhatsApp
             </a>
-            <a class="button button-outline" href="#localizacao">Ver localização</a>
+            <a class="button button-outline" href="#localizacao">Localização</a>
           </div>
 
           <div class="info-panel">
@@ -151,13 +176,13 @@ const schema = {
                 <dd>{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</dd>
               </div>
               <div>
-                <dt>Próximo Laser Day</dt>
-                <dd>{c.proximaData ?? 'Consultar próxima data pelo WhatsApp'}</dd>
+                <dt>Próxima data</dt>
+                <dd>{c.proximaData ?? 'Consultar no WhatsApp'}</dd>
               </div>
               <div>
                 <dt>Áreas e valores</dt>
                 <dd>
-                  {c.areas ? c.areas.join(', ') : 'Consultar áreas e valores pelo WhatsApp'}
+                  {c.areas ? c.areas.join(', ') : 'Consultar no WhatsApp'}
                   {c.valores ? ` · ${c.valores}` : ''}
                 </dd>
               </div>
@@ -199,8 +224,8 @@ const schema = {
           <span>{c.equipamento}, no Laser Day</span>
         </div>
         <div class="trust-item">
-          <strong>Avaliação individual</strong>
-          <span>Pele, pelos e área avaliados antes da sessão</span>
+          <strong>Antes da sessão</strong>
+          <span>Avaliação da pele e dos pelos</span>
         </div>
       </div>
     </div>
@@ -209,34 +234,33 @@ const schema = {
   <section class="section" id="como-funciona" style="scroll-margin-top:90px">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Depilação a laser em {c.cidade}</p>
-        <h2>Como funciona o <em>Laser Day</em></h2>
+        <p class="eyebrow">Como funciona</p>
+        <h2>Como é o Laser Day aqui</h2>
         <p>
-          No Laser Day, o equipamento de depilação a laser fica na clínica em uma data programada e
-          atende as clientes agendadas naquele dia. É um tratamento progressivo para reduzir o
-          crescimento dos pelos, com protocolo definido após a avaliação da sua pele.
+          O aparelho fica na clínica só no dia marcado, e o atendimento é com horário agendado.
+          O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.
         </p>
       </div>
       <div class="steps">
         <article class="step">
           <span class="step-number">1</span>
-          <h3>Consulte data, áreas e valores</h3>
-          <p>Chame no WhatsApp, informe que veio pelo Meu Laser Day e confirme a próxima data do Laser Day em {c.cidade}.</p>
+          <h3>Pergunte a data</h3>
+          <p>Chame no WhatsApp e confirme a próxima data, as áreas e os valores.</p>
         </article>
         <article class="step">
           <span class="step-number">2</span>
-          <h3>Faça a avaliação da pele</h3>
-          <p>A {c.profissional} avalia pele, pelos e a área escolhida para orientar preparo, parâmetros e cuidados.</p>
+          <h3>Avaliação da pele</h3>
+          <p>{c.profissional} avalia sua pele, os pelos e a área antes de começar.</p>
         </article>
         <article class="step">
           <span class="step-number">3</span>
-          <h3>Agende e siga as orientações</h3>
-          <p>Combine o horário, siga o preparo indicado e tire as dúvidas sobre intervalo entre sessões e cuidados depois.</p>
+          <h3>Sessão e cuidados</h3>
+          <p>Você faz a sessão no horário marcado e recebe as orientações para depois.</p>
         </article>
       </div>
       <div class="result-actions" style="margin-top:28px">
-        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Falar com a clínica</a>
-        <a class="button button-outline" href="/guia/#preparo">Ver o preparo no guia</a>
+        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="button button-outline" href="/guia/#preparo">Preparo</a>
       </div>
     </div>
   </section>
@@ -244,20 +268,18 @@ const schema = {
   <section class="section section-alt" id="tecnologia" style="scroll-margin-top:90px">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Tecnologia do Laser Day</p>
-        <h2>Equipamento <em>{c.equipamento}</em></h2>
+        <p class="eyebrow">Equipamento</p>
+        <h2>{c.equipamento}</h2>
         <p style="color:var(--muted);font-size:17px">
-          O Laser Day da {c.nome} usa o equipamento {c.equipamento}. Como a própria clínica divulga,
-          o tratamento é ajustado às características de cada pele, incluindo a possibilidade de atender
-          peles negras e fototipos mais altos quando a avaliação indica.
+          É o aparelho usado no Laser Day da {c.nome}. Como a clínica divulga, o tratamento é
+          ajustado a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.
         </p>
         <p style="color:var(--muted);font-size:17px">
-          Sensação, número de sessões e resultado variam de pessoa para pessoa, conforme área, pele e
-          pelos. Por isso a avaliação antes da primeira sessão faz parte do atendimento, e nenhuma
-          promessa substitui essa conversa.
+          Sensação e número de sessões variam de pessoa para pessoa. Por isso a avaliação vem
+          antes da primeira sessão, sem promessa de resultado.
         </p>
         <a href="/guia/#sessoes" style="font-weight:700;text-decoration:none">
-          Entenda sessões e sensação no guia →
+          Sessões e dor, no guia →
         </a>
       </div>
       <figure class="gallery-item">
@@ -270,9 +292,9 @@ const schema = {
           style="height:340px"
         />
         <figcaption>
-          O {c.equipamento} em um Laser Day da clínica.
+          O {c.equipamento} num Laser Day da clínica.
           <a href="https://www.instagram.com/reel/De2eUwNB83A/" target="_blank" rel="noopener noreferrer">
-            Ver o registro no Instagram
+            Ver no Instagram
           </a>
         </figcaption>
       </figure>
@@ -282,11 +304,10 @@ const schema = {
   <section class="section" id="galeria" style="scroll-margin-top:90px">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Direto do Instagram da clínica</p>
-        <h2>Conheça o trabalho da <em>{c.profissional}</em></h2>
+        <p class="eyebrow">Instagram</p>
+        <h2>Fotos da clínica</h2>
         <p>
-          Fotos publicadas pela própria clínica em {c.instagram}. Toque em uma imagem para ver o post
-          completo no Instagram.
+          Fotos do perfil {c.instagram}. Toque para ver o post completo.
         </p>
       </div>
       <div class="gallery-grid">
@@ -317,18 +338,18 @@ const schema = {
                 height={video.posterAltura}
                 loading="lazy"
               />
-              <span class="video-play"><span>▶ Assistir no Instagram</span></span>
+              <span class="video-play"><span>▶ Assistir</span></span>
             </a>
             <div>
-              <p class="eyebrow" style="color:#e3c3d3">Vídeo do Laser Day</p>
+              <p class="eyebrow" style="color:#e3c3d3">Vídeo</p>
               <h3>{video.titulo}</h3>
               <p>{video.descricao}</p>
               <div class="result-actions">
                 <a class="button button-light" href={video.instagramUrl} target="_blank" rel="noopener noreferrer">
-                  Ver o reel
+                  Ver vídeo
                 </a>
                 <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
-                  Consultar próxima data
+                  WhatsApp
                 </a>
               </div>
             </div>
@@ -345,20 +366,17 @@ const schema = {
         <figcaption><strong>{c.nome}</strong> · {c.bairro}, {c.cidade} – {c.estado}</figcaption>
       </figure>
       <div>
-        <p class="eyebrow">Sobre a profissional</p>
-        <h2>Atendimento em <em>{c.cidade}</em></h2>
+        <p class="eyebrow">A profissional</p>
+        <h2>Quem atende</h2>
         {c.sobre.map((p) => <p style="color:var(--muted);font-size:17px">{p}</p>)}
-        <h3 style="margin-top:26px">Outros atendimentos da clínica</h3>
+        <h3 style="margin-top:26px">Também atende</h3>
         <p style="color:var(--muted)">
-          Além do Laser Day de depilação a laser, a clínica divulga estes atendimentos no perfil dela.
-          Consulte condições e disponibilidade pelo WhatsApp.
+          Além do laser, é isto que a clínica divulga no perfil. Condições e horários, no WhatsApp.
         </p>
-        <div class="service-chips">
-          {c.servicos.map((servico) => <span class="chip">{servico}</span>)}
-        </div>
+        <p class="service-list">{c.servicos.join(' · ')}</p>
         <p style="margin-top:24px">
           <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
-            Conheça o trabalho no Instagram {c.instagram} →
+            Instagram {c.instagram} →
           </a>
         </p>
       </div>
@@ -372,15 +390,15 @@ const schema = {
         <h2>{c.bairro}, <em>{c.cidade} – {c.estado}</em></h2>
         <p style="color:var(--muted)">{c.endereco} – {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
         <p style="color:var(--muted)">
-          A clínica fica no bairro {c.bairro}, em {c.cidade}. Confirme o horário do seu atendimento
-          pelo WhatsApp antes de ir, porque o Laser Day acontece em datas programadas.
+          Confirme seu horário no WhatsApp antes de ir: o Laser Day é em datas marcadas,
+          não todo dia.
         </p>
         <a href={mapsBusca} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
           Abrir no Google Maps →
         </a>
         <p style="color:var(--muted);margin-top:26px">
-          <a href={urlCidade(c.cidadeSlug)}>← Voltar para o Laser Day em {c.cidade}</a><br />
-          <a href="/clinicas/">Ver outras clínicas do guia</a> · <a href="/guia/">Ler o guia do Laser Day</a>
+          <a href={urlCidade(c.cidadeSlug)}>Depilação a laser em {c.cidade}</a><br />
+          <a href="/clinicas/">Outras clínicas</a> · <a href="/guia/">Guia</a>
         </p>
       </div>
       <div class="map-wrap">
@@ -397,9 +415,7 @@ const schema = {
   <section class="section section-alt" id="duvidas" style="scroll-margin-top:90px">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Dúvidas frequentes</p>
-        <h2>Antes de <em>agendar</em></h2>
-        <p>Respostas diretas sobre o Laser Day de depilação a laser em {c.cidade} com a {c.nome}.</p>
+        <h2>Perguntas frequentes</h2>
       </div>
       <div class="faq-list">
         {
@@ -412,8 +428,8 @@ const schema = {
         }
       </div>
       <p style="color:var(--muted);font-size:14px;margin-top:28px;max-width:820px">
-        Informações de atendimento, valores e agendamentos são confirmadas diretamente com a clínica.
-        O Meu Laser Day é o guia que apresenta a clínica; a avaliação e o procedimento são responsabilidade dela.
+        Data, valor e agendamento quem confirma é a clínica. O Meu Laser Day só apresenta;
+        a avaliação e o procedimento são dela.
       </p>
     </div>
   </section>
@@ -421,24 +437,23 @@ const schema = {
   <section class="section">
     <div class="wrap">
       <div class="final-cta">
-        <p class="eyebrow" style="color:#e3c3d3">Laser Day em {c.cidade}</p>
-        <h2>Quer saber a próxima data?</h2>
+        <p class="eyebrow" style="color:#e3c3d3">{c.bairro} · {c.cidade}</p>
+        <h2>Próxima data? Pergunte no WhatsApp.</h2>
         <p>
-          Chame a {c.nome} no WhatsApp, informe que veio pelo Meu Laser Day e consulte a próxima data,
-          as áreas atendidas e os valores do Laser Day no bairro {c.bairro}, em {c.cidade}.
+          Chame a {c.nome}, diga que veio pelo Meu Laser Day e pergunte a data, as áreas e os valores.
         </p>
         <div class="result-actions">
           <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
-            Consultar pelo WhatsApp
+            WhatsApp
           </a>
-          <a class="button button-light" href={urlCidade(c.cidadeSlug)}>Laser Day em {c.cidade}</a>
+          <a class="button button-light" href={urlCidade(c.cidadeSlug)}>{c.cidade}</a>
         </div>
       </div>
     </div>
   </section>
 
   <a class="button button-whats cta-fixo-mobile" href={whats} target="_blank" rel="noopener noreferrer">
-    Consultar Laser Day no WhatsApp
+    Consultar no WhatsApp
   </a>
   <script>
     document.body.classList.add('com-cta-fixo');

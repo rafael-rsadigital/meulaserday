@@ -10,21 +10,18 @@ const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} d
 
 <article class="clinic-card" data-busca={busca}>
   <div class="clinic-card-band" aria-hidden="true">
-    <span class="clinic-card-band-kicker">Laser Day · depilação a laser</span>
+    <span class="clinic-card-band-kicker">Laser Day</span>
     <span class="clinic-card-band-place">{c.bairro} · {c.cidade} – {c.estado}</span>
   </div>
   <div class="clinic-card-body">
-    <p class="chip-row">
-      <span class="chip">{c.bairro} · {c.cidade} – {c.estado}</span>
-      <span class="chip chip-soft">{c.proximaData ? `Próximo Laser Day: ${c.proximaData}` : 'Consultar próxima data'}</span>
-    </p>
+    <p class="clinic-card-meta">{c.proximaData ? `Próxima data: ${c.proximaData}` : 'Próxima data: consultar'}</p>
     <h3><a href={urlClinica(c)}>{c.nome}</a></h3>
     <p class="clinic-card-text">
-      Laser Day de depilação a laser no bairro {c.bairro}, em {c.cidade}.
-      {c.areas ? ` Áreas atendidas: ${c.areas.join(', ')}.` : ' Consulte áreas e valores pelo WhatsApp.'}
+      Depilação a laser no {c.bairro}, em {c.cidade}.
+      {c.areas ? ` Áreas: ${c.areas.join(', ')}.` : ' Áreas e valores pelo WhatsApp.'}
     </p>
     <div class="clinic-card-actions">
-      <a class="button button-dark" href={urlClinica(c)}>Ver página da clínica</a>
+      <a class="button button-dark" href={urlClinica(c)}>Ver clínica</a>
       <a class="button button-whats" href={whatsappClinica(c)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
   </div>
