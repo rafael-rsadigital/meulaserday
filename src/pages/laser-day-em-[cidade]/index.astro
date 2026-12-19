@@ -62,10 +62,9 @@ const schema = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://www.meulaserday.com.br/' },
-        { '@type': 'ListItem', position: 2, name: 'Clínicas', item: 'https://www.meulaserday.com.br/clinicas/' },
         {
           '@type': 'ListItem',
-          position: 3,
+          position: 2,
           name: laserDayCidade,
           item: new URL(urlCidade(cidade.slug), Astro.site).href,
         },
@@ -80,12 +79,11 @@ const schema = {
   description={`${laserDayCidade} – ${cidade.estado}: depilação a laser com clínicas do guia em ${bairros}, datas, endereço e WhatsApp direto de cada uma.`}
   canonicalPath={urlCidade(cidade.slug)}
   schema={schema}
-  paginaAtual="encontrar"
 >
   <section class="page-hero page-hero--cidade">
     <div class="wrap">
       <p class="breadcrumb">
-        <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> · {cidade.nome}
+        <a href="/">Início</a> · {cidade.nome}
       </p>
       <p class="eyebrow">Depilação a laser · {cidade.nome} – {cidade.estado}</p>
       <h1>Laser Day {prep} <em>{cidade.nome}</em></h1>
@@ -128,7 +126,7 @@ const schema = {
         }
       </div>
       <p style="color:var(--muted);margin-top:26px">
-        Primeira vez? <a href="/guia/">Leia o guia</a>: preparo, sessões, dor e cuidados.
+        Primeira vez? Veja <a href="/tecnologias/#preparo">preparo, sessões, dor e cuidados</a>.
       </p>
     </div>
   </section>

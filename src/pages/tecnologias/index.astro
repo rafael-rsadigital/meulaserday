@@ -14,6 +14,8 @@ interface Categoria {
   id: string;
   titulo: string;
   descricao: string;
+  imagem: string;
+  imagemAlt: string;
   tecnologias: Tecnologia[];
 }
 
@@ -21,6 +23,8 @@ const categorias: Categoria[] = [
   {
     id: 'depilacao',
     titulo: 'Depilação a laser',
+    imagem: '/assets/images/tecnologias/depilacao-a-laser.jpg',
+    imagemAlt: 'Aplicador de laser de depilação em atendimento em clínica de estética',
     descricao:
       'Equipamentos usados para epilação, o Laser Day mais comum nas clínicas. A escolha do aparelho e dos parâmetros depende da avaliação da pele, dos pelos e da área tratada.',
     tecnologias: [
@@ -62,6 +66,8 @@ const categorias: Categoria[] = [
   {
     id: 'rejuvenescimento',
     titulo: 'Rejuvenescimento, textura e cicatrizes',
+    imagem: '/assets/images/tecnologias/rejuvenescimento-laser.jpg',
+    imagemAlt: 'Tratamento facial a laser para rejuvenescimento e textura da pele',
     descricao:
       'Lasers fracionados e plataformas voltadas à qualidade da pele. Indicação, preparo, recuperação e número de sessões variam conforme o caso e precisam de avaliação.',
     tecnologias: [
@@ -110,6 +116,8 @@ const categorias: Categoria[] = [
   {
     id: 'manchas-tatuagem',
     titulo: 'Manchas, melasma e remoção de tatuagem',
+    imagem: '/assets/images/tecnologias/remocao-tatuagem-laser.jpg',
+    imagemAlt: 'Sessão de laser para remoção de tatuagem no braço',
     descricao:
       'Tecnologias de pulsos curtos voltadas a pigmentos. O tratamento de manchas, melasma e tatuagens exige avaliação cuidadosa, porque pele, pigmento e histórico mudam a indicação.',
     tecnologias: [
@@ -145,6 +153,8 @@ const categorias: Categoria[] = [
   {
     id: 'outros',
     titulo: 'Outros Laser Days',
+    imagem: '/assets/images/tecnologias/tecnologia-laser.jpg',
+    imagemAlt: 'Equipamento de laser em sala de atendimento estético',
     descricao:
       'Alguns equipamentos aparecem em dias temáticos para indicações específicas. A tecnologia certa depende do objetivo e da avaliação, não só do nome do aparelho.',
     tecnologias: [
@@ -245,10 +255,21 @@ const schema = {
         id={categoria.id}
       >
         <div class="wrap">
-          <div class="section-head tecnologias-head">
-            <p class="eyebrow">Por objetivo</p>
-            <h2>{categoria.titulo}</h2>
-            <p>{categoria.descricao}</p>
+          <div class="tecnologias-categoria-head">
+            <div class="section-head tecnologias-head">
+              <p class="eyebrow">Por objetivo</p>
+              <h2>{categoria.titulo}</h2>
+              <p>{categoria.descricao}</p>
+            </div>
+            <img
+              class="tecnologias-categoria-img"
+              src={categoria.imagem}
+              alt={categoria.imagemAlt}
+              width="900"
+              height="675"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
           <div class="tecnologias-grid">
@@ -286,6 +307,42 @@ const schema = {
     ))
   }
 
+
+  <section class="section section-ivory" id="preparo">
+    <div class="wrap" style="max-width:860px;margin-inline:auto">
+      <div class="section-head tecnologias-head">
+        <p class="eyebrow">Antes de agendar</p>
+        <h2>Preparo, sessões e cuidados</h2>
+      </div>
+      <h3>Como se preparar</h3>
+      <p style="color:var(--muted);font-size:17px">
+        As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o
+        pelo pela raiz nos dias antes (nada de cera ou pinça), proteja a pele do sol e
+        conte se usa algum medicamento ou produto na região. Fez algum procedimento na
+        pele há pouco tempo? Fale antes de agendar, é a avaliação que diz se agora é o
+        momento certo.
+      </p>
+      <h3 id="sessoes" style="scroll-margin-top:110px">Dói? Quantas sessões?</h3>
+      <p style="color:var(--muted);font-size:17px">
+        Depende da área e da sua sensibilidade; o mais comum é sentir o calor e uns
+        beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a
+        região, a espessura do pelo, o tom de pele e como seu corpo responde.
+      </p>
+      <h3>Depois da sessão</h3>
+      <p style="color:var(--muted);font-size:17px">
+        Siga o que a profissional te passar. O básico costuma ser proteger a pele do sol e
+        observar como a região reage. Notou algo fora do esperado? Fale com a clínica que
+        te atendeu.
+      </p>
+      <h3>Como escolher onde fazer</h3>
+      <p style="color:var(--muted);font-size:17px">
+        Confirme quem atende, onde fica, qual a próxima data, quais áreas entram e quanto
+        custa. Promessa de resultado garantido ou de acabar com os pelos em poucas sessões
+        é sinal para desconfiar.
+      </p>
+    </div>
+  </section>
+
   <section class="section section-fit-short">
     <div class="wrap">
       <div class="partner-band">
@@ -296,8 +353,8 @@ const schema = {
           parâmetros, sessões e cuidados é a clínica, depois de avaliar você.
         </p>
         <div class="partner-actions">
-          <a class="button button-light" href="/clinicas/">Ver clínicas</a>
-          <a class="button button-outline" href="/guia/">Ler o guia</a>
+          <a class="button button-light" href="/#proximos">Ver próximas datas</a>
+          <a class="button button-outline" href="/para-clinicas/">Para clínicas</a>
         </div>
       </div>
     </div>

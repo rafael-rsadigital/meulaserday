@@ -29,37 +29,36 @@ const dataCurta = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
 const diaSemana = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
-// Faixa de próximas datas: mostra as primeiras e manda o resto para /clinicas/.
-const agendaVisivel = agenda.slice(0, 6);
-const temMaisClinicas = agenda.length > agendaVisivel.length;
+// Faixa de próximas datas em linhas: escala sem virar grade de cards.
+const agendaVisivel = agenda;
 const faqHome = [
   {
     pergunta: 'O que é o Laser Day?',
     resposta:
       'É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o equipamento não fica o mês todo: ela aluga o aparelho geralmente por 1 ou 2 dias por mês e atende quem agendou.',
-    link: '/guia/#o-que-e',
+    link: '/#como-funciona',
     linkRotulo: 'Como funciona',
   },
   {
     pergunta: 'Como me preparar para a sessão de depilação a laser?',
     resposta:
       'As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento ou produto na região.',
-    link: '/guia/#preparo',
+    link: '/tecnologias/#preparo',
     linkRotulo: 'Preparo completo',
   },
   {
     pergunta: 'Depilação a laser dói? Quantas sessões são necessárias?',
     resposta:
       'Depende da área e da sua sensibilidade; o mais comum é sentir o calor e uns beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a espessura do pelo, o tom de pele e como seu corpo responde.',
-    link: '/guia/#sessoes',
+    link: '/tecnologias/#sessoes',
     linkRotulo: 'Dor e sessões',
   },
   {
     pergunta: 'Como agendo?',
     resposta:
       'Busque sua cidade ou bairro aqui na página, abra a página da clínica e chame no WhatsApp. É ela quem confirma data ou horário, tratamento e valores.',
-    link: '/clinicas/',
-    linkRotulo: 'Ver clínicas',
+    link: '/#proximos',
+    linkRotulo: 'Ver próximas datas',
   },
 ];
 const schema = {
@@ -165,13 +164,6 @@ const schema = {
             ))
           }
         </ul>
-        {
-          temMaisClinicas && (
-            <p class="agenda-mais">
-              <a href="/clinicas/">Ver todas as clínicas →</a>
-            </p>
-          )
-        }
       </div>
     </div>
   </section>
@@ -238,9 +230,8 @@ const schema = {
         <p class="eyebrow">Para clínicas</p>
         <h2>Tem clínica? <em style="color:#e3c3d3">Entre para o guia.</em></h2>
         <p>
-          Sua clínica entra no guia com página própria para divulgar seu Laser Day. Quem
-          aluga a Ácrus com a Áurea participa sem
-          custo adicional; quem não aluga pode entrar por assinatura.
+          Sua clínica entra no guia com página própria para divulgar seu Laser Day.
+          Condições de participação pelo WhatsApp.
         </p>
         <div class="partner-actions">
           <a class="button button-light" href="/para-clinicas/">Para clínicas</a>
@@ -292,7 +283,7 @@ const schema = {
           <p>Deixe seu interesse e avisamos quando tiver clínica na sua cidade.</p>
           <div class="result-actions">
             <a class="button button-whats" href="https://wa.me/${WHATSAPP_GUIA}?text=${mensagem}" target="_blank" rel="noopener noreferrer">Avisar interesse</a>
-            <a class="button button-outline" href="/clinicas/">Ver clínicas</a>
+            <a class="button button-outline" href="/#proximos">Ver próximas datas</a>
           </div>
         </div>`;
       }

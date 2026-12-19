@@ -11,7 +11,7 @@ interface Props {
   ogImageHeight?: number;
   schema?: unknown;
   preloadImage?: string;
-  paginaAtual?: 'encontrar' | 'guia' | 'clinicas' | 'tecnologias';
+  paginaAtual?: 'tecnologias' | 'para-clinicas';
   /** 'proprio' = site onepage da clínica: sem header/footer do guia. */
   chrome?: 'guia' | 'proprio';
   ogSiteName?: string;
@@ -69,10 +69,8 @@ const ano = new Date().getFullYear();
         <span></span><span></span>
       </button>
       <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
-        <a href="/clinicas/" aria-current={paginaAtual === 'encontrar' ? 'page' : undefined}>Clínicas</a>
         <a href="/tecnologias/" aria-current={paginaAtual === 'tecnologias' ? 'page' : undefined}>Tecnologias</a>
-        <a href="/guia/" aria-current={paginaAtual === 'guia' ? 'page' : undefined}>Guia</a>
-        <a class="nav-cta" href="/para-clinicas/" aria-current={paginaAtual === 'clinicas' ? 'page' : undefined}>Para clínicas</a>
+        <a class="nav-cta" href="/para-clinicas/" aria-current={paginaAtual === 'para-clinicas' ? 'page' : undefined}>Para clínicas</a>
       </nav>
     </header>
     )}
@@ -89,15 +87,13 @@ const ano = new Date().getFullYear();
           <span>meu<span class="brand-accent">laser</span>day</span>
         </a>
         <nav class="footer-nav" aria-label="Links do rodapé">
-          <a href="/clinicas/">Encontrar clínica</a>
+          <a href="/#proximos">Próximas datas</a>
           <a href="/tecnologias/">Tecnologias</a>
-          <a href="/guia/">Guia</a>
           <a href="/para-clinicas/">Para clínicas</a>
         </nav>
         <p class="footer-note">
-          O Meu Laser Day reúne clínicas que realizam Laser Day, em datas programadas ou toda semana. É uma iniciativa da{' '}
-          <a href="https://aurealaserlocacao.com.br/" target="_blank" rel="noopener noreferrer">Áurea Laser Locação</a>.
-          Data, preço e agendamento quem confirma é cada clínica.
+          O Meu Laser Day reúne clínicas que realizam Laser Day, em datas programadas ou
+          toda semana. Data, preço e agendamento quem confirma é cada clínica.
         </p>
         <p class="footer-copy">© {ano} Meu Laser Day. Todos os direitos reservados.</p>
       </div>

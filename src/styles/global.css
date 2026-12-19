@@ -1367,3 +1367,8 @@ html:has(.onepage) { scroll-padding-top: 84px; }
   .tecnologia-card { padding: 20px; }
   .tecnologia-card h3 { font-size: 21px; }
 }
+
+.tecnologias-categoria-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(28px,4vw,44px)}
+.tecnologias-categoria-head .section-head{margin-bottom:0}
+.tecnologias-categoria-img{width:100%;height:clamp(220px,30vw,340px);object-fit:cover;border-radius:10px;display:block}
+@media (max-width:760px){.tecnologias-categoria-head{grid-template-columns:1fr}.tecnologias-categoria-img{height:210px}}
