@@ -310,7 +310,7 @@ const schema = {
           )}
           <h1>{c.nome} {prepBairro} <em>{c.bairro}</em>, {c.cidade}</h1>
           <p class="lead lp-lead">{c.subtitulo}</p>
-          <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>
+          {!onepage && <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>}
 
           {onepage ? (
             <div class="result-actions op-hero-actions">
@@ -736,17 +736,20 @@ const schema = {
   {onepage && storyItems.length > 0 && (
     <dialog class="story-viewer" data-story-viewer aria-label={`Galeria de fotos de ${c.nome}`}>
       <div class="story-progress" aria-hidden="true">
-        {storyItems.map((_, i) => <span data-story-progress={i}></span>)}
+        {storyItems.map((_, i) => (
+          <span data-story-progress={i}><span data-story-progress-fill></span></span>
+        ))}
       </div>
       <button class="story-close" type="button" data-story-close aria-label="Fechar galeria">×</button>
-      <button class="story-nav story-prev" type="button" data-story-prev aria-label="Foto anterior">‹</button>
+      <button class="story-tap story-tap-prev" type="button" data-story-prev aria-label="Foto anterior"></button>
       <figure class="story-stage">
         <img data-story-image src={storyItems[0].src} alt={storyItems[0].alt} />
+        <video data-story-video playsinline preload="metadata" hidden></video>
       </figure>
-      <button class="story-nav story-next" type="button" data-story-next aria-label="Próxima foto">›</button>
-      <p class="story-count" data-story-count aria-live="polite"></p>
+      <button class="story-tap story-tap-next" type="button" data-story-next aria-label="Próxima foto"></button>
+      <p class="visually-hidden" data-story-count aria-live="polite"></p>
       <div hidden>
-        {storyItems.map((midia) => <span data-story-item data-src={midia.src} data-alt={midia.alt}></span>)}
+        {storyItems.map((midia) => <span data-story-item data-src={midia.src} data-alt={midia.alt} data-type={/\.(mp4|webm|mov)$/i.test(midia.src) ? 'video' : 'image'}></span>)}
       </div>
     </dialog>
   )}
@@ -798,57 +801,187 @@ const schema = {
       ).observe(opFooter);
     }
 
-    // Galeria em stories das onepages: círculos, visualizador em tela cheia,
-    // setas do teclado, Esc fecha e foco volta para o círculo clicado.
+    // Galeria simulando stories: abre ampliado, passa sozinho com a
+    // barrinha de progresso, toque nas laterais avança/volta sem seta
+    // visível, segurar pausa, Esc/X fecha. Sem legenda.
     const storyViewer = document.querySelector('[data-story-viewer]');
     if (storyViewer instanceof HTMLDialogElement) {
       const items = [...storyViewer.querySelectorAll('[data-story-item]')];
       const image = storyViewer.querySelector('[data-story-image]');
+      const video = storyViewer.querySelector('[data-story-video]');
       const count = storyViewer.querySelector('[data-story-count]');
-      const progress = [...storyViewer.querySelectorAll('[data-story-progress]')];
+      const fills = [...storyViewer.querySelectorAll('[data-story-progress-fill]')];
       const prev = storyViewer.querySelector('[data-story-prev]');
       const next = storyViewer.querySelector('[data-story-next]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const IMAGE_MS = 5000;
       let current = 0;
       let lastTrigger = null;
+      let raf = 0;
+      let startedAt = 0;
+      let elapsed = 0;
+      let duration = IMAGE_MS;
+      let paused = false;
+      let holding = false;
+      let holdTimer = 0;
+      let suppressTap = false;
+
+      const setProgress = (fraction) => {
+        fills.forEach((fill, i) => {
+          const value = i < current ? 1 : i === current ? Math.min(1, Math.max(0, fraction)) : 0;
+          fill.style.transform = `scaleX(${value})`;
+        });
+      };
+      const stopClock = () => {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      };
+      const tick = (now) => {
+        if (!storyViewer.open || paused) return;
+        if (!startedAt) startedAt = now;
+        const total = elapsed + (now - startedAt);
+        setProgress(duration ? total / duration : 1);
+        if (total >= duration) {
+          advance(1, true);
+          return;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      const startClock = () => {
+        stopClock();
+        if (reducedMotion.matches || paused || !storyViewer.open) {
+          setProgress(reducedMotion.matches ? 1 : duration ? elapsed / duration : 0);
+          return;
+        }
+        startedAt = 0;
+        raf = requestAnimationFrame(tick);
+      };
+      const pause = () => {
+        if (paused) return;
+        paused = true;
+        if (startedAt) elapsed += performance.now() - startedAt;
+        startedAt = 0;
+        stopClock();
+        if (video instanceof HTMLVideoElement && !video.hidden) video.pause();
+      };
+      const resume = () => {
+        if (!paused || holding) return;
+        paused = false;
+        if (video instanceof HTMLVideoElement && !video.hidden) video.play().catch(() => {});
+        startClock();
+      };
       const show = (index) => {
         current = Math.max(0, Math.min(index, items.length - 1));
         const item = items[current];
-        if (image instanceof HTMLImageElement && item) {
-          image.src = item.getAttribute('data-src') || '';
-          image.alt = item.getAttribute('data-alt') || '';
+        const src = item?.getAttribute('data-src') || '';
+        const isVideo = item?.getAttribute('data-type') === 'video';
+        elapsed = 0;
+        duration = IMAGE_MS;
+        if (image instanceof HTMLImageElement) {
+          image.hidden = isVideo;
+          if (!isVideo) {
+            image.src = src;
+            image.alt = item?.getAttribute('data-alt') || '';
+          }
+        }
+        if (video instanceof HTMLVideoElement) {
+          video.hidden = !isVideo;
+          video.pause();
+          if (isVideo) {
+            if (video.getAttribute('src') !== src) video.src = src;
+            video.currentTime = 0;
+            video.muted = true;
+            video.play().catch(() => {});
+          } else {
+            video.removeAttribute('src');
+            video.load();
+          }
+        }
+        // Pré-carrega a próxima foto para a troca não piscar.
+        const nextItem = items[current + 1];
+        if (nextItem?.getAttribute('data-type') === 'image') {
+          const preload = new Image();
+          preload.src = nextItem.getAttribute('data-src') || '';
         }
         if (count) count.textContent = `${current + 1} de ${items.length}`;
-        progress.forEach((bar, i) => bar.classList.toggle('active', i <= current));
-        if (prev instanceof HTMLButtonElement) prev.disabled = current === 0;
-        if (next instanceof HTMLButtonElement) next.disabled = current === items.length - 1;
+        setProgress(0);
+        startClock();
       };
+      const advance = (step, automatic = false) => {
+        const target = current + step;
+        if (target >= items.length) {
+          if (automatic) storyViewer.close();
+          return;
+        }
+        if (target < 0) {
+          show(0);
+          return;
+        }
+        show(target);
+      };
+      if (video instanceof HTMLVideoElement) {
+        video.addEventListener('loadedmetadata', () => {
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            duration = video.duration * 1000;
+            elapsed = video.currentTime * 1000;
+            startClock();
+          }
+        });
+        video.addEventListener('ended', () => advance(1, true));
+      }
       document.querySelectorAll('[data-story-open]').forEach((button) => {
         button.addEventListener('click', () => {
           lastTrigger = button;
-          show(Number(button.getAttribute('data-story-open') || 0));
+          paused = false;
+          holding = false;
           if (!storyViewer.open) storyViewer.showModal();
+          show(Number(button.getAttribute('data-story-open') || 0));
           storyViewer.querySelector('[data-story-close]')?.focus();
         });
       });
       storyViewer.querySelector('[data-story-close]')?.addEventListener('click', () => storyViewer.close());
-      prev?.addEventListener('click', () => show(current - 1));
-      next?.addEventListener('click', () => show(current + 1));
+      prev?.addEventListener('click', () => { if (!suppressTap) advance(-1); });
+      next?.addEventListener('click', () => { if (!suppressTap) advance(1); });
       storyViewer.addEventListener('keydown', (evento) => {
-        if (evento.key === 'ArrowLeft') show(current - 1);
-        if (evento.key === 'ArrowRight') show(current + 1);
+        if (evento.key === 'ArrowLeft') advance(-1);
+        if (evento.key === 'ArrowRight') advance(1);
       });
-      storyViewer.addEventListener('click', (evento) => {
-        if (evento.target === storyViewer) storyViewer.close();
+      // Segurar pausa; toque curto nas laterais navega pelo clique.
+      storyViewer.addEventListener('pointerdown', (evento) => {
+        if (evento.target.closest('[data-story-close]')) return;
+        suppressTap = false;
+        holdTimer = window.setTimeout(() => {
+          holding = true;
+          suppressTap = true;
+          pause();
+        }, 220);
       });
-      let touchX = null;
-      storyViewer.addEventListener('pointerdown', (evento) => { touchX = evento.clientX; });
-      storyViewer.addEventListener('pointerup', (evento) => {
-        if (touchX === null) return;
-        const delta = evento.clientX - touchX;
-        if (Math.abs(delta) > 48) show(current + (delta < 0 ? 1 : -1));
-        touchX = null;
+      const endHold = () => {
+        window.clearTimeout(holdTimer);
+        if (holding) {
+          holding = false;
+          window.setTimeout(() => { suppressTap = false; }, 80);
+          resume();
+        }
+      };
+      storyViewer.addEventListener('pointerup', endHold);
+      storyViewer.addEventListener('pointercancel', endHold);
+      document.addEventListener('visibilitychange', () => {
+        if (!storyViewer.open) return;
+        if (document.hidden) pause();
+        else resume();
       });
-      storyViewer.addEventListener('close', () => lastTrigger?.focus());
+      reducedMotion.addEventListener?.('change', () => {
+        if (reducedMotion.matches) { stopClock(); setProgress(1); }
+        else startClock();
+      });
+      storyViewer.addEventListener('close', () => {
+        stopClock();
+        paused = false;
+        holding = false;
+        if (video instanceof HTMLVideoElement) video.pause();
+        lastTrigger?.focus();
+      });
     }
 
     // Carrossel de depoimentos: rolagem horizontal com snap e botões.

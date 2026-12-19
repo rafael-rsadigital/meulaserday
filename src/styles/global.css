@@ -1558,46 +1558,43 @@ html:has(.onepage) { scroll-padding-top: 84px; }
 .story-viewer::backdrop { background: rgba(10, 5, 9, .94); }
 .story-viewer[open] { display: grid; place-items: center; }
 .story-stage { margin: 0; width: 100%; height: 100%; display: grid; place-items: center; }
-.story-stage img {
+.story-stage img, .story-stage video {
   display: block; width: auto; height: auto;
   max-width: min(100vw, 620px); max-height: 100dvh; object-fit: contain;
 }
+.story-stage [hidden] { display: none; }
 .story-progress {
   position: absolute; top: calc(14px + env(safe-area-inset-top, 0px));
   left: 16px; right: 16px; z-index: 3;
   display: flex; gap: 6px;
 }
-.story-progress span {
-  flex: 1; height: 3px; border-radius: 99px;
+.story-progress > span {
+  flex: 1; height: 3px; border-radius: 99px; overflow: hidden;
   background: rgba(255,255,255,.35);
 }
-.story-progress span.active { background: #fff; }
-.story-close, .story-nav {
-  position: absolute; z-index: 4; display: grid; place-items: center;
+.story-progress > span > span {
+  display: block; width: 100%; height: 100%; border-radius: inherit;
+  background: #fff; transform: scaleX(0); transform-origin: left center;
+}
+.story-close {
+  position: absolute; z-index: 5; display: grid; place-items: center;
   width: 48px; height: 48px; border-radius: 50%;
   border: 1px solid rgba(255,255,255,.45);
   background: rgba(18,10,16,.55); color: #fff;
-  font-size: 30px; line-height: 1; cursor: pointer;
+  font-size: 26px; line-height: 1; cursor: pointer;
   backdrop-filter: blur(6px);
+  top: calc(28px + env(safe-area-inset-top, 0px)); right: 16px;
 }
-.story-close { top: calc(28px + env(safe-area-inset-top, 0px)); right: 16px; font-size: 26px; }
-.story-nav { top: 50%; transform: translateY(-50%); }
-.story-prev { left: 14px; }
-.story-next { right: 14px; }
-.story-nav:disabled { opacity: .28; cursor: default; }
-.story-close:focus-visible, .story-nav:focus-visible {
-  outline: 3px solid #f6c453; outline-offset: 2px;
+/* Laterais invisíveis de toque, como nos stories: sem setinha visível. */
+.story-tap {
+  position: absolute; top: 0; bottom: 0; z-index: 2;
+  width: 35%; padding: 0; border: 0; background: transparent;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.story-count {
-  position: absolute; left: 0; right: 0;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 3;
-  margin: 0; text-align: center; font-size: 13px; font-weight: 700;
-  color: rgba(255,255,255,.88); text-shadow: 0 1px 8px rgba(0,0,0,.7);
-}
-@media (max-width: 640px) {
-  .story-nav { width: 44px; height: 44px; }
-  .story-prev { left: 8px; }
-  .story-next { right: 8px; }
+.story-tap-prev { left: 0; }
+.story-tap-next { right: 0; }
+.story-close:focus-visible, .story-tap:focus-visible {
+  outline: 3px solid #f6c453; outline-offset: -3px;
 }
 @media (prefers-reduced-motion: reduce) {
   .story-ring { transition-duration: 1ms; }
