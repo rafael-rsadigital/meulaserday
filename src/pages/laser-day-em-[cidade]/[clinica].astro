@@ -24,6 +24,8 @@ const prepCidade = c.cidadeSlug === 'guaruja' ? 'no' : 'em';
 const laserDayCidade = `Laser Day ${prepCidade} ${c.cidade}`;
 const prepBairro = c.bairro === 'Enseada' ? 'na' : 'no';
 const tituloH1 = c.h1 ?? `${c.nome} ${prepBairro} ${c.bairro}, ${c.cidade}`;
+const [h1Marca, ...h1Resto] = tituloH1.split(', ');
+const h1Complemento = h1Resto.join(', ');
 const whats = whatsappClinica(c);
 const storyItems = c.galeria.length
   ? c.galeria
@@ -310,7 +312,7 @@ const schema = {
           {!onepage && (
             <p class="eyebrow lp-eyebrow">{c.profissional} · {c.bairro}, {c.cidade} – {c.estado}</p>
           )}
-          <h1>{c.h1 ?? <>{c.nome} {prepBairro} <em>{c.bairro}</em>, {c.cidade}</>}</h1>
+          <h1>{h1Complemento ? <>{h1Marca}, <em>{h1Complemento}</em></> : <>{c.nome} {prepBairro} <em>{c.bairro}</em>, {c.cidade}</>}</h1>
           <p class="lead lp-lead">{c.subtitulo}</p>
           {!onepage && <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>}
 
