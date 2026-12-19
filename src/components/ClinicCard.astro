@@ -5,7 +5,7 @@ interface Props {
   clinica: Clinica;
 }
 const { clinica: c } = Astro.props;
-const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} depilação a laser laser day`;
+const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} ${c.tecnologia} depilação a laser laser day`;
 ---
 
 <article class="clinic-card" data-busca={busca} data-cidade={c.cidadeSlug}>
@@ -20,6 +20,7 @@ const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} d
       {c.resumoCard ??
         `Depilação a laser no ${c.bairro}, em ${c.cidade}. Áreas e valores pelo WhatsApp.`}
     </p>
+    <p class="clinic-card-tech"><span>Tecnologia:</span> {c.tecnologia}</p>
     <div class="clinic-card-actions">
       <a class="button button-dark" href={urlClinica(c)}>Ver clínica</a>
       <a class="button button-whats" href={whatsappClinica(c)} target="_blank" rel="noopener noreferrer">WhatsApp</a>

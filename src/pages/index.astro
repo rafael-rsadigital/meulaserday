@@ -19,7 +19,7 @@ const dadosBusca = clinicas.map((c) => ({
   urlCidade: urlCidade(c.cidadeSlug),
   whats: whatsappClinica(c),
 }));
-// Agenda da home: equipamento próprio sempre no topo; depois, Laser Days por data.
+// Agenda da home: atendimento toda semana sempre no topo; depois, Laser Days por data.
 const agenda = [...clinicas].sort((a, b) => {
   if (!a.proximaDataISO && b.proximaDataISO) return -1;
   if (a.proximaDataISO && !b.proximaDataISO) return 1;
@@ -36,7 +36,7 @@ const faqHome = [
   {
     pergunta: 'O que é o Laser Day?',
     resposta:
-      'É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o equipamento não fica o mês todo: ela aluga o aparelho geralmente por 1 ou 2 dias por mês e atende quem agendou. Clínica com equipamento próprio agenda com mais flexibilidade.',
+      'É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o equipamento não fica o mês todo: ela aluga o aparelho geralmente por 1 ou 2 dias por mês e atende quem agendou.',
     link: '/guia/#o-que-e',
     linkRotulo: 'Como funciona',
   },
@@ -72,7 +72,7 @@ const schema = {
       url: 'https://www.meulaserday.com.br/',
       inLanguage: 'pt-BR',
       description:
-        'Guia de clínicas que realizam Laser Day, em datas programadas ou com equipamento próprio.',
+        'Guia de clínicas que realizam Laser Day, em datas programadas ou toda semana.',
     },
     {
       '@type': 'FAQPage',
@@ -89,7 +89,7 @@ const schema = {
 
 <Base
   title="Laser Day perto de você | Meu Laser Day"
-  description="Encontre clínicas que realizam Laser Day na sua cidade, em datas programadas ou com equipamento próprio. Busque por cidade ou bairro e fale direto com a clínica."
+  description="Encontre clínicas que realizam Laser Day na sua cidade, em datas programadas ou toda semana. Busque por cidade ou bairro e fale direto com a clínica."
   canonicalPath="/"
   ogImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
   ogImageAlt="Equipamento a laser em um Laser Day"
@@ -130,9 +130,8 @@ const schema = {
         <p class="eyebrow">No guia</p>
         <h2>Próximas datas</h2>
         <p>
-          Quem tem equipamento próprio atende com datas flexíveis. As demais clínicas
-          atendem no Laser Day, em data programada. Horário, áreas e valores você confirma
-          com a clínica.
+          Algumas clínicas atendem toda semana. As demais atendem no Laser Day, em data
+          programada. Horário, áreas e valores você confirma com a clínica.
         </p>
       </div>
       <div class="agenda agenda-faixa">
@@ -148,8 +147,8 @@ const schema = {
                     </>
                   ) : (
                     <>
-                      <strong>Datas flexíveis</strong>
-                      <span>equipamento próprio</span>
+                      <strong>Toda semana</strong>
+                      <span>horário a combinar</span>
                     </>
                   )}
                 </div>
@@ -186,8 +185,7 @@ const schema = {
           É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o aparelho
           não fica o mês todo: ela aluga o equipamento geralmente por 1 ou 2 dias por mês,
           recebe o aparelho na data marcada e atende quem agendou. Por isso o Laser Day tem
-          data programada. Já a clínica com equipamento próprio agenda com mais
-          flexibilidade.
+          data programada.
         </p>
       </div>
       <div class="steps">
@@ -228,29 +226,6 @@ const schema = {
                 </a>
               </p>
             </details>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-dark section-fit" id="cidades">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Cidades</p>
-        <h2>Onde já tem</h2>
-        <p>Clínicas participantes por cidade e bairro.</p>
-      </div>
-      <div class="city-grid">
-        {
-          cidades.map((cidade) => (
-            <a class="city-card" href={urlCidade(cidade.slug)}>
-              <span class="city-kicker">Laser Day</span>
-              <strong>
-                {cidade.nome} – {cidade.estado}
-              </strong>
-              <span>Bairros: {cidade.bairros.join(', ')}</span>
-            </a>
           ))
         }
       </div>

@@ -92,6 +92,9 @@ export interface Clinica {
   cargo: string;
   /** Null quando a clínica não divulga o aparelho: a LP não inventa. */
   equipamento: string | null;
+  /** Tecnologia exibida nos cards e usada para relacionar clínicas em /tecnologias/. */
+  tecnologia: string;
+  tecnologiaSlug: string;
   /** Como a clínica atende o laser: data marcada, equipamento próprio ou a confirmar. */
   modelo: 'data-marcada' | 'equipamento-proprio' | 'consultar';
   /** Linha de disponibilidade do card (sem foto/logo fora da LP). */
@@ -182,6 +185,8 @@ export const clinicas: Clinica[] = [
     formacao: 'Estética e Cosmética desde 2020 (Faculdade São Judas, Campus Unimonte)',
     cargo: 'Esteticista',
     equipamento: 'Ácrus, da HTM',
+    tecnologia: 'Ácrus (HTM)',
+    tecnologiaSlug: 'acrus-htm',
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: sexta-feira, 15 de janeiro de 2027',
     fotoEquipamento: {
@@ -370,8 +375,10 @@ export const clinicas: Clinica[] = [
     formacao: 'Cosmetologia e Estética, mais de 8 anos de área',
     cargo: 'Esteticista e cosmetóloga',
     equipamento: 'Ácrus HTM Triple Wave',
+    tecnologia: 'Ácrus (HTM)',
+    tecnologiaSlug: 'acrus-htm',
     modelo: 'equipamento-proprio',
-    cardMeta: 'Equipamento próprio · horário a combinar',
+    cardMeta: 'Toda semana',
     resumoCard:
       'Depilação a laser na Enseada, em Guarujá. Você agenda no horário que couber.',
     siteOficial: 'https://www.esteticagraziellediniz.com.br/',
@@ -447,7 +454,7 @@ export const clinicas: Clinica[] = [
       'https://www.google.com/maps?q=Av.%20Dom%20Pedro%20I%2C%201785%2C%20Enseada%2C%20Guaruj%C3%A1%20-%20SP%2C%2011440-002&output=embed',
     titulo: 'Grazielle Diniz - Estética e Depilação a Laser | Enseada, Guarujá',
     descricao:
-      'Depilação a laser na Enseada, Guarujá, com Grazielle Diniz e equipamento próprio Ácrus HTM Triple Wave. Horário a combinar, avaliação sem custo.',
+      'Depilação a laser na Enseada, Guarujá, com Grazielle Diniz e Ácrus HTM Triple Wave. Atendimento toda semana, com avaliação sem custo.',
     faq: [
       {
         pergunta: 'Onde fica a clínica?',
@@ -551,6 +558,8 @@ export const clinicas: Clinica[] = [
     formacao: 'Esteticista · Fisioterapia em formação',
     cargo: 'Esteticista',
     equipamento: null,
+    tecnologia: 'Ácrus (HTM)',
+    tecnologiaSlug: 'acrus-htm',
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: quarta-feira, 30 de dezembro de 2026',
     resumoCard:

@@ -23,7 +23,7 @@ const faq = [
   {
     pergunta: `Como funciona o Laser Day ${prep} ${cidade.nome}?`,
     resposta:
-      'Depende da clínica: algumas marcam um dia e recebem o aparelho, outras têm equipamento próprio e agendam no horário que couber. Data, áreas e valores você confirma com ela no WhatsApp.',
+      'Depende da clínica: algumas atendem em data programada e outras toda semana. Data, áreas e valores você confirma com ela no WhatsApp.',
   },
   {
     pergunta: 'Preciso de avaliação antes da sessão?',
@@ -92,7 +92,7 @@ const schema = {
       <p class="lead">
         {clinicas.length === 1
           ? `Depilação a laser em ${cidade.nome} com data marcada: no guia, a clínica fica no bairro ${bairros}. Áreas e valores você confirma com ela.`
-          : `Depilação a laser em ${cidade.nome}: no guia são ${clinicas.length} clínicas, em ${bairros}, com data marcada ou horário a combinar. Áreas e valores você confirma com cada uma.`}
+          : `Depilação a laser em ${cidade.nome}: no guia são ${clinicas.length} clínicas, em ${bairros}, com data marcada ou atendimento toda semana. Áreas e valores você confirma com cada uma.`}
       </p>
       <p class="meta-line">
         {clinicas.map((c) => `${c.bairro}: ${c.cardMeta}`).join(' · ')}

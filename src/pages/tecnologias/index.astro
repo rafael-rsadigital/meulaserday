@@ -1,0 +1,305 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clinicas, urlClinica } from '../../data/clinicas';
+
+interface Tecnologia {
+  slug: string;
+  nome: string;
+  fabricante?: string;
+  especificacao: string;
+  uso: string;
+}
+
+interface Categoria {
+  id: string;
+  titulo: string;
+  descricao: string;
+  tecnologias: Tecnologia[];
+}
+
+const categorias: Categoria[] = [
+  {
+    id: 'depilacao',
+    titulo: 'Depilação a laser',
+    descricao:
+      'Equipamentos usados para epilação, o Laser Day mais comum nas clínicas. A escolha do aparelho e dos parâmetros depende da avaliação da pele, dos pelos e da área tratada.',
+    tecnologias: [
+      {
+        slug: 'acrus-htm',
+        nome: 'Ácrus',
+        fabricante: 'HTM',
+        especificacao: 'Aplicador Triple Wave',
+        uso: 'Depilação a laser com ajuste do tratamento às características da pele e da área. É a tecnologia das clínicas de depilação que estão hoje no guia.',
+      },
+      {
+        slug: 'vega-ibramed',
+        nome: 'Vega',
+        fabricante: 'IBRAMED',
+        especificacao: 'Triple Wave · 755 nm, 810 nm e 1064 nm',
+        uso: 'Epilação a laser combinando Alexandrite, diodo e Nd:YAG, comprimentos de onda usados conforme pele, pelo e região.',
+      },
+      {
+        slug: 'lightsheer',
+        nome: 'LightSheer',
+        especificacao: 'Plataforma de epilação a laser',
+        uso: 'Tecnologia conhecida para depilação a laser em diferentes áreas do corpo, com protocolo definido após avaliação.',
+      },
+      {
+        slug: 'omnilight-bioset',
+        nome: 'OmniLight',
+        fabricante: 'Bioset',
+        especificacao: '755 nm, 808 nm e 1064 nm',
+        uso: 'Depilação a laser com três comprimentos de onda, recurso usado para adaptar o tratamento a diferentes características de pele e pelo.',
+      },
+      {
+        slug: 'quanta-duetto',
+        nome: 'Quanta Duetto',
+        especificacao: 'Alexandrita e Nd:YAG',
+        uso: 'Plataforma usada para epilação e também em protocolos de rejuvenescimento, conforme a avaliação profissional.',
+      },
+    ],
+  },
+  {
+    id: 'rejuvenescimento',
+    titulo: 'Rejuvenescimento, textura e cicatrizes',
+    descricao:
+      'Lasers fracionados e plataformas voltadas à qualidade da pele. Indicação, preparo, recuperação e número de sessões variam conforme o caso e precisam de avaliação.',
+    tecnologias: [
+      {
+        slug: 'lavieen',
+        nome: 'Lavieen',
+        especificacao: 'Laser de Thulium fracionado não ablativo',
+        uso: 'Usado em protocolos para textura, uniformidade e aspecto geral da pele, conhecido no mercado pela proposta de “efeito BB Cream”.',
+      },
+      {
+        slug: 'therion-htm',
+        nome: 'Therion',
+        fabricante: 'HTM',
+        especificacao: 'CO₂ fracionado · 10.600 nm',
+        uso: 'Laser fracionado usado em protocolos de rejuvenescimento, textura e cicatrizes, com recuperação orientada pela clínica.',
+      },
+      {
+        slug: 'hegon-medical-san',
+        nome: 'HEGON',
+        fabricante: 'Medical San',
+        especificacao: 'CO₂ fracionado · 10.600 nm',
+        uso: 'Plataforma de CO₂ fracionado para tratamentos de pele, como textura, linhas e cicatrizes, quando indicada.',
+      },
+      {
+        slug: 'lunya-bioset',
+        nome: 'LUNYA',
+        fabricante: 'Bioset',
+        especificacao: 'CO₂ fracionado · 10.600 nm',
+        uso: 'Equipamento fracionado voltado a protocolos de rejuvenescimento e melhora da textura da pele.',
+      },
+      {
+        slug: 'joovier-bioset',
+        nome: 'Joovier',
+        fabricante: 'Bioset',
+        especificacao: 'Thulium 1927 nm e Erbium 1550 nm',
+        uso: 'Plataforma com duas tecnologias fracionadas para protocolos de textura, uniformidade e qualidade da pele.',
+      },
+      {
+        slug: 'fotona',
+        nome: 'Fotona',
+        especificacao: 'Plataformas com Er:YAG e Nd:YAG',
+        uso: 'Sistemas multipropósito usados em protocolos faciais e corporais, como os da linha SP Dynamis e o Fotona 4D, conforme avaliação.',
+      },
+    ],
+  },
+  {
+    id: 'manchas-tatuagem',
+    titulo: 'Manchas, melasma e remoção de tatuagem',
+    descricao:
+      'Tecnologias de pulsos curtos voltadas a pigmentos. O tratamento de manchas, melasma e tatuagens exige avaliação cuidadosa, porque pele, pigmento e histórico mudam a indicação.',
+    tecnologias: [
+      {
+        slug: 'novo-omer-smart',
+        nome: 'Novo Ômer Smart',
+        fabricante: 'Medical San',
+        especificacao: 'Nd:YAG Q-Switched',
+        uso: 'Sistema voltado a pigmentos e remoção de tatuagens, com parâmetros definidos conforme pele e desenho.',
+      },
+      {
+        slug: 'pastelle',
+        nome: 'Pastelle',
+        especificacao: 'Nd:YAG Q-Switched',
+        uso: 'Laser usado para lesões pigmentadas e remoção de tatuagem, em sessões planejadas após avaliação.',
+      },
+      {
+        slug: 'magni-ice-yag',
+        nome: 'Magni Ice Yag',
+        fabricante: 'Bioset',
+        especificacao: 'Nd:YAG Q-Switched · 1064 nm e 532 nm',
+        uso: 'Equipamento para protocolos voltados a pigmentos e tatuagens, com comprimento de onda escolhido conforme o caso.',
+      },
+      {
+        slug: 'starwalker-pqx',
+        nome: 'StarWalker PQX',
+        fabricante: 'Fotona',
+        especificacao: 'Pulsos curtos e picossegundos',
+        uso: 'Plataforma usada em protocolos para lesões pigmentadas e remoção de tatuagem, conforme avaliação da pele e do pigmento.',
+      },
+    ],
+  },
+  {
+    id: 'outros',
+    titulo: 'Outros Laser Days',
+    descricao:
+      'Alguns equipamentos aparecem em dias temáticos para indicações específicas. A tecnologia certa depende do objetivo e da avaliação, não só do nome do aparelho.',
+    tecnologias: [
+      {
+        slug: 'holonyak',
+        nome: 'Holonyak',
+        especificacao: 'Tecnologia para fototipos mais altos',
+        uso: 'Equipamento citado em agendas de Laser Day voltadas ao atendimento de peles de fototipos mais altos, sempre com avaliação prévia.',
+      },
+      {
+        slug: 'restauria',
+        nome: 'Restauria',
+        especificacao: '980 nm',
+        uso: 'Tecnologia de comprimento de onda específico usada em protocolos definidos pela clínica conforme a indicação.',
+      },
+      {
+        slug: 'airmed-ilib',
+        nome: 'Airmed Ilib',
+        fabricante: 'Bioset',
+        especificacao: 'Laserterapia e ILIB',
+        uso: 'Equipamento voltado a protocolos de laserterapia e ILIB, diferentes dos lasers de epilação e dos fracionados.',
+      },
+    ],
+  },
+];
+
+const clinicasPorTecnologia = (slug: string) =>
+  clinicas.filter((clinica) => clinica.tecnologiaSlug === slug);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': 'https://www.meulaserday.com.br/tecnologias/#pagina',
+      name: 'Tecnologias de Laser Day',
+      url: 'https://www.meulaserday.com.br/tecnologias/',
+      inLanguage: 'pt-BR',
+      description:
+        'Equipamentos e tecnologias usados em Laser Day, organizados por objetivo: depilação, rejuvenescimento, manchas, tatuagem e outros tratamentos.',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://www.meulaserday.com.br/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Tecnologias de Laser Day',
+          item: 'https://www.meulaserday.com.br/tecnologias/',
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Base
+  title="Tecnologias de Laser Day | Meu Laser Day"
+  description="Conheça equipamentos usados em Laser Day por objetivo: depilação a laser, rejuvenescimento, manchas, remoção de tatuagem e outros tratamentos."
+  canonicalPath="/tecnologias/"
+  paginaAtual="tecnologias"
+  schema={schema}
+>
+  <section class="page-hero page-hero--gold tecnologias-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Início</a> · Tecnologias</p>
+      <p class="eyebrow">Equipamentos por objetivo</p>
+      <h1>Tecnologias de <em>Laser Day</em></h1>
+      <p class="lead">
+        Nem todo Laser Day é depilação. As clínicas costumam trabalhar com equipamentos de
+        alta potência, muitos deles em datas programadas, e cada tecnologia atende a um
+        objetivo. Aqui você entende para que serve cada uma e encontra as clínicas do guia
+        que operam com ela.
+      </p>
+      <p class="toc-line tecnologias-toc">
+        {
+          categorias.map((categoria, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <a href={`#${categoria.id}`}>{categoria.titulo}</a>
+            </>
+          ))
+        }
+      </p>
+    </div>
+  </section>
+
+  {
+    categorias.map((categoria, indice) => (
+      <section
+        class:list={[
+          'section',
+          indice % 3 === 0 && 'section-ivory',
+          indice % 3 === 1 && 'section-rose',
+          indice % 3 === 2 && 'section-teal',
+        ]}
+        id={categoria.id}
+      >
+        <div class="wrap">
+          <div class="section-head tecnologias-head">
+            <p class="eyebrow">Por objetivo</p>
+            <h2>{categoria.titulo}</h2>
+            <p>{categoria.descricao}</p>
+          </div>
+
+          <div class="tecnologias-grid">
+            {categoria.tecnologias.map((tecnologia) => {
+              const relacionadas = clinicasPorTecnologia(tecnologia.slug);
+              return (
+                <article class="tecnologia-card" id={tecnologia.slug}>
+                  <p class="tecnologia-spec">{tecnologia.especificacao}</p>
+                  <h3>
+                    {tecnologia.nome}
+                    {tecnologia.fabricante && <span> ({tecnologia.fabricante})</span>}
+                  </h3>
+                  <p>{tecnologia.uso}</p>
+                  {relacionadas.length > 0 && (
+                    <div class="tecnologia-clinicas">
+                      <strong>No guia:</strong>
+                      <ul>
+                        {relacionadas.map((clinica) => (
+                          <li>
+                            <a href={urlClinica(clinica)}>{clinica.nome}</a>
+                            <span>
+                              {clinica.bairro}, {clinica.cidade} – {clinica.estado}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section-fit-short">
+    <div class="wrap">
+      <div class="partner-band">
+        <p class="eyebrow">Antes de agendar</p>
+        <h2>Equipamento não substitui <em style="color:#e3c3d3">avaliação.</em></h2>
+        <p>
+          O nome da tecnologia ajuda a entender o tratamento, mas quem define indicação,
+          parâmetros, sessões e cuidados é a clínica, depois de avaliar você.
+        </p>
+        <div class="partner-actions">
+          <a class="button button-light" href="/clinicas/">Ver clínicas</a>
+          <a class="button button-outline" href="/guia/">Ler o guia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
