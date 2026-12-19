@@ -140,7 +140,7 @@ export const clinicas: Clinica[] = [
     formatoPagina: 'onepage',
     tema: { primaria: '#b84a12', primariaEscura: '#7c2d0e', secundaria: '#c98a1b', fundo: '#fff4e8', fundoAlt: '#fde8d7' },
     subtitulo:
-      'Drenagem linfática, limpeza de pele, depilação a laser e cuidados para lipedema, gordura localizada, flacidez e acne.',
+      'Clínica de estética em Santos, no bairro Campo Grande, com drenagem linfática, limpeza de pele, depilação a laser e cuidados para lipedema, gordura localizada, flacidez e acne.',
     diferenciais: ['Avaliação antes da sessão', 'Ácrus, da HTM', 'Horário agendado'],
     sobreTitulo: 'Sobre a Natalia Dias',
     sessaoIntro:
@@ -168,7 +168,7 @@ export const clinicas: Clinica[] = [
       fundo: '#f8ecec',
     },
     nome: 'Natalia Dias Estética e Saúde',
-    h1: 'Natalia Dias Estética e Saúde, clínica de estética em Santos, no bairro Campo Grande',
+    h1: 'Natalia Dias Estética e Saúde',
     nomeAnterior: 'Natália Dias Esteticista',
     profissional: 'Natália Dias',
     cidade: 'Santos',
@@ -561,7 +561,7 @@ export const clinicas: Clinica[] = [
     formatoPagina: 'onepage',
     tema: { primaria: '#d95d14', primariaEscura: '#8a3410', secundaria: '#7a4a21', fundo: '#fff3e6', fundoAlt: '#ffe3cb' },
     subtitulo:
-      'Depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento, ultrassom estético e massagem, sempre com horário agendado e atendimento próximo.',
+      'Clínica de estética no Guarujá, no bairro Jardim Helena Maria, com depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento, ultrassom estético e massagem, sempre com horário agendado.',
     diferenciais: ['Atendimento com horário agendado', 'Estética facial e corporal', 'Jardim Helena Maria, Guarujá'],
     sobreTitulo: 'Sobre a Joanna',
     sessaoIntro:
@@ -589,7 +589,7 @@ export const clinicas: Clinica[] = [
       fundo: '#faf7ee',
     },
     nome: 'Joanna Estética & Saúde',
-    h1: 'Joanna Estética & Saúde, clínica de estética no Guarujá, no bairro Jardim Helena Maria',
+    h1: 'Joanna Estética & Saúde',
     nomeAnterior: 'Joana Esteticista',
     profissional: 'Joanna',
     cidade: 'Guarujá',
