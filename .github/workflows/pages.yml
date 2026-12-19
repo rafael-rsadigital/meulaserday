@@ -1,4 +1,4 @@
-name: Deploy preview to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -20,23 +20,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Prepare static site for project URL
-        run: |
-          mkdir -p _site
-          cp index.html favicon.svg sitemap.xml robots.txt llms.txt _site/
-          cp -R assets clinicas laser-day-em-santos para-clinicas _site/
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          for path in Path('_site').rglob('*.html'):
-              content = path.read_text(encoding='utf-8')
-              content = re.sub(r'((?:href|src)=["\'])/(?!/)', r'\1/meulaserday/', content)
-              path.write_text(content, encoding='utf-8')
-          PY
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Astro site
+        run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     environment:
