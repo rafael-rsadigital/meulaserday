@@ -36,12 +36,12 @@ const faqHome = [
   {
     pergunta: 'O que é o Laser Day?',
     resposta:
-      'É um dia inteiro dedicado à depilação a laser. A clínica aluga o equipamento geralmente por 1 ou 2 dias por mês, recebe o aparelho na data marcada e atende quem agendou. Clínica com equipamento próprio não depende dessa data e agenda com mais flexibilidade.',
+      'É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o equipamento não fica o mês todo: ela aluga o aparelho geralmente por 1 ou 2 dias por mês e atende quem agendou. Hoje, no guia, o Laser Day é de depilação a laser; a proposta está abrindo para outros lasers. Clínica com equipamento próprio agenda com mais flexibilidade.',
     link: '/guia/#o-que-e',
     linkRotulo: 'Como funciona',
   },
   {
-    pergunta: 'Como me preparar para a sessão?',
+    pergunta: 'Como me preparar para a sessão de depilação a laser?',
     resposta:
       'As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento ou produto na região.',
     link: '/guia/#preparo',
@@ -57,7 +57,7 @@ const faqHome = [
   {
     pergunta: 'Como agendo?',
     resposta:
-      'Busque sua cidade ou bairro aqui na página, abra a página da clínica e chame no WhatsApp. É ela quem confirma data ou horário, áreas e valores.',
+      'Busque sua cidade ou bairro aqui na página, abra a página da clínica e chame no WhatsApp. É ela quem confirma data ou horário, tratamento e valores.',
     link: '/clinicas/',
     linkRotulo: 'Ver clínicas',
   },
@@ -72,7 +72,7 @@ const schema = {
       url: 'https://www.meulaserday.com.br/',
       inLanguage: 'pt-BR',
       description:
-        'Guia de clínicas de depilação a laser, em datas programadas (Laser Day) ou com equipamento próprio, com página completa de cada clínica.',
+        'Guia de clínicas que realizam Laser Day, em datas programadas ou com equipamento próprio. Hoje reúne depilação a laser e está abrindo para outros tratamentos a laser.',
     },
     {
       '@type': 'FAQPage',
@@ -88,11 +88,11 @@ const schema = {
 ---
 
 <Base
-  title="Depilação a laser perto de você | Meu Laser Day"
-  description="Clínicas de depilação a laser por cidade e bairro, em datas programadas ou com equipamento próprio. Fale direto com a clínica pelo WhatsApp."
+  title="Laser Day perto de você | Meu Laser Day"
+  description="Encontre clínicas que realizam Laser Day na sua cidade. Hoje o guia reúne depilação a laser, em datas programadas ou com equipamento próprio, e está abrindo para outros tratamentos a laser."
   canonicalPath="/"
   ogImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
-  ogImageAlt="Equipamento de depilação a laser em um Laser Day"
+  ogImageAlt="Equipamento a laser em um Laser Day"
   schema={schema}
   preloadImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
 >
@@ -100,10 +100,10 @@ const schema = {
     <div class="wrap hero-grid hero-grid-limpa">
       <div>
         <p class="eyebrow">Meu Laser Day</p>
-        <h1>Depilação a laser <em>perto de você</em></h1>
+        <h1>Laser Day <em>perto de você</em></h1>
         <p class="lead">
-          Aqui você encontra clínicas de depilação a laser: algumas atendem em datas
-          programadas, o Laser Day, outras têm equipamento próprio. Busque sua cidade ou
+          Aqui você encontra clínicas que realizam Laser Day na sua cidade. Hoje o guia
+          reúne depilação a laser e está abrindo para outros lasers. Busque sua cidade ou
           bairro e fale direto com a clínica.
         </p>
         <form class="search-box" id="busca-home" role="search">
@@ -184,11 +184,12 @@ const schema = {
         <p class="eyebrow">Nunca fez?</p>
         <h2>O que é o Laser Day</h2>
         <p>
-          É um dia inteiro dedicado à depilação a laser. Em muita clínica, o aparelho não
-          fica o mês todo: ela aluga o equipamento geralmente por 1 ou 2 dias por mês,
+          É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o aparelho
+          não fica o mês todo: ela aluga o equipamento geralmente por 1 ou 2 dias por mês,
           recebe o aparelho na data marcada e atende quem agendou. Por isso o Laser Day tem
-          data programada. Já a clínica com equipamento próprio não depende dessa data e
-          agenda com mais flexibilidade.
+          data programada. Hoje, no guia, ele é de depilação a laser; outros lasers entram
+          conforme novas clínicas chegam. Já a clínica com equipamento próprio agenda com
+          mais flexibilidade.
         </p>
       </div>
       <div class="steps">
@@ -200,12 +201,12 @@ const schema = {
         <article class="step">
           <span class="step-number">2</span>
           <h3>Combine o horário</h3>
-          <p>No WhatsApp você confirma data ou horário, áreas e valores.</p>
+          <p>No WhatsApp você confirma data ou horário, tratamento e valores.</p>
         </article>
         <article class="step">
           <span class="step-number">3</span>
           <h3>Avaliação e sessão</h3>
-          <p>Antes da sessão, a profissional avalia sua pele e seus pelos.</p>
+          <p>Antes da sessão, a profissional avalia você e o tratamento indicado.</p>
         </article>
       </div>
     </div>
@@ -246,7 +247,7 @@ const schema = {
         {
           cidades.map((cidade) => (
             <a class="city-card" href={urlCidade(cidade.slug)}>
-              <span class="city-kicker">Depilação a laser</span>
+              <span class="city-kicker">Laser Day</span>
               <strong>
                 {cidade.nome} – {cidade.estado}
               </strong>
@@ -264,9 +265,9 @@ const schema = {
         <p class="eyebrow">Para clínicas</p>
         <h2>Tem clínica? <em style="color:#e3c3d3">Entre para o guia.</em></h2>
         <p>
-          Sua clínica entra no guia com página própria para divulgar a depilação a laser. Quem
-          aluga a Ácrus com a Áurea participa sem custo adicional; quem não aluga pode entrar por
-          assinatura.
+          Sua clínica entra no guia com página própria para divulgar seu Laser Day, seja de
+          depilação a laser ou de outro laser. Quem aluga a Ácrus com a Áurea participa sem
+          custo adicional; quem não aluga pode entrar por assinatura.
         </p>
         <div class="partner-actions">
           <a class="button button-light" href="/para-clinicas/">Para clínicas</a>
@@ -311,7 +312,7 @@ const schema = {
           .join('');
       } else {
         const mensagem = encodeURIComponent(
-          `Olá! Procurei depilação a laser em "${input.value.trim()}" no Meu Laser Day e ainda não tem clínica. Podem me avisar quando tiver?`,
+          `Olá! Procurei Laser Day em "${input.value.trim()}" no Meu Laser Day e ainda não tem clínica. Podem me avisar quando tiver?`,
         );
         resultado.innerHTML = `<div class="result-card">
           <h3>Ainda não tem em “${input.value.trim()}”</h3>
