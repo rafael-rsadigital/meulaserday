@@ -83,7 +83,9 @@ const schema = {
       mainEntityOfPage: { '@id': `${urlPagina}#webpage` },
       image: [
         { '@id': `${urlPagina}#primaryimage` },
-        ...Array.from(new Set([c.foto, ...c.galeria.map((g) => g.src)]))
+        ...Array.from(
+          new Set([c.foto, ...(c.fotoEquipamento ? [c.fotoEquipamento.src] : []), ...c.galeria.map((g) => g.src)]),
+        )
           .filter((src) => src !== c.fotoDestaque.src)
           .map((src) => new URL(src, Astro.site).href),
       ],
@@ -475,7 +477,7 @@ const schema = {
           <div class="section-head">
             <p class="eyebrow">Fotos</p>
             <h2>Fotos da clínica</h2>
-            <p>{c.siteOficial ? 'Fotos do site oficial da clínica.' : `Fotos do perfil ${c.instagram}.`}</p>
+            <p>{c.galeriaDescricao ?? (c.siteOficial ? 'Fotos do site oficial da clínica.' : `Fotos do perfil ${c.instagram}.`)}</p>
           </div>
       <div class="gallery-grid">
         {
