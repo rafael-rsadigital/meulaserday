@@ -278,7 +278,10 @@ const schema = {
         aria-expanded="false"
         aria-controls="op-menu"
       >
-        <span></span><span></span><span></span>
+        <svg class="op-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="op-menu-label">MENU</span>
       </button>
       <nav class="op-nav" id="op-menu" aria-label={`Navegação de ${c.nome}`}>
         <a href="#inicio">Início</a>

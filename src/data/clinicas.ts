@@ -163,6 +163,7 @@ export const clinicas: Clinica[] = [
       alt: 'Natália Dias Estética e Saúde',
       largura: 676,
       altura: 399,
+      fundo: '#f8ecec',
     },
     nome: 'Natalia Dias Estética e Saúde',
     nomeAnterior: 'Natália Dias Esteticista',
