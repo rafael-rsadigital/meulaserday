@@ -158,6 +158,12 @@ export const clinicas: Clinica[] = [
       'Para saber qual procedimento é indicado para o seu caso, agende uma avaliação pelo WhatsApp.',
     ],
     slug: 'nathaliadias',
+    logo: {
+      src: '/assets/images/clinicas/nathaliadias/logo-natalia-dias.jpg',
+      alt: 'Natália Dias Estética e Saúde',
+      largura: 676,
+      altura: 399,
+    },
     nome: 'Natalia Dias Estética e Saúde',
     nomeAnterior: 'Natália Dias Esteticista',
     profissional: 'Natália Dias',

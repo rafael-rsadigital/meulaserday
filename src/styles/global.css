@@ -1425,14 +1425,17 @@ html:has(.onepage) { scroll-padding-top: 84px; }
   .whats-flutuante:active { transform: none; }
 }
 
-/* Onepage enxuta: header só com hambúrguer transparente, passos só com
-   títulos e faixa de crédito no rodapé */
+/* Onepage: faixinha fina de menu com logotipo à esquerda e hambúrguer
+   à direita, fundo claro no tom do fundo do logo para não aparecer caixa */
 .op-header {
-  justify-content: flex-end; background: transparent; backdrop-filter: none;
-  box-shadow: none; pointer-events: none; padding-block: 8px;
+  justify-content: space-between; background: #f8ecec; backdrop-filter: none;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--lp) 22%, white);
+  pointer-events: auto; padding-block: 4px;
 }
 .op-header::after { content: none; }
-.op-menu-toggle { display: block; margin-left: 0; pointer-events: auto; background: transparent; }
+.op-brand { display: inline-flex; align-items: center; min-height: 44px; }
+.op-logo { max-height: 68px; max-width: min(190px, 52vw); }
+.op-menu-toggle { display: block; margin-left: auto; pointer-events: auto; background: transparent; }
 .op-nav {
   display: none; position: absolute; top: 100%; right: max(20px, calc((100% - 1140px) / 2));
   width: min(320px, calc(100vw - 40px)); flex-direction: column; align-items: stretch;
@@ -1476,16 +1479,16 @@ html:has(.onepage) { scroll-padding-top: 72px; }
 }
 .whats-flutuante svg { flex: none; }
 
-/* Onepage sem barra superior: só hambúrguer flutuante transparente sobre a hero */
+/* Onepage: faixinha fina de menu, logotipo à esquerda, hambúrguer à direita */
 .op-header {
-  position: fixed; top: calc(10px + env(safe-area-inset-top, 0px));
-  right: max(16px, calc((100% - 1140px) / 2));
-  width: auto; padding: 0; background: transparent;
-  backdrop-filter: none; box-shadow: none;
+  position: sticky; top: 0; left: 0; right: auto; width: 100%;
+  padding: 4px max(20px, calc((100% - 1140px) / 2));
+  background: #f8ecec; backdrop-filter: none;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--lp) 22%, white);
 }
-.op-nav { top: calc(100% + 8px); right: 0; }
-.onepage .lp-hero { padding-top: clamp(56px, 8svh, 76px); }
-html:has(.onepage) { scroll-padding-top: 16px; }
+.op-nav { top: calc(100% + 8px); right: max(20px, calc((100% - 1140px) / 2)); }
+.onepage .lp-hero { padding-top: clamp(28px, 5svh, 52px); }
+html:has(.onepage) { scroll-padding-top: 84px; }
 
 /* Faixa de crédito colada no fim da página, cor distinta do rodapé */
 .onepage .op-footer { padding: 40px 0 0; }
