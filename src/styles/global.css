@@ -1258,3 +1258,11 @@ html:has(.onepage) { scroll-padding-top: 84px; }
 @media (min-width: 901px) {
   .onepage .lp-hero { min-height: calc(100svh - 65px); }
 }
+
+/* Hero da home limpa: sem painel lateral, ponteira respirando à direita */
+.hero-grid-limpa { grid-template-columns: minmax(0, 680px); }
+.hero-grid-limpa > div { min-width: 0; }
+.hero-grid-limpa .agenda { max-width: 680px; }
+@media (max-width: 900px) {
+  .hero-grid-limpa { grid-template-columns: minmax(0, 1fr); }
+}

@@ -20,10 +20,12 @@ const dadosBusca = clinicas.map((c) => ({
   urlCidade: urlCidade(c.cidadeSlug),
   whats: whatsappClinica(c),
 }));
-// Agenda da home: Laser Days com data, em ordem, e quem tem equipamento próprio.
-const agenda = [...clinicas].sort((a, b) =>
-  (a.proximaDataISO ?? '9999-12-31').localeCompare(b.proximaDataISO ?? '9999-12-31'),
-);
+// Agenda da home: equipamento próprio sempre no topo; depois, Laser Days por data.
+const agenda = [...clinicas].sort((a, b) => {
+  if (!a.proximaDataISO && b.proximaDataISO) return -1;
+  if (a.proximaDataISO && !b.proximaDataISO) return 1;
+  return (a.proximaDataISO ?? '').localeCompare(b.proximaDataISO ?? '');
+});
 const dataCurta = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
 const diaSemana = (iso: string) =>
@@ -49,7 +51,7 @@ const schema = {
   preloadImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
 >
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-grid hero-grid-limpa">
       <div>
         <p class="eyebrow">Meu Laser Day</p>
         <h1>Depilação a laser <em>perto de você</em></h1>
@@ -83,14 +85,12 @@ const schema = {
                     {c.proximaDataISO ? (
                       <>
                         <strong>{dataCurta(c.proximaDataISO)}</strong>
-                        <span>
-                          {diaSemana(c.proximaDataISO)} · {c.cidade}
-                        </span>
+                        <span>{diaSemana(c.proximaDataISO)}</span>
                       </>
                     ) : (
                       <>
                         <strong>Datas flexíveis</strong>
-                        <span>equipamento próprio · {c.cidade}</span>
+                        <span>equipamento próprio</span>
                       </>
                     )}
                   </div>
@@ -107,49 +107,6 @@ const schema = {
               ))
             }
           </ul>
-        </div>
-      </div>
-      <div class="guide-panel" aria-label="Como funciona">
-        <div class="guide-panel-head">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <div>
-            <strong>Como funciona</strong>
-            <span>Em três passos</span>
-          </div>
-        </div>
-        <ol class="guide-panel-steps">
-          <li>
-            <span class="step-number">1</span>
-            <div>
-              <strong>Busque sua cidade</strong>
-              <p>Ou o bairro. O guia mostra quem já participa.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-number">2</span>
-            <div>
-              <strong>Abra a página da clínica</strong>
-              <p>Endereço, disponibilidade, dúvidas frequentes e contato.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-number">3</span>
-            <div>
-              <strong>Chame no WhatsApp</strong>
-              <p>Horário, áreas e valores quem passa é a clínica.</p>
-            </div>
-          </li>
-        </ol>
-        <div class="guide-panel-cities">
-          <span>Onde já tem</span>
-          <div class="chip-row" style="margin:0">
-            {cidades.map((cidade) => (
-              <a class="chip" href={urlCidade(cidade.slug)}>
-                {cidade.nome} – {cidade.estado}
-              </a>
-            ))}
-            <a class="chip" href="/guia/">Guia</a>
-          </div>
         </div>
       </div>
     </div>
