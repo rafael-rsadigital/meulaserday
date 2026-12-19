@@ -1742,3 +1742,46 @@ html:has(.onepage) { scroll-padding-top: 16px; }
   .onepage .lp-hero { min-height: 0; }
   .onepage .hero-photo img { max-height: calc(100svh - 260px); }
 }
+
+/* Faixa MENU mais fininha nas onepages */
+.op-menu-toggle { height: 36px; gap: 8px; font-size: 13px; letter-spacing: .18em; }
+.op-menu-icon { width: 16px; height: 16px; }
+@media (max-width: 640px) {
+  .op-menu-toggle { height: 34px; }
+}
+
+/* Galeria em modo storie dentro da seção, sem bolinha de destaque:
+   imagem expandida em formato vertical, barrinha em cima, toque nas
+   laterais sem seta visível e sem legenda. */
+.story-embed {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: min(430px, 100%, calc(min(78svh, 760px) * 9 / 16));
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  border-radius: 18px;
+  background: var(--lp-escura);
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--lp-escura) 28%, transparent);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+.story-embed .story-stage { position: absolute; inset: 0; margin: 0; }
+.story-embed .story-stage img,
+.story-embed .story-stage video {
+  display: block; width: 100%; height: 100%;
+  max-width: none; max-height: none; object-fit: cover;
+}
+.story-embed .story-stage [hidden] { display: none; }
+.story-embed .story-progress {
+  top: 12px; left: 12px; right: 12px;
+  filter: drop-shadow(0 1px 4px rgba(0,0,0,.45));
+}
+.story-embed .story-tap { top: 0; bottom: 0; }
+.story-embed .story-tap:focus-visible {
+  outline: 3px solid #f6c453; outline-offset: -3px;
+}
+@media (max-width: 640px) {
+  .story-embed {
+    width: min(100%, calc(min(80svh, 680px) * 9 / 16));
+    border-radius: 14px;
+  }
+}

@@ -509,22 +509,25 @@ const schema = {
             <div class="section-head lp-head">
               <p class="eyebrow lp-eyebrow">{onepage ? '05 — Galeria' : 'Fotos'}</p>
               <h2>{onepage ? 'Galeria' : 'Meu espaço e meu atendimento'}</h2>
-              <p>{c.galeriaDescricao ?? 'Um pouco do meu atendimento.'}</p>
+              {!onepage && <p>{c.galeriaDescricao ?? 'Um pouco do meu atendimento.'}</p>}
             </div>
             {onepage ? (
-              <div class="stories-row" role="list" aria-label={`Fotos de ${c.nome}`}>
-                {storyItems.map((midia, i) => (
-                  <button
-                    class="story-circle"
-                    type="button"
-                    role="listitem"
-                    data-story-open={i}
-                    aria-label={`Abrir foto ${i + 1} de ${storyItems.length}: ${midia.alt}`}
-                  >
-                    <span class="story-ring"><img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" /></span>
-                    <span class="story-label">{i === 0 ? c.profissional.split(' ')[0] : `Foto ${i + 1}`}</span>
-                  </button>
-                ))}
+              <div class="story-embed" data-story-embed role="region" aria-label={`Galeria de fotos de ${c.nome}`}>
+                <div class="story-progress" aria-hidden="true">
+                  {storyItems.map((_, i) => (
+                    <span data-story-progress={i}><span data-story-progress-fill></span></span>
+                  ))}
+                </div>
+                <button class="story-tap story-tap-prev" type="button" data-story-prev aria-label="Foto anterior"></button>
+                <figure class="story-stage">
+                  <img data-story-image src={storyItems[0].src} alt={storyItems[0].alt} width={storyItems[0].largura} height={storyItems[0].altura} loading="lazy" />
+                  <video data-story-video playsinline muted preload="metadata" hidden></video>
+                </figure>
+                <button class="story-tap story-tap-next" type="button" data-story-next aria-label="Próxima foto"></button>
+                <p class="visually-hidden" data-story-count aria-live="polite"></p>
+                <div hidden>
+                  {storyItems.map((midia) => <span data-story-item data-src={midia.src} data-alt={midia.alt} data-type={/\.(mp4|webm|mov)$/i.test(midia.src) ? 'video' : 'image'}></span>)}
+                </div>
               </div>
             ) : (
               <div class="gallery-grid">
@@ -543,13 +546,22 @@ const schema = {
               <p class="eyebrow lp-eyebrow">05 — Galeria</p>
               <h2>Galeria</h2>
             </div>
-            <div class="stories-row" role="list" aria-label={`Fotos de ${c.nome}`}>
-              {storyItems.map((midia, i) => (
-                <button class="story-circle" type="button" role="listitem" data-story-open={i} aria-label={`Abrir foto ${i + 1} de ${storyItems.length}: ${midia.alt}`}>
-                  <span class="story-ring"><img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" /></span>
-                  <span class="story-label">{c.profissional.split(' ')[0]}</span>
-                </button>
-              ))}
+            <div class="story-embed" data-story-embed role="region" aria-label={`Galeria de fotos de ${c.nome}`}>
+              <div class="story-progress" aria-hidden="true">
+                {storyItems.map((_, i) => (
+                  <span data-story-progress={i}><span data-story-progress-fill></span></span>
+                ))}
+            </div>
+              <button class="story-tap story-tap-prev" type="button" data-story-prev aria-label="Foto anterior"></button>
+              <figure class="story-stage">
+                <img data-story-image src={storyItems[0].src} alt={storyItems[0].alt} width={storyItems[0].largura} height={storyItems[0].altura} loading="lazy" />
+                <video data-story-video playsinline muted preload="metadata" hidden></video>
+              </figure>
+              <button class="story-tap story-tap-next" type="button" data-story-next aria-label="Próxima foto"></button>
+              <p class="visually-hidden" data-story-count aria-live="polite"></p>
+              <div hidden>
+                {storyItems.map((midia) => <span data-story-item data-src={midia.src} data-alt={midia.alt} data-type={/\.(mp4|webm|mov)$/i.test(midia.src) ? 'video' : 'image'}></span>)}
+            </div>
             </div>
           </>
         )}
@@ -733,26 +745,6 @@ const schema = {
     </footer>
   )}
 
-  {onepage && storyItems.length > 0 && (
-    <dialog class="story-viewer" data-story-viewer aria-label={`Galeria de fotos de ${c.nome}`}>
-      <div class="story-progress" aria-hidden="true">
-        {storyItems.map((_, i) => (
-          <span data-story-progress={i}><span data-story-progress-fill></span></span>
-        ))}
-      </div>
-      <button class="story-close" type="button" data-story-close aria-label="Fechar galeria">×</button>
-      <button class="story-tap story-tap-prev" type="button" data-story-prev aria-label="Foto anterior"></button>
-      <figure class="story-stage">
-        <img data-story-image src={storyItems[0].src} alt={storyItems[0].alt} />
-        <video data-story-video playsinline preload="metadata" hidden></video>
-      </figure>
-      <button class="story-tap story-tap-next" type="button" data-story-next aria-label="Próxima foto"></button>
-      <p class="visually-hidden" data-story-count aria-live="polite"></p>
-      <div hidden>
-        {storyItems.map((midia) => <span data-story-item data-src={midia.src} data-alt={midia.alt} data-type={/\.(mp4|webm|mov)$/i.test(midia.src) ? 'video' : 'image'}></span>)}
-      </div>
-    </dialog>
-  )}
 
   {onepage ? (
     <a
@@ -801,31 +793,33 @@ const schema = {
       ).observe(opFooter);
     }
 
-    // Galeria simulando stories: abre ampliado, passa sozinho com a
-    // barrinha de progresso, toque nas laterais avança/volta sem seta
-    // visível, segurar pausa, Esc/X fecha. Sem legenda.
-    const storyViewer = document.querySelector('[data-story-viewer]');
-    if (storyViewer instanceof HTMLDialogElement) {
-      const items = [...storyViewer.querySelectorAll('[data-story-item]')];
-      const image = storyViewer.querySelector('[data-story-image]');
-      const video = storyViewer.querySelector('[data-story-video]');
-      const count = storyViewer.querySelector('[data-story-count]');
-      const fills = [...storyViewer.querySelectorAll('[data-story-progress-fill]')];
-      const prev = storyViewer.querySelector('[data-story-prev]');
-      const next = storyViewer.querySelector('[data-story-next]');
+    // Galeria em modo storie dentro da seção: imagem expandida passando
+    // sozinha e repetindo em loop, barrinha de progresso em cima, toque
+    // nas laterais avança/volta sem seta visível, segurar pausa. Sem
+    // legenda. Pausa fora da tela, com a aba oculta e em
+    // prefers-reduced-motion.
+    const storyEmbed = document.querySelector('[data-story-embed]');
+    if (storyEmbed instanceof HTMLElement) {
+      const items = [...storyEmbed.querySelectorAll('[data-story-item]')];
+      const image = storyEmbed.querySelector('[data-story-image]');
+      const video = storyEmbed.querySelector('[data-story-video]');
+      const count = storyEmbed.querySelector('[data-story-count]');
+      const fills = [...storyEmbed.querySelectorAll('[data-story-progress-fill]')];
+      const prev = storyEmbed.querySelector('[data-story-prev]');
+      const next = storyEmbed.querySelector('[data-story-next]');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const IMAGE_MS = 5000;
       let current = 0;
-      let lastTrigger = null;
       let raf = 0;
       let startedAt = 0;
       let elapsed = 0;
       let duration = IMAGE_MS;
-      let paused = false;
+      let visible = false;
       let holding = false;
       let holdTimer = 0;
       let suppressTap = false;
 
+      const canPlay = () => visible && !document.hidden && !holding && !reducedMotion.matches;
       const setProgress = (fraction) => {
         fills.forEach((fill, i) => {
           const value = i < current ? 1 : i === current ? Math.min(1, Math.max(0, fraction)) : 0;
@@ -837,41 +831,41 @@ const schema = {
         raf = 0;
       };
       const tick = (now) => {
-        if (!storyViewer.open || paused) return;
+        if (!canPlay()) return;
         if (!startedAt) startedAt = now;
         const total = elapsed + (now - startedAt);
         setProgress(duration ? total / duration : 1);
         if (total >= duration) {
-          advance(1, true);
+          advance(1);
           return;
         }
         raf = requestAnimationFrame(tick);
       };
       const startClock = () => {
         stopClock();
-        if (reducedMotion.matches || paused || !storyViewer.open) {
-          setProgress(reducedMotion.matches ? 1 : duration ? elapsed / duration : 0);
+        if (!canPlay()) {
+          setProgress(duration ? elapsed / duration : 0);
           return;
         }
         startedAt = 0;
         raf = requestAnimationFrame(tick);
       };
-      const pause = () => {
-        if (paused) return;
-        paused = true;
+      const freeze = () => {
         if (startedAt) elapsed += performance.now() - startedAt;
         startedAt = 0;
         stopClock();
         if (video instanceof HTMLVideoElement && !video.hidden) video.pause();
       };
-      const resume = () => {
-        if (!paused || holding) return;
-        paused = false;
-        if (video instanceof HTMLVideoElement && !video.hidden) video.play().catch(() => {});
-        startClock();
+      const syncPlayback = () => {
+        if (canPlay()) {
+          if (video instanceof HTMLVideoElement && !video.hidden) video.play().catch(() => {});
+          startClock();
+        } else {
+          freeze();
+        }
       };
       const show = (index) => {
-        current = Math.max(0, Math.min(index, items.length - 1));
+        current = ((index % items.length) + items.length) % items.length;
         const item = items[current];
         const src = item?.getAttribute('data-src') || '';
         const isVideo = item?.getAttribute('data-type') === 'video';
@@ -891,14 +885,14 @@ const schema = {
             if (video.getAttribute('src') !== src) video.src = src;
             video.currentTime = 0;
             video.muted = true;
-            video.play().catch(() => {});
+            if (canPlay()) video.play().catch(() => {});
           } else {
             video.removeAttribute('src');
             video.load();
           }
         }
         // Pré-carrega a próxima foto para a troca não piscar.
-        const nextItem = items[current + 1];
+        const nextItem = items[(current + 1) % items.length];
         if (nextItem?.getAttribute('data-type') === 'image') {
           const preload = new Image();
           preload.src = nextItem.getAttribute('data-src') || '';
@@ -907,18 +901,7 @@ const schema = {
         setProgress(0);
         startClock();
       };
-      const advance = (step, automatic = false) => {
-        const target = current + step;
-        if (target >= items.length) {
-          if (automatic) storyViewer.close();
-          return;
-        }
-        if (target < 0) {
-          show(0);
-          return;
-        }
-        show(target);
-      };
+      const advance = (step) => show(current + step);
       if (video instanceof HTMLVideoElement) {
         video.addEventListener('loadedmetadata', () => {
           if (Number.isFinite(video.duration) && video.duration > 0) {
@@ -927,33 +910,21 @@ const schema = {
             startClock();
           }
         });
-        video.addEventListener('ended', () => advance(1, true));
+        video.addEventListener('ended', () => advance(1));
       }
-      document.querySelectorAll('[data-story-open]').forEach((button) => {
-        button.addEventListener('click', () => {
-          lastTrigger = button;
-          paused = false;
-          holding = false;
-          if (!storyViewer.open) storyViewer.showModal();
-          show(Number(button.getAttribute('data-story-open') || 0));
-          storyViewer.querySelector('[data-story-close]')?.focus();
-        });
-      });
-      storyViewer.querySelector('[data-story-close]')?.addEventListener('click', () => storyViewer.close());
       prev?.addEventListener('click', () => { if (!suppressTap) advance(-1); });
       next?.addEventListener('click', () => { if (!suppressTap) advance(1); });
-      storyViewer.addEventListener('keydown', (evento) => {
+      storyEmbed.addEventListener('keydown', (evento) => {
         if (evento.key === 'ArrowLeft') advance(-1);
         if (evento.key === 'ArrowRight') advance(1);
       });
       // Segurar pausa; toque curto nas laterais navega pelo clique.
-      storyViewer.addEventListener('pointerdown', (evento) => {
-        if (evento.target.closest('[data-story-close]')) return;
+      storyEmbed.addEventListener('pointerdown', () => {
         suppressTap = false;
         holdTimer = window.setTimeout(() => {
           holding = true;
           suppressTap = true;
-          pause();
+          syncPlayback();
         }, 220);
       });
       const endHold = () => {
@@ -961,27 +932,26 @@ const schema = {
         if (holding) {
           holding = false;
           window.setTimeout(() => { suppressTap = false; }, 80);
-          resume();
+          syncPlayback();
         }
       };
-      storyViewer.addEventListener('pointerup', endHold);
-      storyViewer.addEventListener('pointercancel', endHold);
-      document.addEventListener('visibilitychange', () => {
-        if (!storyViewer.open) return;
-        if (document.hidden) pause();
-        else resume();
-      });
-      reducedMotion.addEventListener?.('change', () => {
-        if (reducedMotion.matches) { stopClock(); setProgress(1); }
-        else startClock();
-      });
-      storyViewer.addEventListener('close', () => {
-        stopClock();
-        paused = false;
-        holding = false;
-        if (video instanceof HTMLVideoElement) video.pause();
-        lastTrigger?.focus();
-      });
+      storyEmbed.addEventListener('pointerup', endHold);
+      storyEmbed.addEventListener('pointercancel', endHold);
+      storyEmbed.addEventListener('pointerleave', endHold);
+      document.addEventListener('visibilitychange', syncPlayback);
+      reducedMotion.addEventListener?.('change', syncPlayback);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(
+          (entradas) => {
+            visible = entradas[0].isIntersecting;
+            syncPlayback();
+          },
+          { threshold: 0.35 },
+        ).observe(storyEmbed);
+      } else {
+        visible = true;
+      }
+      show(0);
     }
 
     // Carrossel de depoimentos: rolagem horizontal com snap e botões.
