@@ -34,6 +34,8 @@ export interface Clinica {
   /** Slug da landing page: /laser-day-em-<cidadeSlug>/<slug>/ */
   slug: string;
   nome: string;
+  /** Nome anterior da empresa, para continuidade da entidade no schema. */
+  nomeAnterior?: string;
   profissional: string;
   cidade: string;
   cidadeSlug: string;
@@ -72,7 +74,8 @@ export interface Clinica {
 export const clinicas: Clinica[] = [
   {
     slug: 'nathaliadias',
-    nome: 'Natália Dias Esteticista',
+    nome: 'Natalia Dias Estética e Saúde',
+    nomeAnterior: 'Natália Dias Esteticista',
     profissional: 'Natália Dias',
     cidade: 'Santos',
     cidadeSlug: 'santos',

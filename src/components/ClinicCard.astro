@@ -9,9 +9,10 @@ const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} d
 ---
 
 <article class="clinic-card" data-busca={busca}>
-  <a class="clinic-card-photo" href={urlClinica(c)} aria-label={`Ver página de ${c.nome}`}>
-    <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
-  </a>
+  <div class="clinic-card-band" aria-hidden="true">
+    <span class="clinic-card-band-kicker">Laser Day · depilação a laser</span>
+    <span class="clinic-card-band-place">{c.bairro} · {c.cidade} – {c.estado}</span>
+  </div>
   <div class="clinic-card-body">
     <p class="chip-row">
       <span class="chip">{c.bairro} · {c.cidade} – {c.estado}</span>
