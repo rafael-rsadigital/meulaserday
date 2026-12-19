@@ -159,7 +159,7 @@ export const clinicas: Clinica[] = [
       'Na clínica são realizados os procedimentos listados ao lado: depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
       'Para saber qual procedimento é indicado para o seu caso, agende uma avaliação pelo WhatsApp.',
     ],
-    slug: 'nathaliadias',
+    slug: 'nataliadias',
     logo: {
       src: '/assets/images/clinicas/nathaliadias/logo-natalia-dias.png',
       alt: 'Natália Dias Estética e Saúde',

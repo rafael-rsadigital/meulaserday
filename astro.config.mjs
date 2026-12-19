@@ -9,11 +9,16 @@ export default defineConfig({
   redirects: {
     '/clinicas/': '/#proximos',
     '/guia/': '/tecnologias/',
+    // Rota antiga da Natalia, com h: mantém links já compartilhados e o
+    // botão do Perfil da Empresa funcionando.
+    '/laser-day-em-santos/nathaliadias/': '/laser-day-em-santos/nataliadias/',
   },
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.endsWith('/clinicas/') && !page.endsWith('/guia/'),
+        !page.endsWith('/clinicas/') &&
+        !page.endsWith('/guia/') &&
+        !page.endsWith('/laser-day-em-santos/nathaliadias/'),
     }),
   ],
 });
