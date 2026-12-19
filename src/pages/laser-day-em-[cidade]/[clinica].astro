@@ -24,10 +24,12 @@ const prepCidade = c.cidadeSlug === 'guaruja' ? 'no' : 'em';
 const laserDayCidade = `Laser Day ${prepCidade} ${c.cidade}`;
 const prepBairro = c.bairro === 'Enseada' ? 'na' : 'no';
 const tituloH1 = c.h1 ?? `${c.nome} ${prepBairro} ${c.bairro}, ${c.cidade}`;
-// Padrão original do H1: só o bairro em itálico serifado na cor da
-// identidade; nome, cidade e restante em Manrope escuro.
-const h1Destaques = [c.bairro];
-const h1Partes = tituloH1.split(new RegExp(`(${h1Destaques.join('|')})`));
+// H1 só com o nome da empresa: marca em serifada elegante e
+// complemento ("Estética e Saúde") em caixa alta espaçada, na
+// identidade de cada clínica. Texto integral preservado no HTML.
+const h1Match = tituloH1.match(/^(.*?)\s*-?\s*(Estética.*)$/);
+const h1Marca = h1Match ? h1Match[1] : tituloH1;
+const h1Complemento = h1Match ? h1Match[2] : '';
 const whats = whatsappClinica(c);
 const storyItems = c.galeria.length
   ? c.galeria
@@ -314,7 +316,7 @@ const schema = {
           {!onepage && (
             <p class="eyebrow lp-eyebrow">{c.profissional} · {c.bairro}, {c.cidade} – {c.estado}</p>
           )}
-          <h1>{h1Partes.map((parte) => (h1Destaques.includes(parte) ? <em>{parte}</em> : parte))}</h1>
+          <h1 class="h1-clinica"><span class="h1-marca">{h1Marca}</span>{h1Complemento && <> <span class="h1-complemento">{h1Complemento}</span></>}</h1>
           <p class="lead lp-lead">{c.subtitulo}</p>
           {!onepage && <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>}
 

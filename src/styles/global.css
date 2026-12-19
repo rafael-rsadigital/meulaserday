@@ -1785,3 +1785,38 @@ html:has(.onepage) { scroll-padding-top: 16px; }
     border-radius: 14px;
   }
 }
+
+/* H1 da clínica: nome da empresa com presença de marca.
+   Marca em serifada elegante na cor escura da identidade e
+   complemento em caixa alta espaçada com filete dourado/da marca. */
+.lp .h1-clinica { margin-bottom: 18px; text-wrap: balance; }
+.lp .h1-marca {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(46px, 6.2vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  color: color-mix(in srgb, var(--lp-escura) 90%, black);
+}
+.lp .h1-complemento {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(13px, 1.55vw, 16px);
+  line-height: 1.45;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--lp);
+}
+.lp .h1-complemento::before {
+  content: ""; flex: none;
+  width: 46px; height: 2px;
+  background: linear-gradient(90deg, var(--lp-sec), var(--lp));
+}
+@media (max-width: 640px) {
+  .lp .h1-marca { font-size: clamp(40px, 12.5vw, 52px); }
+  .lp .h1-complemento { gap: 12px; margin-top: 13px; font-size: 12px; letter-spacing: 0.22em; }
+  .lp .h1-complemento::before { width: 32px; }
+}
