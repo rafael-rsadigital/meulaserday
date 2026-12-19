@@ -965,3 +965,5 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); }
   .lp-photo { box-shadow: 8px 8px 0 color-mix(in srgb, var(--lp) 55%, transparent), 0 18px 30px rgba(46,24,48,.18); }
   .lp-texto { font-size: 16px; }
 }
+.lp-coluna-texto > div { max-width: 760px; }
+.lp-gallery-item img { display: block; }

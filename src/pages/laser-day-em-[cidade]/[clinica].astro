@@ -291,7 +291,6 @@ const schema = {
             loading="eager"
             fetchpriority="high"
           />
-          <figcaption>{c.fotoDestaque.legenda}</figcaption>
         </figure>
       </div>
     </div>
@@ -301,7 +300,6 @@ const schema = {
     <div class="wrap two-col lp-sobre-grid">
       <figure class={c.fotoLargura <= 200 ? 'sobre-foto sobre-foto-pequena lp-photo' : 'sobre-foto lp-photo'}>
         <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
-        <figcaption><strong>{c.nome}</strong> · {c.bairro}, {c.cidade} – {c.estado}</figcaption>
       </figure>
       <div>
         <p class="eyebrow lp-eyebrow">Eu sou {c.profissional}</p>
@@ -347,7 +345,7 @@ const schema = {
   </section>
 
   <section class="section lp-section lp-section-clara" id="tecnologia" style="scroll-margin-top:90px">
-    <div class="wrap two-col">
+    <div class={c.fotoEquipamento ? "wrap two-col" : "wrap lp-coluna-texto"}>
       <div>
         <p class="eyebrow lp-eyebrow">{c.equipamento ? 'Tecnologia' : 'Antes de começar'}</p>
         <h2>{c.tecnologiaTitulo}</h2>
@@ -364,19 +362,8 @@ const schema = {
             loading="lazy"
             style="height:340px"
           />
-          <figcaption>
-            {c.fotoEquipamento.legenda}{' '}
-            {c.fotoEquipamento.instagramUrl && (
-              <a href={c.fotoEquipamento.instagramUrl} target="_blank" rel="noopener noreferrer">Ver no Instagram</a>
-            )}
-          </figcaption>
         </figure>
-      ) : (
-        <div class="lp-atendimento-card">
-          <h3>Para quem é</h3>
-          {c.atendimentoTexto.map((paragrafo) => <p>{paragrafo}</p>)}
-        </div>
-      )}
+      ) : null}
     </div>
   </section>
 
@@ -424,14 +411,7 @@ const schema = {
             <div class="gallery-grid">
               {c.galeria.map((midia) => (
                 <figure class="gallery-item lp-gallery-item">
-                  {midia.instagramUrl || midia.link ? (
-                    <a href={midia.instagramUrl ?? midia.link} target="_blank" rel="noopener noreferrer">
-                      <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
-                    </a>
-                  ) : (
-                    <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
-                  )}
-                  <figcaption>{midia.legenda}</figcaption>
+                  <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
                 </figure>
               ))}
             </div>
@@ -439,7 +419,7 @@ const schema = {
         )}
         {c.videos.map((video) => (
           <div class="video-card lp-video" style="margin-top:30px">
-            <a class="video-thumb" href={video.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Assistir: ${video.titulo} (abre o Instagram)`}>
+            <div class="video-thumb">
               <img
                 src={video.poster}
                 alt={video.posterAlt}
@@ -448,15 +428,13 @@ const schema = {
                 loading="lazy"
                 style={video.posterLargura <= 200 ? 'width:150px;height:150px;margin:28px auto;object-fit:cover' : undefined}
               />
-              <span class="video-play"><span>▶ Assistir</span></span>
-            </a>
+            </div>
             <div>
               <p class="eyebrow lp-eyebrow-claro">Vídeo</p>
               <h3>{video.titulo}</h3>
               <p>{video.descricao}</p>
               <div class="result-actions">
-                <a class="button button-light" href={video.instagramUrl} target="_blank" rel="noopener noreferrer">Ver vídeo</a>
-                <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
               </div>
             </div>
           </div>
@@ -545,7 +523,7 @@ const schema = {
               : 'Quer saber minha próxima data?'}
         </h2>
         <p>
-          Me chama no WhatsApp, diz que veio pelo Meu Laser Day e eu confirmo
+          Me chama no WhatsApp, diz que veio pelo MeuLaserDay e eu confirmo
           {c.modelo === 'equipamento-proprio' ? ' horário, áreas e valores.' : ' seu horário, áreas e valores.'}
         </p>
         <div class="result-actions">

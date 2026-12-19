@@ -169,7 +169,7 @@ export const clinicas: Clinica[] = [
       alt: 'Natália Dias ao lado do equipamento de depilação a laser Ácrus da HTM, em Santos',
       largura: 1080,
       altura: 1350,
-      legenda: 'Eu com o Ácrus, da HTM, aparelho do meu Laser Day.',
+      legenda: 'Com o Ácrus, da HTM.',
       instagramUrl: 'https://www.instagram.com/p/DfpVCu2jqk-/',
     },
     formacao: 'Estética e Cosmética desde 2020 (Faculdade São Judas, Campus Unimonte)',
@@ -182,7 +182,7 @@ export const clinicas: Clinica[] = [
       alt: 'Equipamento de depilação a laser Ácrus da HTM usado no Laser Day da Natália Dias em Santos',
       largura: 640,
       altura: 432,
-      legenda: 'O Ácrus, da HTM, em um dos meus Laser Days.',
+      legenda: 'Ácrus, da HTM.',
       instagramUrl: 'https://www.instagram.com/reel/De2eUwNB83A/',
     },
     servicos: [
@@ -208,7 +208,7 @@ export const clinicas: Clinica[] = [
         alt: 'Equipamento de depilação a laser Ácrus da HTM usado no Laser Day da Natália Dias em Santos',
         largura: 640,
         altura: 432,
-        legenda: 'O Ácrus, da HTM, em um dos meus Laser Days.',
+        legenda: 'Ácrus, da HTM.',
         instagramUrl: 'https://www.instagram.com/reel/De2eUwNB83A/',
       },
       {
@@ -216,7 +216,7 @@ export const clinicas: Clinica[] = [
         alt: 'Natália Dias apresentando a limpeza de pele personalizada em Santos',
         largura: 1080,
         altura: 1350,
-        legenda: 'Limpeza de pele, outro atendimento meu.',
+        legenda: 'Limpeza de pele.',
         instagramUrl: 'https://www.instagram.com/p/Dcv7ywzjkc3/',
       },
       {
@@ -224,15 +224,14 @@ export const clinicas: Clinica[] = [
         alt: 'Feedback de cliente sobre limpeza de pele publicado no Instagram da Natália Dias',
         largura: 1080,
         altura: 1440,
-        legenda: 'Retorno de uma cliente minha, publicado no meu Instagram.',
+        legenda: 'Retorno de cliente.',
         instagramUrl: 'https://www.instagram.com/p/DdaHWO0OWat/',
       },
     ],
     videos: [
       {
         titulo: 'Um dos meus Laser Days',
-        descricao:
-          'Um dos meus dias de Laser Day, postado no meu Instagram.',
+        descricao: 'Um dos meus dias de Laser Day.',
         poster: '/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg',
         posterAlt: 'Equipamento Ácrus da HTM em um Laser Day em Santos',
         posterLargura: 640,
@@ -353,17 +352,10 @@ export const clinicas: Clinica[] = [
       alt: 'Grazielle Diniz segurando o aplicador do laser na clínica, na Enseada, Guarujá',
       largura: 1080,
       altura: 1065,
-      legenda: 'Eu com o aplicador do laser aqui na clínica, na Enseada. Foto do meu Instagram.',
+      legenda: 'Com o aplicador do laser.',
       instagramUrl: 'https://www.instagram.com/reel/DdwQCqjo3_N/',
     },
-    fotoEquipamento: {
-      src: '/assets/images/clinicas/graziellediniz/sala-equipamentos-grazielle-diniz-guaruja.jpg',
-      alt: 'Sala de atendimento da Grazielle Diniz com os equipamentos, na Enseada, Guarujá',
-      largura: 1200,
-      altura: 900,
-      legenda: 'Minha sala de atendimento, com o Ácrus entre os equipamentos. Foto do meu Perfil da Empresa no Google.',
-    },
-    galeriaDescricao: 'Fotos reais do meu atendimento, do meu Instagram e do meu Perfil da Empresa no Google.',
+    galeriaDescricao: 'Um pouco do meu atendimento.',
     formacao: 'Cosmetologia e Estética, mais de 8 anos de área',
     cargo: 'Esteticista e cosmetóloga',
     equipamento: 'Ácrus HTM Triple Wave',
@@ -403,14 +395,14 @@ export const clinicas: Clinica[] = [
         alt: 'Grazielle Diniz em atendimento facial na clínica, no Guarujá',
         largura: 1000,
         altura: 1333,
-        legenda: 'Atendimento facial aqui na clínica. Foto do meu Perfil da Empresa no Google.',
+        legenda: 'Atendimento facial.',
       },
       {
         src: '/assets/images/clinicas/graziellediniz/limpeza-de-pele-real-grazielle-diniz-guaruja.jpg',
         alt: 'Detalhe de cuidado facial com esfera de gelo na clínica da Grazielle Diniz, Guarujá',
         largura: 1200,
         altura: 827,
-        legenda: 'Limpeza de pele e terapias faciais. Foto do meu Instagram.',
+        legenda: 'Limpeza de pele.',
         instagramUrl: 'https://www.instagram.com/p/Dg0FXYsoJH9/',
       },
       {
@@ -418,14 +410,14 @@ export const clinicas: Clinica[] = [
         alt: 'Grazielle Diniz atendendo cliente na maca, na Enseada, Guarujá',
         largura: 900,
         altura: 1599,
-        legenda: 'Atendendo aqui na clínica. Foto do meu Instagram.',
+        legenda: 'Em atendimento.',
         instagramUrl: 'https://www.instagram.com/reel/DdJvKg4RW_k/',
       },
     ],
     videos: [
       {
         titulo: 'Preparo da sessão',
-        descricao: 'No meu Instagram, eu explico como se preparar para a sessão de laser.',
+        descricao: 'Como se preparar para a sessão de laser, sem complicação.',
         poster: '/assets/images/clinicas/graziellediniz/grazielle-diniz-com-laser-enseada-guaruja.jpg',
         posterAlt: 'Grazielle Diniz segurando o aplicador do laser na clínica, na Enseada, Guarujá',
         posterLargura: 1080,
@@ -541,7 +533,7 @@ export const clinicas: Clinica[] = [
       alt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
       largura: 150,
       altura: 150,
-      legenda: 'Eu, Joana, do @joannaestetica. Foto do meu perfil no Instagram.',
+      legenda: 'Joana.',
       instagramUrl: 'https://www.instagram.com/joannaestetica/',
     },
     formacao: 'Esteticista · Fisioterapia em formação',
@@ -563,8 +555,8 @@ export const clinicas: Clinica[] = [
     galeria: [],
     videos: [
       {
-        titulo: 'Depilação a laser no meu perfil',
-        descricao: 'Vídeo sobre depilação a laser que postei no meu Instagram.',
+        titulo: 'Depilação a laser',
+        descricao: 'Um pouco de como é o atendimento de depilação a laser comigo.',
         poster: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
         posterAlt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
         posterLargura: 150,
@@ -671,10 +663,10 @@ export const whatsappClinica = (c: Clinica) =>
   whatsappLink(
     c.whatsapp,
     c.proximaData
-      ? `Olá, ${c.profissional.split(' ')[0]}! Vim pelo Meu Laser Day e quero saber sobre o seu Laser Day de ${c.proximaData} em ${c.cidade}: áreas, valores e horários.`
+      ? `Olá, ${c.profissional.split(' ')[0]}! Vim pelo MeuLaserDay e quero saber sobre o seu Laser Day de ${c.proximaData} em ${c.cidade}: áreas, valores e horários.`
       : c.modelo === 'equipamento-proprio'
-        ? `Olá, ${c.profissional.split(' ')[0]}! Vim pelo Meu Laser Day e quero agendar depilação a laser com você em ${c.cidade}: áreas, valores e horários disponíveis.`
-        : `Olá, ${c.profissional.split(' ')[0]}! Vim pelo Meu Laser Day e quero saber a sua próxima data, as áreas e os valores da depilação a laser em ${c.cidade}.`,
+        ? `Olá, ${c.profissional.split(' ')[0]}! Vim pelo MeuLaserDay e quero agendar depilação a laser com você em ${c.cidade}: áreas, valores e horários disponíveis.`
+        : `Olá, ${c.profissional.split(' ')[0]}! Vim pelo MeuLaserDay e quero saber a sua próxima data, as áreas e os valores da depilação a laser em ${c.cidade}.`,
   );
 
 /** WhatsApp do Meu Laser Day / Áurea Laser (cadastro e interesse por cidade). */
