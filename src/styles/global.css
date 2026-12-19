@@ -1503,3 +1503,155 @@ html:has(.onepage) { scroll-padding-top: 16px; }
 .whats-flutuante.whats-oculto {
   opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
 }
+
+/* Rodapé onepage: link de crédito sinalizado em cor própria + seta */
+.op-desenvolvido a {
+  color: #f6c453; font-weight: 800; opacity: 1;
+  text-decoration: underline; text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.op-desenvolvido a span:first-child { color: #ffd97a; }
+.op-desenvolvido a:hover { color: #ffd97a; }
+.op-desenvolvido a:focus-visible {
+  outline: 3px solid #f6c453; outline-offset: 3px; border-radius: 3px;
+}
+
+/* Galeria das onepages em stories: círculos com anel na identidade */
+.stories-row {
+  display: flex; gap: clamp(16px, 3vw, 28px);
+  overflow-x: auto; padding: 8px 2px 14px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.stories-row::-webkit-scrollbar { display: none; }
+.story-circle {
+  flex: none; display: grid; justify-items: center; gap: 9px;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  color: var(--ink); font: inherit; -webkit-tap-highlight-color: transparent;
+}
+.story-ring {
+  display: block; width: clamp(88px, 14vw, 118px); aspect-ratio: 1;
+  padding: 4px; border-radius: 50%;
+  background: conic-gradient(from 210deg, var(--lp), var(--lp-sec), var(--lp-escura), var(--lp));
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.story-ring img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  object-position: top; border-radius: 50%;
+  border: 3px solid #fffdf9; box-sizing: border-box;
+}
+.story-label { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+@media (hover: hover) and (pointer: fine) {
+  .story-circle:hover .story-ring { transform: translateY(-3px) scale(1.03); }
+}
+.story-circle:active .story-ring { transform: scale(.96); }
+.story-circle:focus-visible { outline: 3px solid var(--lp-sec); outline-offset: 4px; border-radius: 12px; }
+
+/* Visualizador de stories em tela cheia */
+.story-viewer {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #120a10; color: #fff;
+  overflow: hidden;
+}
+.story-viewer::backdrop { background: rgba(10, 5, 9, .94); }
+.story-viewer[open] { display: grid; place-items: center; }
+.story-stage { margin: 0; width: 100%; height: 100%; display: grid; place-items: center; }
+.story-stage img {
+  display: block; width: auto; height: auto;
+  max-width: min(100vw, 620px); max-height: 100dvh; object-fit: contain;
+}
+.story-progress {
+  position: absolute; top: calc(14px + env(safe-area-inset-top, 0px));
+  left: 16px; right: 16px; z-index: 3;
+  display: flex; gap: 6px;
+}
+.story-progress span {
+  flex: 1; height: 3px; border-radius: 99px;
+  background: rgba(255,255,255,.35);
+}
+.story-progress span.active { background: #fff; }
+.story-close, .story-nav {
+  position: absolute; z-index: 4; display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.45);
+  background: rgba(18,10,16,.55); color: #fff;
+  font-size: 30px; line-height: 1; cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.story-close { top: calc(28px + env(safe-area-inset-top, 0px)); right: 16px; font-size: 26px; }
+.story-nav { top: 50%; transform: translateY(-50%); }
+.story-prev { left: 14px; }
+.story-next { right: 14px; }
+.story-nav:disabled { opacity: .28; cursor: default; }
+.story-close:focus-visible, .story-nav:focus-visible {
+  outline: 3px solid #f6c453; outline-offset: 2px;
+}
+.story-count {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 3;
+  margin: 0; text-align: center; font-size: 13px; font-weight: 700;
+  color: rgba(255,255,255,.88); text-shadow: 0 1px 8px rgba(0,0,0,.7);
+}
+@media (max-width: 640px) {
+  .story-nav { width: 44px; height: 44px; }
+  .story-prev { left: 8px; }
+  .story-next { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-ring { transition-duration: 1ms; }
+  .story-circle:hover .story-ring, .story-circle:active .story-ring { transform: none; }
+}
+
+/* Depoimentos em carrossel, cards no espírito dos cards do Google */
+.reviews-carousel-wrap { position: relative; }
+.reviews-carousel {
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(min(330px, 86vw), 380px);
+  gap: 18px; overflow-x: auto; padding: 6px 2px 18px;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 2px;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+.reviews-carousel:focus-visible {
+  outline: 3px solid var(--lp-sec); outline-offset: 3px; border-radius: 8px;
+}
+.google-review {
+  scroll-snap-align: start; display: flex; flex-direction: column;
+  border-top: 1px solid color-mix(in srgb, var(--lp) 28%, white);
+  border-radius: 12px; padding: 20px;
+}
+.google-review-head {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.google-avatar {
+  flex: none; display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--lp); color: #fff;
+  font-family: var(--display); font-size: 18px; font-weight: 800;
+}
+.google-review-autor { display: grid; gap: 1px; min-width: 0; line-height: 1.25; }
+.google-review-autor strong { color: var(--ink); font-size: 15.5px; }
+.google-stars { color: #f4b400; font-size: 15px; letter-spacing: 2px; line-height: 1; }
+.google-g {
+  margin-left: auto; flex: none;
+  font-family: Arial, sans-serif; font-size: 24px; font-weight: 700;
+  background: linear-gradient(90deg, #4285f4 0 28%, #ea4335 28% 52%, #fbbc05 52% 76%, #34a853 76%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.google-review p { margin: 0 0 14px; }
+.google-review footer { margin-top: auto; }
+.reviews-controls { display: flex; gap: 10px; justify-content: flex-end; }
+.reviews-controls button {
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--lp) 45%, white);
+  background: #fff; color: var(--lp-escura);
+  font-size: 20px; font-weight: 800; line-height: 1;
+  transition: transform var(--dur-ui) var(--ease-out), background var(--dur-ui) ease;
+}
+.reviews-controls button:hover { background: var(--lp-fundo); }
+.reviews-controls button:active { transform: scale(.95); }
+.reviews-controls button:focus-visible {
+  outline: 3px solid var(--lp-sec); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews-carousel { scroll-behavior: auto; }
+  .reviews-controls button { transition-duration: 1ms; }
+}

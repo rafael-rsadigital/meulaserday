@@ -24,6 +24,15 @@ const prepCidade = c.cidadeSlug === 'guaruja' ? 'no' : 'em';
 const laserDayCidade = `Laser Day ${prepCidade} ${c.cidade}`;
 const prepBairro = c.bairro === 'Enseada' ? 'na' : 'no';
 const whats = whatsappClinica(c);
+const storyItems = c.galeria.length
+  ? c.galeria
+  : c.videos.map((video) => ({
+      src: video.poster,
+      alt: video.posterAlt,
+      largura: video.posterLargura,
+      altura: video.posterAltura,
+      legenda: video.titulo,
+    }));
 const urlPagina = new URL(urlClinica(c), Astro.site).href;
 const mapsBusca = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${c.nome}, ${c.endereco}, ${c.bairro}, ${c.cidade} - ${c.estado}, ${c.cep}`,
@@ -486,22 +495,49 @@ const schema = {
               <h2>{onepage ? 'Galeria' : 'Meu espaço e meu atendimento'}</h2>
               <p>{c.galeriaDescricao ?? 'Um pouco do meu atendimento.'}</p>
             </div>
-            <div class="gallery-grid">
-              {c.galeria.map((midia) => (
-                <figure class="gallery-item lp-gallery-item">
-                  <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
-                </figure>
+            {onepage ? (
+              <div class="stories-row" role="list" aria-label={`Fotos de ${c.nome}`}>
+                {storyItems.map((midia, i) => (
+                  <button
+                    class="story-circle"
+                    type="button"
+                    role="listitem"
+                    data-story-open={i}
+                    aria-label={`Abrir foto ${i + 1} de ${storyItems.length}: ${midia.alt}`}
+                  >
+                    <span class="story-ring"><img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" /></span>
+                    <span class="story-label">{i === 0 ? c.profissional.split(' ')[0] : `Foto ${i + 1}`}</span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div class="gallery-grid">
+                {c.galeria.map((midia) => (
+                  <figure class="gallery-item lp-gallery-item">
+                    <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+        {onepage && c.galeria.length === 0 && storyItems.length > 0 && (
+          <>
+            <div class="section-head lp-head">
+              <p class="eyebrow lp-eyebrow">05 — Galeria</p>
+              <h2>Galeria</h2>
+            </div>
+            <div class="stories-row" role="list" aria-label={`Fotos de ${c.nome}`}>
+              {storyItems.map((midia, i) => (
+                <button class="story-circle" type="button" role="listitem" data-story-open={i} aria-label={`Abrir foto ${i + 1} de ${storyItems.length}: ${midia.alt}`}>
+                  <span class="story-ring"><img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" /></span>
+                  <span class="story-label">{c.profissional.split(' ')[0]}</span>
+                </button>
               ))}
             </div>
           </>
         )}
-        {onepage && c.galeria.length === 0 && (
-          <div class="section-head lp-head">
-            <p class="eyebrow lp-eyebrow">05 — Galeria</p>
-            <h2>Galeria</h2>
-          </div>
-        )}
-        {c.videos.map((video) => (
+        {(onepage && c.galeria.length === 0 ? [] : c.videos).map((video) => (
           <div class="video-card lp-video" style="margin-top:30px">
             <div class="video-thumb">
               <img
@@ -535,13 +571,29 @@ const schema = {
           <h2>{c.avaliacoes.nota} ★ · {c.avaliacoes.total} avaliações</h2>
           <p>Nota e textos das minhas clientes.</p>
         </div>
-        <div class="reviews-grid">
-          {c.avaliacoes.depoimentos.map((d) => (
-            <blockquote class="review-card lp-review">
-              <p>“{d.texto}”</p>
-              <footer>{d.autor} · avaliação no Google</footer>
-            </blockquote>
-          ))}
+        <div class="reviews-carousel-wrap">
+          <div class="reviews-carousel" data-reviews-carousel tabindex="0" role="region" aria-label="Depoimentos de clientes no Google">
+            {c.avaliacoes.depoimentos.map((d) => (
+              <blockquote class="review-card lp-review google-review">
+                <div class="google-review-head">
+                  <span class="google-avatar" aria-hidden="true">{d.autor.trim().charAt(0)}</span>
+                  <span class="google-review-autor">
+                    <strong>{d.autor}</strong>
+                    <span class="google-stars" aria-label="Avaliação 5 de 5">★★★★★</span>
+                  </span>
+                  <span class="google-g" aria-hidden="true">G</span>
+                </div>
+                <p>{d.texto}</p>
+                <footer>Avaliação no Google</footer>
+              </blockquote>
+            ))}
+          </div>
+          {c.avaliacoes.depoimentos.length > 1 && (
+            <div class="reviews-controls">
+              <button type="button" data-reviews-prev aria-label="Depoimento anterior">←</button>
+              <button type="button" data-reviews-next aria-label="Próximo depoimento">→</button>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -647,9 +699,27 @@ const schema = {
         </nav>
       </div>
       <p class="op-desenvolvido">
-        <a href="/para-clinicas/">Desenvolvido por meulaserday.com.br</a>
+        <a href="/para-clinicas/">Desenvolvido por <span>meulaserday.com.br</span> <span aria-hidden="true">↗</span></a>
       </p>
     </footer>
+  )}
+
+  {onepage && storyItems.length > 0 && (
+    <dialog class="story-viewer" data-story-viewer aria-label={`Galeria de fotos de ${c.nome}`}>
+      <div class="story-progress" aria-hidden="true">
+        {storyItems.map((_, i) => <span data-story-progress={i}></span>)}
+      </div>
+      <button class="story-close" type="button" data-story-close aria-label="Fechar galeria">×</button>
+      <button class="story-nav story-prev" type="button" data-story-prev aria-label="Foto anterior">‹</button>
+      <figure class="story-stage">
+        <img data-story-image src={storyItems[0].src} alt={storyItems[0].alt} />
+      </figure>
+      <button class="story-nav story-next" type="button" data-story-next aria-label="Próxima foto">›</button>
+      <p class="story-count" data-story-count aria-live="polite"></p>
+      <div hidden>
+        {storyItems.map((midia) => <span data-story-item data-src={midia.src} data-alt={midia.alt}></span>)}
+      </div>
+    </dialog>
   )}
 
   {onepage ? (
@@ -697,6 +767,71 @@ const schema = {
         },
         { threshold: 0.05 },
       ).observe(opFooter);
+    }
+
+    // Galeria em stories das onepages: círculos, visualizador em tela cheia,
+    // setas do teclado, Esc fecha e foco volta para o círculo clicado.
+    const storyViewer = document.querySelector('[data-story-viewer]');
+    if (storyViewer instanceof HTMLDialogElement) {
+      const items = [...storyViewer.querySelectorAll('[data-story-item]')];
+      const image = storyViewer.querySelector('[data-story-image]');
+      const count = storyViewer.querySelector('[data-story-count]');
+      const progress = [...storyViewer.querySelectorAll('[data-story-progress]')];
+      const prev = storyViewer.querySelector('[data-story-prev]');
+      const next = storyViewer.querySelector('[data-story-next]');
+      let current = 0;
+      let lastTrigger = null;
+      const show = (index) => {
+        current = Math.max(0, Math.min(index, items.length - 1));
+        const item = items[current];
+        if (image instanceof HTMLImageElement && item) {
+          image.src = item.getAttribute('data-src') || '';
+          image.alt = item.getAttribute('data-alt') || '';
+        }
+        if (count) count.textContent = `${current + 1} de ${items.length}`;
+        progress.forEach((bar, i) => bar.classList.toggle('active', i <= current));
+        if (prev instanceof HTMLButtonElement) prev.disabled = current === 0;
+        if (next instanceof HTMLButtonElement) next.disabled = current === items.length - 1;
+      };
+      document.querySelectorAll('[data-story-open]').forEach((button) => {
+        button.addEventListener('click', () => {
+          lastTrigger = button;
+          show(Number(button.getAttribute('data-story-open') || 0));
+          if (!storyViewer.open) storyViewer.showModal();
+          storyViewer.querySelector('[data-story-close]')?.focus();
+        });
+      });
+      storyViewer.querySelector('[data-story-close]')?.addEventListener('click', () => storyViewer.close());
+      prev?.addEventListener('click', () => show(current - 1));
+      next?.addEventListener('click', () => show(current + 1));
+      storyViewer.addEventListener('keydown', (evento) => {
+        if (evento.key === 'ArrowLeft') show(current - 1);
+        if (evento.key === 'ArrowRight') show(current + 1);
+      });
+      storyViewer.addEventListener('click', (evento) => {
+        if (evento.target === storyViewer) storyViewer.close();
+      });
+      let touchX = null;
+      storyViewer.addEventListener('pointerdown', (evento) => { touchX = evento.clientX; });
+      storyViewer.addEventListener('pointerup', (evento) => {
+        if (touchX === null) return;
+        const delta = evento.clientX - touchX;
+        if (Math.abs(delta) > 48) show(current + (delta < 0 ? 1 : -1));
+        touchX = null;
+      });
+      storyViewer.addEventListener('close', () => lastTrigger?.focus());
+    }
+
+    // Carrossel de depoimentos: rolagem horizontal com snap e botões.
+    const reviews = document.querySelector('[data-reviews-carousel]');
+    if (reviews instanceof HTMLElement) {
+      const step = () => Math.min(reviews.clientWidth * 0.9, 380);
+      document.querySelector('[data-reviews-prev]')?.addEventListener('click', () => {
+        reviews.scrollBy({ left: -step(), behavior: 'smooth' });
+      });
+      document.querySelector('[data-reviews-next]')?.addEventListener('click', () => {
+        reviews.scrollBy({ left: step(), behavior: 'smooth' });
+      });
     }
   </script>
 </div>
