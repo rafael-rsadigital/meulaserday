@@ -315,3 +315,13 @@ figure.hero-photo { margin: 0; }
 #o-que-e, #como-funciona, #preparo, #sessoes, #cuidados, #escolher {
   border-top: 1px solid var(--line); padding-top: 26px;
 }
+
+/* Avaliações e foto pequena (só foto de perfil disponível) */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.review-card { margin: 0; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--rose); border-radius: var(--radius); padding: 22px; }
+.review-card p { color: var(--ink); font-size: 16px; }
+.review-card footer { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.hero-photo-pequena { background: #fff; text-align: center; }
+.hero-photo-pequena img { width: 150px; height: 150px; margin: 36px auto 6px; object-fit: cover; border-radius: 50%; }
+.sobre-foto-pequena { background: #fff; text-align: center; }
+.sobre-foto-pequena img { width: 150px; height: 150px; margin: 36px auto 6px; object-fit: cover; border-radius: 50%; }

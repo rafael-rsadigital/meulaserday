@@ -1,8 +1,13 @@
 # Meu Laser Day
 
-> Guia de clínicas que fazem depilação a laser em datas programadas, o Laser Day.
+> Guia de clínicas de depilação a laser: algumas atendem em datas programadas, o Laser Day, outras têm equipamento próprio.
 
-Quem procura depilação a laser encontra clínicas por cidade e bairro. Cada clínica tem página própria no guia, com endereço e WhatsApp. Data, áreas, valores e agendamento quem confirma é cada clínica.
+Quem procura depilação a laser encontra clínicas por cidade e bairro. Cada clínica tem página própria no guia, com endereço e WhatsApp. Data ou horário, áreas, valores e agendamento quem confirma é cada clínica.
+
+## Cidades e clínicas
+
+- Santos – SP: Natalia Dias Estética e Saúde (Campo Grande). Próximo Laser Day: 15 de janeiro de 2027.
+- Guarujá – SP: Grazielle Diniz - Estética e Depilação a Laser (Enseada, equipamento próprio, horário a combinar) e Joana Esteticista (Jardim Helena Maria, data a consultar).
 
 ## Para clínicas
 
@@ -15,6 +20,9 @@ As páginas são para quem aluga o Ácrus, da HTM, com a Áurea Laser Locação 
 - https://www.meulaserday.com.br/guia/: guia sobre Laser Day e depilação a laser (preparo, sessões, cuidados).
 - https://www.meulaserday.com.br/laser-day-em-santos/: depilação a laser em Santos, São Paulo.
 - https://www.meulaserday.com.br/laser-day-em-santos/nathaliadias/: Natalia Dias Estética e Saúde, Campo Grande, Santos.
+- https://www.meulaserday.com.br/laser-day-em-guaruja/: depilação a laser no Guarujá, São Paulo.
+- https://www.meulaserday.com.br/laser-day-em-guaruja/graziellediniz/: Grazielle Diniz - Estética e Depilação a Laser, Enseada, Guarujá.
+- https://www.meulaserday.com.br/laser-day-em-guaruja/joannaestetica/: Joana Esteticista, Jardim Helena Maria, Guarujá.
 - https://www.meulaserday.com.br/para-clinicas/: como clínicas aparecem no guia.
 
 ## Observação

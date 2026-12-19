@@ -14,11 +14,11 @@ const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} d
     <span class="clinic-card-band-place">{c.bairro} · {c.cidade} – {c.estado}</span>
   </div>
   <div class="clinic-card-body">
-    <p class="clinic-card-meta">{c.proximaData ? `Próxima data: ${c.proximaData}` : 'Próxima data: consultar'}</p>
+    <p class="clinic-card-meta">{c.cardMeta}</p>
     <h3><a href={urlClinica(c)}>{c.nome}</a></h3>
     <p class="clinic-card-text">
-      Depilação a laser no {c.bairro}, em {c.cidade}.
-      {c.areas ? ` Áreas: ${c.areas.join(', ')}.` : ' Áreas e valores pelo WhatsApp.'}
+      {c.resumoCard ??
+        `Depilação a laser no ${c.bairro}, em ${c.cidade}. Áreas e valores pelo WhatsApp.`}
     </p>
     <div class="clinic-card-actions">
       <a class="button button-dark" href={urlClinica(c)}>Ver clínica</a>

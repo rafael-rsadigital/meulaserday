@@ -17,6 +17,9 @@ export interface MidiaClinica {
   legenda: string;
   /** Post/reel original no Instagram da clínica, quando a mídia veio de lá. */
   instagramUrl?: string;
+  /** Link de origem da mídia (ex.: site oficial), quando não é Instagram. */
+  link?: string;
+  linkRotulo?: string;
 }
 
 export interface VideoClinica {
@@ -43,7 +46,7 @@ export interface Clinica {
   bairro: string;
   endereco: string;
   cep: string;
-  geo: { latitude: number; longitude: number };
+  geo?: { latitude: number; longitude: number };
   whatsapp: string; // só dígitos, com DDI e DDD
   whatsappExibicao: string;
   instagram: string;
@@ -55,7 +58,25 @@ export interface Clinica {
   /** Foto principal da landing page (profissional/equipamento). */
   fotoDestaque: MidiaClinica;
   formacao: string;
-  equipamento: string;
+  /** Null quando a clínica não divulga o aparelho: a LP não inventa. */
+  equipamento: string | null;
+  /** Como a clínica atende o laser: data marcada, equipamento próprio ou a confirmar. */
+  modelo: 'data-marcada' | 'equipamento-proprio' | 'consultar';
+  /** Linha de disponibilidade do card (sem foto/logo fora da LP). */
+  cardMeta: string;
+  resumoCard?: string;
+  siteOficial?: string;
+  precosUrl?: string;
+  horarios?: string;
+  horariosSchema?: string[];
+  avaliacoes?: {
+    nota: string;
+    total: number;
+    depoimentos: { autor: string; texto: string }[];
+  };
+  fotoEquipamento?: MidiaClinica;
+  titulo?: string;
+  descricao?: string;
   /** Serviços reais divulgados pela clínica (bio do Instagram). */
   servicos: string[];
   galeria: MidiaClinica[];
@@ -104,6 +125,16 @@ export const clinicas: Clinica[] = [
     },
     formacao: 'Estética e Cosmética desde 2020 (Faculdade São Judas, Campus Unimonte)',
     equipamento: 'Ácrus, da HTM',
+    modelo: 'data-marcada',
+    cardMeta: 'Próxima data: sexta-feira, 15 de janeiro de 2027',
+    fotoEquipamento: {
+      src: '/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg',
+      alt: 'Equipamento de depilação a laser Ácrus da HTM usado no Laser Day da Natália Dias em Santos',
+      largura: 640,
+      altura: 432,
+      legenda: 'O Ácrus, da HTM, num Laser Day da clínica.',
+      instagramUrl: 'https://www.instagram.com/reel/De2eUwNB83A/',
+    },
     servicos: [
       'Depilação a laser',
       'Drenagem linfática',
@@ -227,6 +258,283 @@ export const clinicas: Clinica[] = [
       },
     ],
   },
+  {
+    slug: 'graziellediniz',
+    nome: 'Grazielle Diniz - Estética e Depilação a Laser',
+    profissional: 'Grazielle Diniz',
+    cidade: 'Guarujá',
+    cidadeSlug: 'guaruja',
+    estado: 'SP',
+    bairro: 'Enseada',
+    endereco: 'Av. Dom Pedro I, 1785, sala 406',
+    cep: '11440-002',
+    geo: { latitude: -23.9824932, longitude: -46.23479372 },
+    whatsapp: '5513991630136',
+    whatsappExibicao: '(13) 99163-0136',
+    instagram: '@esteticagraziellediniz',
+    instagramUrl: 'https://www.instagram.com/esteticagraziellediniz/',
+    foto: '/assets/images/clinicas/graziellediniz/grazielle-diniz-esteticista-enseada-guaruja.jpg',
+    fotoAlt: 'Grazielle Diniz, esteticista e cosmetóloga na Enseada, Guarujá',
+    fotoLargura: 1200,
+    fotoAltura: 675,
+    fotoDestaque: {
+      src: '/assets/images/clinicas/graziellediniz/depilacao-laser-grazielle-diniz-guaruja.jpg',
+      alt: 'Sessão de depilação a laser na perna na clínica de Grazielle Diniz, na Enseada, Guarujá',
+      largura: 1080,
+      altura: 1350,
+      legenda: 'Depilação a laser na clínica, na Enseada. Foto do site oficial.',
+      link: 'https://www.esteticagraziellediniz.com.br/',
+      linkRotulo: 'Site oficial',
+    },
+    formacao: 'Cosmetologia e Estética, mais de 8 anos de área',
+    equipamento: 'Ácrus HTM Triple Wave',
+    modelo: 'equipamento-proprio',
+    cardMeta: 'Equipamento próprio · horário a combinar',
+    resumoCard:
+      'Depilação a laser na Enseada, em Guarujá, com equipamento próprio na clínica. Você agenda no horário que couber.',
+    siteOficial: 'https://www.esteticagraziellediniz.com.br/',
+    precosUrl: 'https://www.esteticagraziellediniz.com.br/depilacao-laser-guaruja/depilacao-a-laser-preco/',
+    horarios: 'Segunda a sexta, 08h às 21h · Sábado, 08h às 18h',
+    horariosSchema: ['Mo-Fr 08:00-21:00', 'Sa 08:00-18:00'],
+    avaliacoes: {
+      nota: '5,0',
+      total: 57,
+      depoimentos: [
+        {
+          autor: 'Giovana Melhado',
+          texto: 'Eu nunca fui tão bem tratada, a melhor drenagem da vida! A Grazi é sensacional não largo mais ❤️',
+        },
+        {
+          autor: 'Sueli Ferreira',
+          texto: 'Profissional maravilhosa, gentil, competente!!! Minha família é atendida por ela!!! Indico para todos!!!',
+        },
+        { autor: 'Graziellen Silva', texto: 'Melhor depilação a laser ❤️' },
+      ],
+    },
+    servicos: [
+      'Depilação a laser',
+      'Drenagem linfática premium',
+      'Drenagem linfática tradicional',
+      'Limpeza de pele',
+      'Terapias faciais',
+    ],
+    galeria: [
+      {
+        src: '/assets/images/clinicas/graziellediniz/depilacao-laser-grazielle-diniz-guaruja.jpg',
+        alt: 'Depilação a laser na Enseada, Guarujá, na clínica de Grazielle Diniz',
+        largura: 1080,
+        altura: 1350,
+        legenda: 'Depilação a laser. Foto do site oficial da clínica.',
+        link: 'https://www.esteticagraziellediniz.com.br/',
+        linkRotulo: 'Site oficial',
+      },
+      {
+        src: '/assets/images/clinicas/graziellediniz/drenagem-linfatica-grazielle-diniz-guaruja.jpg',
+        alt: 'Drenagem linfática na clínica de Grazielle Diniz, na Enseada, Guarujá',
+        largura: 900,
+        altura: 1125,
+        legenda: 'Drenagem linfática, outro atendimento da clínica.',
+        link: 'https://www.esteticagraziellediniz.com.br/',
+        linkRotulo: 'Site oficial',
+      },
+      {
+        src: '/assets/images/clinicas/graziellediniz/limpeza-de-pele-grazielle-diniz-guaruja.jpg',
+        alt: 'Limpeza de pele na clínica de Grazielle Diniz, na Enseada, Guarujá',
+        largura: 900,
+        altura: 1125,
+        legenda: 'Limpeza de pele e terapias faciais.',
+        link: 'https://www.esteticagraziellediniz.com.br/',
+        linkRotulo: 'Site oficial',
+      },
+    ],
+    videos: [
+      {
+        titulo: 'Preparo da sessão',
+        descricao: 'Vídeo do Instagram da Grazielle sobre como se preparar para a sessão de laser.',
+        poster: '/assets/images/clinicas/graziellediniz/depilacao-laser-grazielle-diniz-guaruja.jpg',
+        posterAlt: 'Sessão de depilação a laser na clínica de Grazielle Diniz, no Guarujá',
+        posterLargura: 1080,
+        posterAltura: 1350,
+        instagramUrl: 'https://www.instagram.com/reel/DdwQCqjo3_N/',
+      },
+    ],
+    sobre: [
+      'Grazielle Diniz é formada em Cosmetologia e Estética e trabalha na área há mais de 8 anos. O atendimento é direto com ela, na Enseada, no Guarujá.',
+      'O aparelho de laser é dela e fica na clínica: você não depende de uma data única de Laser Day. Agenda a sessão no horário que couber na sua rotina, dentro dos horários de atendimento. A avaliação é sem custo e define áreas, parâmetros e o caminho do tratamento.',
+    ],
+    proximaData: null,
+    areas: ['Axilas', 'Virilha', 'Rosto e buço', 'Pernas', 'Braços', 'Costas', 'Barba', 'Tronco'],
+    valores: 'Pacotes de 5 sessões, com valores no site oficial',
+    mapaEmbedUrl:
+      'https://www.google.com/maps?q=Av.%20Dom%20Pedro%20I%2C%201785%2C%20Enseada%2C%20Guaruj%C3%A1%20-%20SP%2C%2011440-002&output=embed',
+    titulo: 'Depilação a Laser no Guarujá (Enseada) | Grazielle Diniz',
+    descricao:
+      'Depilação a laser na Enseada, Guarujá, com Grazielle Diniz e equipamento próprio Ácrus HTM Triple Wave. Horário a combinar, avaliação sem custo.',
+    faq: [
+      {
+        pergunta: 'Onde fica a clínica?',
+        resposta:
+          'Na Av. Dom Pedro I, 1785, sala 406, na Enseada, Guarujá – SP, CEP 11440-002. É no Guarujá Trade Center, perto do Extra, com elevador e ambiente climatizado.',
+      },
+      {
+        pergunta: 'Preciso esperar uma data de Laser Day?',
+        resposta:
+          'Não. O aparelho é da clínica e fica lá. Você agenda a sessão no horário que couber, de segunda a sexta das 08h às 21h e sábado das 08h às 18h.',
+      },
+      {
+        pergunta: 'Quanto custa a depilação a laser no Guarujá?',
+        resposta:
+          'A clínica trabalha com pacotes em ciclos de 5 sessões. Os valores por área e pacote estão no site oficial, e a avaliação, sem custo, indica o que faz sentido para você.',
+      },
+      {
+        pergunta: 'Quais áreas podem ser tratadas?',
+        resposta:
+          'Axilas, virilha, rosto e buço, pernas, braços, costas, barba e tronco estão entre as áreas divulgadas. A combinação certa sai na avaliação.',
+      },
+      {
+        pergunta: 'Qual é o equipamento?',
+        resposta:
+          'O Ácrus HTM Triple Wave, próprio da clínica. Os parâmetros são ajustados ao fototipo e às características de cada pele, e o aparelho tem resfriamento.',
+      },
+      {
+        pergunta: 'Depilação a laser dói?',
+        resposta:
+          'A sensação muda conforme a pessoa e a área. O resfriamento do aparelho ajuda, e os parâmetros são definidos na avaliação.',
+      },
+      {
+        pergunta: 'Quantas sessões são necessárias?',
+        resposta:
+          'O protocolo completo costuma levar de 8 a 10 sessões, em ciclos de 5, com reavaliação ao final de cada ciclo. O intervalo entre sessões geralmente fica entre 30 e 45 dias.',
+      },
+      {
+        pergunta: 'A avaliação tem custo?',
+        resposta: 'Não. A avaliação é sem custo e serve para conversar sobre objetivo, pele e possibilidades.',
+      },
+      {
+        pergunta: 'Como agendar?',
+        resposta:
+          'Chame no WhatsApp (13) 99163-0136 e diga que veio pelo Meu Laser Day. Ela confirma horário, áreas e valores.',
+      },
+      {
+        pergunta: 'Quem é Grazielle Diniz?',
+        resposta:
+          'Esteticista e cosmetóloga com mais de 8 anos de área. Atende na Enseada, no Guarujá, com depilação a laser, drenagem linfática e terapias faciais.',
+      },
+    ],
+  },
+  {
+    slug: 'joannaestetica',
+    nome: 'Joana Esteticista',
+    profissional: 'Joana',
+    cidade: 'Guarujá',
+    cidadeSlug: 'guaruja',
+    estado: 'SP',
+    bairro: 'Jardim Helena Maria',
+    endereco: 'Av. Ademar de Barros, 2131, sala 305',
+    cep: '11430-003',
+    whatsapp: '5513997676727',
+    whatsappExibicao: '(13) 99767-6727',
+    instagram: '@joannaestetica',
+    instagramUrl: 'https://www.instagram.com/joannaestetica/',
+    foto: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
+    fotoAlt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
+    fotoLargura: 150,
+    fotoAltura: 150,
+    fotoDestaque: {
+      src: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
+      alt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
+      largura: 150,
+      altura: 150,
+      legenda: 'Joana, do @joannaestetica. Foto do perfil no Instagram.',
+      instagramUrl: 'https://www.instagram.com/joannaestetica/',
+    },
+    formacao: 'Esteticista · Fisioterapia em formação',
+    equipamento: null,
+    modelo: 'consultar',
+    cardMeta: 'Data: consultar no WhatsApp',
+    resumoCard:
+      'Depilação a laser no Jardim Helena Maria, em Guarujá. Data, áreas e valores pelo WhatsApp.',
+    servicos: [
+      'Depilação a laser',
+      'Estética facial e corporal',
+      'Pós-operatório especializado',
+      'Limpeza de pele',
+      'Microagulhamento facial',
+      'Ultrassom estético',
+      'Massagem',
+    ],
+    galeria: [],
+    videos: [
+      {
+        titulo: 'Depilação a laser no perfil dela',
+        descricao: 'Vídeo sobre depilação a laser postado no Instagram da Joana.',
+        poster: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
+        posterAlt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
+        posterLargura: 150,
+        posterAltura: 150,
+        instagramUrl: 'https://www.instagram.com/reel/C-I3w2Pv74m/',
+      },
+    ],
+    sobre: [
+      'Joana é esteticista e está cursando Fisioterapia. Atende no Jardim Helena Maria, no Guarujá, com estética facial e corporal e pós-operatório especializado.',
+      'No Instagram dela, @joannaestetica, ela divulga depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. Data do laser, áreas e valores ela passa no WhatsApp.',
+    ],
+    proximaData: null,
+    areas: null,
+    valores: null,
+    mapaEmbedUrl:
+      'https://www.google.com/maps?q=Av.%20Ademar%20de%20Barros%2C%202131%2C%20Jardim%20Helena%20Maria%2C%20Guaruj%C3%A1%20-%20SP%2C%2011430-003&output=embed',
+    titulo: 'Depilação a Laser no Guarujá (Jardim Helena Maria) | Joana Esteticista',
+    descricao:
+      'Depilação a laser no Jardim Helena Maria, Guarujá, com Joana Esteticista. Consulte data, áreas e valores no WhatsApp (13) 99767-6727.',
+    faq: [
+      {
+        pergunta: 'Onde fica o atendimento?',
+        resposta:
+          'Na Av. Ademar de Barros, 2131, sala 305, no Jardim Helena Maria, Guarujá – SP, CEP 11430-003.',
+      },
+      {
+        pergunta: 'Quando é o próximo Laser Day?',
+        resposta:
+          'Quem confirma a data é a Joana, no WhatsApp (13) 99767-6727. Pergunte também áreas e valores antes de agendar.',
+      },
+      {
+        pergunta: 'Quanto custa a depilação a laser?',
+        resposta:
+          'Depende da área. A Joana passa áreas, valores e pagamento pelo WhatsApp, antes de você agendar.',
+      },
+      {
+        pergunta: 'Como funciona a depilação a laser?',
+        resposta:
+          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. A profissional avalia sua pele antes de começar.',
+      },
+      {
+        pergunta: 'Depilação a laser dói?',
+        resposta:
+          'Depende da área e da sua sensibilidade. O comum é sentir o calor e uns beliscões rápidos. A Joana te orienta antes.',
+      },
+      {
+        pergunta: 'Quantas sessões são necessárias?',
+        resposta:
+          'Não tem número fixo. Muda com a área, a espessura do pelo, o tom de pele e como seu corpo responde.',
+      },
+      {
+        pergunta: 'Como devo me preparar para a sessão?',
+        resposta:
+          'Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento. As orientações certas vêm no agendamento.',
+      },
+      {
+        pergunta: 'O que mais a Joana atende?',
+        resposta:
+          'Estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, como ela divulga no Instagram.',
+      },
+      {
+        pergunta: 'Como agendar no Guarujá?',
+        resposta:
+          'Chame no WhatsApp (13) 99767-6727 e diga que veio pelo Meu Laser Day. Ela confirma data, áreas e valores.',
+      },
+    ],
+  },
 ];
 
 export interface Cidade {
@@ -266,7 +574,9 @@ export const whatsappClinica = (c: Clinica) =>
     c.whatsapp,
     c.proximaData
       ? `Olá! Vim pelo Meu Laser Day e quero saber sobre o Laser Day de ${c.proximaData} em ${c.cidade}: áreas, valores e horários.`
-      : `Olá! Vim pelo Meu Laser Day e quero saber a próxima data, as áreas e os valores do Laser Day em ${c.cidade}.`,
+      : c.modelo === 'equipamento-proprio'
+        ? `Olá! Vim pelo Meu Laser Day e quero agendar depilação a laser em ${c.cidade}: áreas, valores e horários disponíveis.`
+        : `Olá! Vim pelo Meu Laser Day e quero saber a próxima data, as áreas e os valores da depilação a laser em ${c.cidade}.`,
   );
 
 /** WhatsApp do Meu Laser Day / Áurea Laser (cadastro e interesse por cidade). */

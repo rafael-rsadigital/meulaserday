@@ -34,12 +34,15 @@ const schema = {
       name: c.nome,
       ...(c.nomeAnterior ? { alternateName: c.nomeAnterior } : {}),
       url: urlPagina,
-      image: [c.fotoDestaque.src, c.foto, ...c.galeria.map((g) => g.src)].map(
+      image: Array.from(new Set([c.fotoDestaque.src, c.foto, ...c.galeria.map((g) => g.src)])).map(
         (src) => new URL(src, Astro.site).href,
       ),
-      description: `Depilação a laser em ${c.cidade} com ${c.nome}, no bairro ${c.bairro}. Laser Day com equipamento ${c.equipamento} e avaliação da pele antes da sessão.`,
+      description:
+        c.descricao ??
+        `Depilação a laser em ${c.cidade} com ${c.nome}, no bairro ${c.bairro}. Avaliação da pele antes da sessão.`,
       telephone: `+${c.whatsapp}`,
-      sameAs: [c.instagramUrl],
+      sameAs: [c.instagramUrl, ...(c.siteOficial ? [c.siteOficial] : [])],
+      ...(c.horariosSchema ? { openingHours: c.horariosSchema } : {}),
       address: {
         '@type': 'PostalAddress',
         streetAddress: c.endereco,
@@ -48,12 +51,14 @@ const schema = {
         postalCode: c.cep,
         addressCountry: 'BR',
       },
-      geo: { '@type': 'GeoCoordinates', latitude: c.geo.latitude, longitude: c.geo.longitude },
+      ...(c.geo
+        ? { geo: { '@type': 'GeoCoordinates', latitude: c.geo.latitude, longitude: c.geo.longitude } }
+        : {}),
       areaServed: [
         { '@type': 'City', name: c.cidade },
         { '@type': 'Place', name: `${c.bairro}, ${c.cidade} - ${c.estado}` },
       ],
-      knowsAbout: ['Depilação a laser', 'Laser Day', ...c.servicos],
+      knowsAbout: Array.from(new Set(['Depilação a laser', 'Laser Day', ...c.servicos])),
       founder: { '@type': 'Person', name: c.profissional, description: c.formacao },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -131,8 +136,11 @@ const schema = {
 ---
 
 <Base
-  title={`Depilação a Laser em ${c.cidade} (${c.bairro}) | ${c.profissional}`}
-  description={`Depilação a laser em ${c.cidade}, no ${c.bairro}, com ${c.nome} e equipamento ${c.equipamento}. Consulte data, áreas e valores no WhatsApp.`}
+  title={c.titulo ?? `Depilação a Laser em ${c.cidade} (${c.bairro}) | ${c.profissional}`}
+  description={
+    c.descricao ??
+    `Depilação a laser em ${c.cidade}, no ${c.bairro}, com ${c.nome}. Consulte data, áreas e valores no WhatsApp.`
+  }
   canonicalPath={urlClinica(c)}
   ogImage={c.fotoDestaque.src}
   ogImageAlt={c.fotoDestaque.alt}
@@ -149,14 +157,21 @@ const schema = {
       </p>
       <div class="landing-grid">
         <div>
-          <p class="eyebrow">Laser Day · {c.bairro}, {c.cidade} – {c.estado}</p>
+          <p class="eyebrow">{c.modelo === 'equipamento-proprio' ? 'Depilação a laser' : 'Laser Day'} · {c.bairro}, {c.cidade} – {c.estado}</p>
           <h1>Depilação a laser em <em>{c.cidade}</em> com {c.profissional}</h1>
           <p class="lead">
-            Laser Day no {c.bairro}, em {c.cidade}, com o {c.equipamento}.
-            Antes da sessão, {c.profissional} avalia sua pele.
+            {
+              c.modelo === 'equipamento-proprio'
+                ? `Depilação a laser na ${c.bairro}, em ${c.cidade}, com equipamento próprio na clínica, o ${c.equipamento}. Você não depende de uma data única: agenda no horário que couber.`
+                : c.equipamento
+                  ? `Laser Day no ${c.bairro}, em ${c.cidade}, com o ${c.equipamento}. Antes da sessão, ${c.profissional} avalia sua pele.`
+                  : `Depilação a laser no ${c.bairro}, em ${c.cidade}, com ${c.profissional}. Antes da sessão, ela avalia sua pele.`
+            }
             {c.proximaData
               ? ` Próxima data: ${c.proximaData}. Áreas e valores no WhatsApp.`
-              : ' Data, áreas e valores: consulte no WhatsApp.'}
+              : c.modelo === 'equipamento-proprio'
+                ? ' Áreas e valores no WhatsApp.'
+                : ' Data, áreas e valores: consulte no WhatsApp.'}
           </p>
           <div class="result-actions">
             <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
@@ -176,16 +191,49 @@ const schema = {
                 <dd>{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</dd>
               </div>
               <div>
-                <dt>Próxima data</dt>
-                <dd>{c.proximaData ?? 'Consultar no WhatsApp'}</dd>
+                <dt>{c.modelo === 'equipamento-proprio' ? 'Agendamento' : 'Próxima data'}</dt>
+                <dd>
+                  {c.proximaData ??
+                    (c.modelo === 'equipamento-proprio'
+                      ? 'Equipamento próprio · horário a combinar'
+                      : 'Consultar no WhatsApp')}
+                </dd>
               </div>
+              {
+                c.horarios && (
+                  <div>
+                    <dt>Horários</dt>
+                    <dd>{c.horarios}</dd>
+                  </div>
+                )
+              }
               <div>
                 <dt>Áreas e valores</dt>
                 <dd>
                   {c.areas ? c.areas.join(', ') : 'Consultar no WhatsApp'}
                   {c.valores ? ` · ${c.valores}` : ''}
+                  {c.precosUrl && (
+                    <>
+                      {' '}
+                      <a href={c.precosUrl} target="_blank" rel="noopener noreferrer">
+                        Ver preços →
+                      </a>
+                    </>
+                  )}
                 </dd>
               </div>
+              {
+                c.siteOficial && (
+                  <div>
+                    <dt>Site oficial</dt>
+                    <dd>
+                      <a href={c.siteOficial} target="_blank" rel="noopener noreferrer">
+                        {c.siteOficial.replace('https://www.', '').replace(/\/$/, '')}
+                      </a>
+                    </dd>
+                  </div>
+                )
+              }
               <div>
                 <dt>Contato</dt>
                 <dd>
@@ -197,7 +245,7 @@ const schema = {
           </div>
         </div>
 
-        <figure class="hero-photo">
+        <figure class={c.fotoDestaque.largura <= 200 ? 'hero-photo hero-photo-pequena' : 'hero-photo'}>
           <img
             src={c.fotoDestaque.src}
             alt={c.fotoDestaque.alt}
@@ -220,12 +268,22 @@ const schema = {
           <span>{c.bairro}, {c.cidade} – {c.estado}</span>
         </div>
         <div class="trust-item">
-          <strong>Equipamento</strong>
-          <span>{c.equipamento}, no Laser Day</span>
+          <strong>{c.equipamento ? 'Equipamento' : 'Agendamento'}</strong>
+          <span>
+            {c.equipamento
+              ? c.modelo === 'equipamento-proprio'
+                ? `${c.equipamento}, próprio da clínica`
+                : `${c.equipamento}, no Laser Day`
+              : 'Data e valores no WhatsApp'}
+          </span>
         </div>
         <div class="trust-item">
-          <strong>Antes da sessão</strong>
-          <span>Avaliação da pele e dos pelos</span>
+          <strong>{c.avaliacoes ? 'Avaliações no Google' : 'Antes da sessão'}</strong>
+          <span>
+            {c.avaliacoes
+              ? `${c.avaliacoes.nota} · ${c.avaliacoes.total} avaliações`
+              : 'Avaliação da pele e dos pelos'}
+          </span>
         </div>
       </div>
     </div>
@@ -235,17 +293,22 @@ const schema = {
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Como funciona</p>
-        <h2>Como é o Laser Day aqui</h2>
+        <h2>{c.modelo === 'equipamento-proprio' ? 'Como agendar aqui' : 'Como é o Laser Day aqui'}</h2>
         <p>
-          O aparelho fica na clínica só no dia marcado, e o atendimento é com horário agendado.
-          O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.
+          {c.modelo === 'equipamento-proprio'
+            ? 'O aparelho fica na clínica, então você agenda a sessão no horário que couber na sua rotina. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'
+            : 'O aparelho fica na clínica só no dia marcado, e o atendimento é com horário agendado. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'}
         </p>
       </div>
       <div class="steps">
         <article class="step">
           <span class="step-number">1</span>
-          <h3>Pergunte a data</h3>
-          <p>Chame no WhatsApp e confirme a próxima data, as áreas e os valores.</p>
+          <h3>{c.modelo === 'equipamento-proprio' ? 'Escolha o horário' : 'Pergunte a data'}</h3>
+          <p>
+            {c.modelo === 'equipamento-proprio'
+              ? 'Chame no WhatsApp, confirme áreas e valores e combine o horário.'
+              : 'Chame no WhatsApp e confirme a próxima data, as áreas e os valores.'}
+          </p>
         </article>
         <article class="step">
           <span class="step-number">2</span>
@@ -265,57 +328,66 @@ const schema = {
     </div>
   </section>
 
-  <section class="section section-alt" id="tecnologia" style="scroll-margin-top:90px">
-    <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">Equipamento</p>
-        <h2>{c.equipamento}</h2>
-        <p style="color:var(--muted);font-size:17px">
-          É o aparelho usado no Laser Day da {c.nome}. Como a clínica divulga, o tratamento é
-          ajustado a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.
-        </p>
-        <p style="color:var(--muted);font-size:17px">
-          Sensação e número de sessões variam de pessoa para pessoa. Por isso a avaliação vem
-          antes da primeira sessão, sem promessa de resultado.
-        </p>
-        <a href="/guia/#sessoes" style="font-weight:700;text-decoration:none">
-          Sessões e dor, no guia →
-        </a>
-      </div>
-      <figure class="gallery-item">
-        <img
-          src="/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg"
-          alt="Equipamento de depilação a laser Ácrus da HTM usado no Laser Day em Santos"
-          width="640"
-          height="432"
-          loading="lazy"
-          style="height:340px"
-        />
-        <figcaption>
-          O {c.equipamento} num Laser Day da clínica.
-          <a href="https://www.instagram.com/reel/De2eUwNB83A/" target="_blank" rel="noopener noreferrer">
-            Ver no Instagram
-          </a>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+  {
+    c.equipamento && (
+      <section class="section section-alt" id="tecnologia" style="scroll-margin-top:90px">
+        <div class="wrap two-col">
+          <div>
+            <p class="eyebrow">Equipamento</p>
+            <h2>{c.equipamento}</h2>
+            <p style="color:var(--muted);font-size:17px">
+              {c.modelo === 'equipamento-proprio'
+                ? `É o aparelho da ${c.nome}, e ele fica na clínica. Os parâmetros são ajustados ao fototipo e às características de cada pele, e o equipamento tem resfriamento.`
+                : `É o aparelho usado no Laser Day da ${c.nome}. Como a clínica divulga, o tratamento é ajustado a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.`}
+            </p>
+            <p style="color:var(--muted);font-size:17px">
+              Sensação e número de sessões variam de pessoa para pessoa. Por isso a avaliação vem
+              antes da primeira sessão, sem promessa de resultado.
+            </p>
+            <a href="/guia/#sessoes" style="font-weight:700;text-decoration:none">
+              Sessões e dor, no guia →
+            </a>
+          </div>
+          {c.fotoEquipamento && (
+            <figure class="gallery-item">
+              <img
+                src={c.fotoEquipamento.src}
+                alt={c.fotoEquipamento.alt}
+                width={c.fotoEquipamento.largura}
+                height={c.fotoEquipamento.altura}
+                loading="lazy"
+                style="height:340px"
+              />
+              <figcaption>
+                {c.fotoEquipamento.legenda}{' '}
+                {c.fotoEquipamento.instagramUrl && (
+                  <a href={c.fotoEquipamento.instagramUrl} target="_blank" rel="noopener noreferrer">
+                    Ver no Instagram
+                  </a>
+                )}
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+    )
+  }
 
   <section class="section" id="galeria" style="scroll-margin-top:90px">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Instagram</p>
-        <h2>Fotos da clínica</h2>
-        <p>
-          Fotos do perfil {c.instagram}. Toque para ver o post completo.
-        </p>
-      </div>
+      {c.galeria.length > 0 && (
+        <>
+          <div class="section-head">
+            <p class="eyebrow">Fotos</p>
+            <h2>Fotos da clínica</h2>
+            <p>{c.siteOficial ? 'Fotos do site oficial da clínica.' : `Fotos do perfil ${c.instagram}.`}</p>
+          </div>
       <div class="gallery-grid">
         {
           c.galeria.map((midia) => (
             <figure class="gallery-item">
-              {midia.instagramUrl ? (
-                <a href={midia.instagramUrl} target="_blank" rel="noopener noreferrer">
+              {midia.instagramUrl || midia.link ? (
+                <a href={midia.instagramUrl ?? midia.link} target="_blank" rel="noopener noreferrer">
                   <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
                 </a>
               ) : (
@@ -325,7 +397,9 @@ const schema = {
             </figure>
           ))
         }
-      </div>
+          </div>
+        </>
+      )}
 
       {
         c.videos.map((video) => (
@@ -337,6 +411,7 @@ const schema = {
                 width={video.posterLargura}
                 height={video.posterAltura}
                 loading="lazy"
+                style={video.posterLargura <= 200 ? 'width:150px;height:150px;margin:28px auto;object-fit:cover' : undefined}
               />
               <span class="video-play"><span>▶ Assistir</span></span>
             </a>
@@ -359,9 +434,31 @@ const schema = {
     </div>
   </section>
 
+  {
+    c.avaliacoes && (
+      <section class="section" id="avaliacoes" style="scroll-margin-top:90px">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Avaliações no Google</p>
+            <h2>{c.avaliacoes.nota} ★ · {c.avaliacoes.total} avaliações</h2>
+            <p>Nota e textos do Perfil da Empresa da clínica no Google.</p>
+          </div>
+          <div class="reviews-grid">
+            {c.avaliacoes.depoimentos.map((d) => (
+              <blockquote class="review-card">
+                <p>“{d.texto}”</p>
+                <footer>{d.autor} · avaliação no Google</footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <section class="section section-alt" id="sobre" style="scroll-margin-top:90px">
     <div class="wrap two-col">
-      <figure class="sobre-foto">
+      <figure class={c.fotoLargura <= 200 ? 'sobre-foto sobre-foto-pequena' : 'sobre-foto'}>
         <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
         <figcaption><strong>{c.nome}</strong> · {c.bairro}, {c.cidade} – {c.estado}</figcaption>
       </figure>
@@ -378,6 +475,14 @@ const schema = {
           <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
             Instagram {c.instagram} →
           </a>
+          {c.siteOficial && (
+            <>
+              <br />
+              <a href={c.siteOficial} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
+                Site oficial →
+              </a>
+            </>
+          )}
         </p>
       </div>
     </div>
@@ -390,8 +495,9 @@ const schema = {
         <h2>{c.bairro}, <em>{c.cidade} – {c.estado}</em></h2>
         <p style="color:var(--muted)">{c.endereco} – {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
         <p style="color:var(--muted)">
-          Confirme seu horário no WhatsApp antes de ir: o Laser Day é em datas marcadas,
-          não todo dia.
+          {c.modelo === 'equipamento-proprio'
+            ? `Atendimento com horário agendado. ${c.horarios ?? ''}`
+            : 'Confirme seu horário no WhatsApp antes de ir: o Laser Day é em datas marcadas, não todo dia.'}
         </p>
         <a href={mapsBusca} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
           Abrir no Google Maps →
@@ -438,9 +544,11 @@ const schema = {
     <div class="wrap">
       <div class="final-cta">
         <p class="eyebrow" style="color:#e3c3d3">{c.bairro} · {c.cidade}</p>
-        <h2>Próxima data? Pergunte no WhatsApp.</h2>
+        <h2>{c.modelo === 'equipamento-proprio' ? 'Quer agendar? Chame no WhatsApp.' : 'Próxima data? Pergunte no WhatsApp.'}</h2>
         <p>
-          Chame a {c.nome}, diga que veio pelo Meu Laser Day e pergunte a data, as áreas e os valores.
+          {c.modelo === 'equipamento-proprio'
+            ? `Chame a ${c.profissional}, diga que veio pelo Meu Laser Day e combine horário, áreas e valores.`
+            : `Chame a ${c.nome}, diga que veio pelo Meu Laser Day e pergunte a data, as áreas e os valores.`}
         </p>
         <div class="result-actions">
           <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">

@@ -14,12 +14,12 @@ const bairros = cidade.bairros.join(', ');
 const faq = [
   {
     pergunta: `Onde fazer depilação a laser em ${cidade.nome}?`,
-    resposta: `No guia, a clínica de ${cidade.nome} fica no bairro ${bairros}. Na página dela você vê endereço, mapa e WhatsApp.`,
+    resposta: `No guia, ${cidade.nome} tem clínica em ${bairros}. Na página de cada uma você vê endereço, mapa e WhatsApp.`,
   },
   {
     pergunta: `Como funciona o Laser Day em ${cidade.nome}?`,
     resposta:
-      'A clínica marca um dia, recebe o aparelho de laser e atende quem agendou. A próxima data, as áreas e os valores você confirma com ela no WhatsApp.',
+      'Depende da clínica: algumas marcam um dia e recebem o aparelho, outras têm equipamento próprio e agendam no horário que couber. Data, áreas e valores você confirma com ela no WhatsApp.',
   },
   {
     pergunta: 'Preciso de avaliação antes da sessão?',
@@ -57,8 +57,8 @@ const schema = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://meulaserday.com.br/' },
-        { '@type': 'ListItem', position: 2, name: 'Clínicas', item: 'https://meulaserday.com.br/clinicas/' },
+        { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://www.meulaserday.com.br/' },
+        { '@type': 'ListItem', position: 2, name: 'Clínicas', item: 'https://www.meulaserday.com.br/clinicas/' },
         {
           '@type': 'ListItem',
           position: 3,
@@ -73,7 +73,7 @@ const schema = {
 
 <Base
   title={`Depilação a Laser em ${cidade.nome} | Laser Day`}
-  description={`Depilação a laser em ${cidade.nome} – ${cidade.estado}, no bairro ${bairros}. Veja a clínica do guia, o endereço e fale direto pelo WhatsApp.`}
+  description={`Depilação a laser em ${cidade.nome} – ${cidade.estado}: clínicas do guia em ${bairros}, com endereço e WhatsApp direto.`}
   canonicalPath={urlCidade(cidade.slug)}
   schema={schema}
   paginaAtual="encontrar"
@@ -86,11 +86,12 @@ const schema = {
       <p class="eyebrow">Laser Day · {cidade.nome} – {cidade.estado}</p>
       <h1>Depilação a laser em <em>{cidade.nome}</em></h1>
       <p class="lead">
-        No guia, a clínica de {cidade.nome} fica no bairro {bairros}.
-        Áreas e valores você confirma com ela.
+        {clinicas.length === 1
+          ? `No guia, a clínica de ${cidade.nome} fica no bairro ${bairros}. Áreas e valores você confirma com ela.`
+          : `No guia, ${cidade.nome} tem ${clinicas.length} clínicas, em ${bairros}. Áreas e valores você confirma com cada uma.`}
       </p>
       <p class="meta-line">
-        Bairro: {bairros} · Próxima data: {clinicas[0]?.proximaData ?? 'consultar com a clínica'}
+        {clinicas.map((c) => `${c.bairro}: ${c.cardMeta}`).join(' · ')}
       </p>
     </div>
   </section>

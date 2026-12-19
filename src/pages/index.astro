@@ -24,16 +24,16 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Meu Laser Day',
-  url: 'https://meulaserday.com.br/',
+  url: 'https://www.meulaserday.com.br/',
   inLanguage: 'pt-BR',
   description:
-    'Guia de clínicas que fazem depilação a laser em datas programadas, o Laser Day, com página completa de cada clínica.',
+    'Guia de clínicas de depilação a laser, em datas programadas (Laser Day) ou com equipamento próprio, com página completa de cada clínica.',
 };
 ---
 
 <Base
   title="Depilação a laser perto de você | Meu Laser Day"
-  description="Clínicas que fazem depilação a laser em datas programadas. Busque por cidade ou bairro e fale direto com a clínica pelo WhatsApp."
+  description="Clínicas de depilação a laser por cidade e bairro, em datas programadas ou com equipamento próprio. Fale direto com a clínica pelo WhatsApp."
   canonicalPath="/"
   ogImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
   ogImageAlt="Equipamento de depilação a laser em um Laser Day"
@@ -45,14 +45,15 @@ const schema = {
         <p class="eyebrow">Meu Laser Day</p>
         <h1>Depilação a laser <em>perto de você</em></h1>
         <p class="lead">
-          Aqui você encontra clínicas que fazem depilação a laser em datas programadas, o Laser Day.
-          Busque sua cidade ou bairro e fale direto com a clínica.
+          Aqui você encontra clínicas de depilação a laser: algumas atendem em datas
+          programadas, o Laser Day, outras têm equipamento próprio. Busque sua cidade ou
+          bairro e fale direto com a clínica.
         </p>
         <form class="search-box" id="busca-home" role="search">
           <input
             type="search"
             id="busca-home-input"
-            placeholder="Cidade ou bairro. Ex.: Santos"
+            placeholder="Cidade ou bairro. Ex.: Guarujá"
             aria-label="Buscar clínica por cidade ou bairro"
             autocomplete="off"
           />
@@ -96,14 +97,14 @@ const schema = {
             <span class="step-number">2</span>
             <div>
               <strong>Abra a página da clínica</strong>
-              <p>Endereço, fotos, dúvidas frequentes e contato.</p>
+              <p>Endereço, disponibilidade, dúvidas frequentes e contato.</p>
             </div>
           </li>
           <li>
             <span class="step-number">3</span>
             <div>
               <strong>Chame no WhatsApp</strong>
-              <p>Data, áreas e valores quem passa é a clínica.</p>
+              <p>Horário, áreas e valores quem passa é a clínica.</p>
             </div>
           </li>
         </ol>
@@ -128,7 +129,7 @@ const schema = {
         <p class="eyebrow">No guia</p>
         <h2>Clínicas</h2>
         <p>
-          Cada clínica tem página própria aqui no guia. Data, áreas e valores você confirma com ela.
+          Cada clínica tem página própria aqui no guia. Horário, áreas e valores você confirma com ela.
         </p>
       </div>
       <div class="cards-grid">
@@ -143,8 +144,9 @@ const schema = {
         <p class="eyebrow">Nunca fez?</p>
         <h2>O que é o Laser Day</h2>
         <p>
-          A clínica não tem o aparelho o mês todo. Ela marca um dia, recebe o equipamento
-          e atende quem agendou. Esse dia é o Laser Day.
+          Em muita clínica, o aparelho não fica o mês todo: ela marca um dia, recebe o
+          equipamento e atende quem agendou. Esse dia é o Laser Day. Quem tem equipamento
+          próprio agenda sem depender de data única.
         </p>
       </div>
       <div class="steps">
@@ -155,8 +157,8 @@ const schema = {
         </article>
         <article class="step">
           <span class="step-number">2</span>
-          <h3>Pergunte a data</h3>
-          <p>No WhatsApp você confirma a próxima data, as áreas e os valores.</p>
+          <h3>Combine o horário</h3>
+          <p>No WhatsApp você confirma data ou horário, áreas e valores.</p>
         </article>
         <article class="step">
           <span class="step-number">3</span>
@@ -244,7 +246,7 @@ const schema = {
       const termo = normalizar(input.value);
       if (!termo) {
         resultado.innerHTML =
-          '<div class="result-card"><h3>Digite sua cidade ou bairro</h3><p>Exemplo: Santos ou Campo Grande.</p></div>';
+          '<div class="result-card"><h3>Digite sua cidade ou bairro</h3><p>Exemplo: Guarujá ou Enseada.</p></div>';
         input.focus();
         return;
       }
@@ -258,7 +260,7 @@ const schema = {
           .map(
             (c) => `<div class="result-card">
               <h3>${c.nome}</h3>
-              <p>Depilação a laser no ${c.bairro}, em ${c.cidade} – ${c.estado}. Data, áreas e valores pelo WhatsApp.</p>
+              <p>Depilação a laser no ${c.bairro}, em ${c.cidade} – ${c.estado}. Horário, áreas e valores pelo WhatsApp.</p>
               <div class="result-actions">
                 <a class="button button-dark" href="${c.url}">Ver clínica</a>
                 <a class="button button-whats" href="${c.whats}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
