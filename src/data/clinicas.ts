@@ -124,7 +124,7 @@ export const clinicas: Clinica[] = [
       alt: 'Natália Dias ao lado do equipamento de depilação a laser Ácrus da HTM, em Santos',
       largura: 1080,
       altura: 1350,
-      legenda: 'Natália Dias com o Ácrus, da HTM, aparelho do Laser Day.',
+      legenda: 'Eu com o Ácrus, da HTM, aparelho do meu Laser Day.',
       instagramUrl: 'https://www.instagram.com/p/DfpVCu2jqk-/',
     },
     formacao: 'Estética e Cosmética desde 2020 (Faculdade São Judas, Campus Unimonte)',
@@ -137,7 +137,7 @@ export const clinicas: Clinica[] = [
       alt: 'Equipamento de depilação a laser Ácrus da HTM usado no Laser Day da Natália Dias em Santos',
       largura: 640,
       altura: 432,
-      legenda: 'O Ácrus, da HTM, num Laser Day da clínica.',
+      legenda: 'O Ácrus, da HTM, em um dos meus Laser Days.',
       instagramUrl: 'https://www.instagram.com/reel/De2eUwNB83A/',
     },
     servicos: [
@@ -163,7 +163,7 @@ export const clinicas: Clinica[] = [
         alt: 'Equipamento de depilação a laser Ácrus da HTM usado no Laser Day da Natália Dias em Santos',
         largura: 640,
         altura: 432,
-        legenda: 'O Ácrus, da HTM, num Laser Day da clínica.',
+        legenda: 'O Ácrus, da HTM, em um dos meus Laser Days.',
         instagramUrl: 'https://www.instagram.com/reel/De2eUwNB83A/',
       },
       {
@@ -171,7 +171,7 @@ export const clinicas: Clinica[] = [
         alt: 'Natália Dias apresentando a limpeza de pele personalizada em Santos',
         largura: 1080,
         altura: 1350,
-        legenda: 'Limpeza de pele, outro atendimento da clínica.',
+        legenda: 'Limpeza de pele, outro atendimento meu.',
         instagramUrl: 'https://www.instagram.com/p/Dcv7ywzjkc3/',
       },
       {
@@ -179,15 +179,15 @@ export const clinicas: Clinica[] = [
         alt: 'Feedback de cliente sobre limpeza de pele publicado no Instagram da Natália Dias',
         largura: 1080,
         altura: 1440,
-        legenda: 'Retorno de uma cliente, publicado no Instagram da clínica.',
+        legenda: 'Retorno de uma cliente minha, publicado no meu Instagram.',
         instagramUrl: 'https://www.instagram.com/p/DdaHWO0OWat/',
       },
     ],
     videos: [
       {
-        titulo: 'Um Laser Day na clínica',
+        titulo: 'Um dos meus Laser Days',
         descricao:
-          'Vídeo de um dia de Laser Day com a Natália, postado no Instagram dela.',
+          'Um dos meus dias de Laser Day, postado no meu Instagram.',
         poster: '/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg',
         posterAlt: 'Equipamento Ácrus da HTM em um Laser Day em Santos',
         posterLargura: 640,
@@ -196,8 +196,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Natália Dias mora em Santos e é formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte.',
-      'Atende no Campo Grande. No Laser Day, usa o Ácrus, da HTM, e avalia a pele de cada cliente antes da sessão. Fora do laser, trabalha com drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
+      'Prazer, eu sou Natália Dias. Moro em Santos e sou formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte.',
+      'Atendo no Campo Grande. No meu Laser Day, uso o Ácrus, da HTM, e avalio a pele de cada cliente antes da sessão. Além do laser, trabalho com drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
     ],
     proximaData: 'sexta-feira, 15 de janeiro de 2027',
     proximaDataISO: '2027-01-15',
@@ -209,27 +209,27 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Onde fica a clínica?',
         resposta:
-          'A clínica fica na Rua Espírito Santo, 35, no bairro Campo Grande, em Santos – SP, CEP 11075-390.',
+          'Atendo na Rua Espírito Santo, 35, no bairro Campo Grande, em Santos – SP, CEP 11075-390.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser em Santos?',
         resposta:
-          'Depende da área. A Natália passa áreas, valores e pagamento pelo WhatsApp (13) 97424-9589, antes de você agendar.',
+          'Depende da área. Eu te passo áreas, valores e pagamento pelo WhatsApp (13) 97424-9589, antes de você agendar.',
       },
       {
         pergunta: 'Quando é o próximo Laser Day?',
         resposta:
-          'O próximo é na sexta-feira, 15 de janeiro de 2027, com horário agendado. Garanta o seu pelo WhatsApp (13) 97424-9589.',
+          'Meu próximo Laser Day é na sexta-feira, 15 de janeiro de 2027, com horário agendado. Garanta o seu pelo meu WhatsApp (13) 97424-9589.',
       },
       {
         pergunta: 'Como funciona a depilação a laser?',
         resposta:
-          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. Aparelho e intensidade quem define é a profissional, depois de avaliar sua pele.',
+          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. Eu defino aparelho e intensidade depois de avaliar sua pele.',
       },
       {
         pergunta: 'Depilação a laser dói?',
         resposta:
-          'Depende da área e da sua sensibilidade. O comum é sentir o calor e uns beliscões rápidos. A Natália te orienta antes.',
+          'Depende da área e da sua sensibilidade. O comum é sentir o calor e uns beliscões rápidos. Eu te oriento antes.',
       },
       {
         pergunta: 'Quantas sessões são necessárias?',
@@ -239,27 +239,27 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Quais áreas podem ser tratadas?',
         resposta:
-          'Quem passa as áreas e as condições é a clínica. Pergunte para a Natália no WhatsApp.',
+          'Me pergunta no WhatsApp que eu te passo as áreas e as condições.',
       },
       {
         pergunta: 'Como devo me preparar para a sessão?',
         resposta:
-          'Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento. As orientações certas vêm no agendamento.',
+          'Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e me conte se usa algum medicamento. Eu te passo as orientações certas no agendamento.',
       },
       {
         pergunta: 'A depilação a laser é indicada para todos os tipos de pele?',
         resposta:
-          'Depende da avaliação. O aparelho é o Ácrus, da HTM, e o tratamento é ajustado a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.',
+          'Depende da minha avaliação. Uso o Ácrus, da HTM, e ajusto o tratamento a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.',
       },
       {
         pergunta: 'Como agendar em Santos?',
         resposta:
-          'Chame no WhatsApp (13) 97424-9589 e diga que veio pelo Meu Laser Day. Ela confirma data, áreas e valores.',
+          'Me chama no WhatsApp (13) 97424-9589 e diz que veio pelo Meu Laser Day. Eu confirmo data, áreas e valores.',
       },
       {
         pergunta: 'Quem é Natália Dias?',
         resposta:
-          'Mora em Santos e é formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. Atende no Campo Grande com depilação a laser e outros procedimentos de estética.',
+          'Sou Natália Dias, moro em Santos e sou formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. Atendo no Campo Grande com depilação a laser e outros procedimentos de estética.',
       },
     ],
   },
@@ -287,7 +287,7 @@ export const clinicas: Clinica[] = [
       alt: 'Grazielle Diniz segurando o aplicador do laser na clínica, na Enseada, Guarujá',
       largura: 1080,
       altura: 1065,
-      legenda: 'Grazielle com o aplicador do laser na clínica, na Enseada. Foto do Instagram dela.',
+      legenda: 'Eu com o aplicador do laser aqui na clínica, na Enseada. Foto do meu Instagram.',
       instagramUrl: 'https://www.instagram.com/reel/DdwQCqjo3_N/',
     },
     fotoEquipamento: {
@@ -295,9 +295,9 @@ export const clinicas: Clinica[] = [
       alt: 'Sala de atendimento da Grazielle Diniz com os equipamentos, na Enseada, Guarujá',
       largura: 1200,
       altura: 900,
-      legenda: 'A sala de atendimento, com o Ácrus entre os equipamentos. Foto do Perfil da Empresa no Google.',
+      legenda: 'Minha sala de atendimento, com o Ácrus entre os equipamentos. Foto do meu Perfil da Empresa no Google.',
     },
-    galeriaDescricao: 'Fotos reais da clínica, do Instagram e do Perfil da Empresa no Google.',
+    galeriaDescricao: 'Fotos reais do meu atendimento, do meu Instagram e do meu Perfil da Empresa no Google.',
     formacao: 'Cosmetologia e Estética, mais de 8 anos de área',
     cargo: 'Esteticista e cosmetóloga',
     equipamento: 'Ácrus HTM Triple Wave',
@@ -337,14 +337,14 @@ export const clinicas: Clinica[] = [
         alt: 'Grazielle Diniz em atendimento facial na clínica, no Guarujá',
         largura: 1000,
         altura: 1333,
-        legenda: 'Atendimento facial na clínica. Foto do Perfil da Empresa no Google.',
+        legenda: 'Atendimento facial aqui na clínica. Foto do meu Perfil da Empresa no Google.',
       },
       {
         src: '/assets/images/clinicas/graziellediniz/limpeza-de-pele-real-grazielle-diniz-guaruja.jpg',
         alt: 'Detalhe de cuidado facial com esfera de gelo na clínica da Grazielle Diniz, Guarujá',
         largura: 1200,
         altura: 827,
-        legenda: 'Limpeza de pele e terapias faciais. Foto do Instagram dela.',
+        legenda: 'Limpeza de pele e terapias faciais. Foto do meu Instagram.',
         instagramUrl: 'https://www.instagram.com/p/Dg0FXYsoJH9/',
       },
       {
@@ -352,14 +352,14 @@ export const clinicas: Clinica[] = [
         alt: 'Grazielle Diniz atendendo cliente na maca, na Enseada, Guarujá',
         largura: 900,
         altura: 1599,
-        legenda: 'Atendimento na clínica. Foto do Instagram dela.',
+        legenda: 'Atendendo aqui na clínica. Foto do meu Instagram.',
         instagramUrl: 'https://www.instagram.com/reel/DdJvKg4RW_k/',
       },
     ],
     videos: [
       {
         titulo: 'Preparo da sessão',
-        descricao: 'Vídeo do Instagram da Grazielle sobre como se preparar para a sessão de laser.',
+        descricao: 'No meu Instagram, eu explico como se preparar para a sessão de laser.',
         poster: '/assets/images/clinicas/graziellediniz/grazielle-diniz-com-laser-enseada-guaruja.jpg',
         posterAlt: 'Grazielle Diniz segurando o aplicador do laser na clínica, na Enseada, Guarujá',
         posterLargura: 1080,
@@ -368,12 +368,12 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Grazielle Diniz é formada em Cosmetologia e Estética e trabalha na área há mais de 8 anos. O atendimento é direto com ela, na Enseada, no Guarujá.',
-      'A avaliação é sem custo: nela, ela define áreas, parâmetros e o caminho do tratamento.',
+      'Prazer, eu sou Grazielle Diniz. Sou formada em Cosmetologia e Estética e trabalho na área há mais de 8 anos. Você é atendida direto por mim, na Enseada, no Guarujá.',
+      'Faço a avaliação sem custo: nela, defino com você áreas, parâmetros e o caminho do tratamento.',
     ],
     proximaData: null,
     areas: ['Axilas', 'Virilha', 'Rosto e buço', 'Pernas', 'Braços', 'Costas', 'Barba', 'Tronco'],
-    valores: 'Pacotes de 5 sessões, com valores no site oficial',
+    valores: 'Pacotes de 5 sessões, com valores no meu site',
     mapaEmbedUrl:
       'https://www.google.com/maps?q=Av.%20Dom%20Pedro%20I%2C%201785%2C%20Enseada%2C%20Guaruj%C3%A1%20-%20SP%2C%2011440-002&output=embed',
     titulo: 'Depilação a Laser no Guarujá (Enseada) | Grazielle Diniz',
@@ -383,51 +383,51 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Onde fica a clínica?',
         resposta:
-          'Na Av. Dom Pedro I, 1785, sala 406, na Enseada, Guarujá – SP, CEP 11440-002. É no Guarujá Trade Center, perto do Extra, com elevador e ambiente climatizado.',
+          'Atendo na Av. Dom Pedro I, 1785, sala 406, na Enseada, Guarujá – SP, CEP 11440-002. É no Guarujá Trade Center, perto do Extra, com elevador e ambiente climatizado.',
       },
       {
         pergunta: 'Preciso esperar uma data de Laser Day?',
         resposta:
-          'Não. Você agenda no horário que couber: segunda a sexta, das 08h às 21h, e sábado, das 08h às 18h.',
+          'Não. Você agenda comigo no horário que couber: segunda a sexta, das 08h às 21h, e sábado, das 08h às 18h.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser no Guarujá?',
         resposta:
-          'A clínica trabalha com pacotes em ciclos de 5 sessões. Os valores por área e pacote estão no site oficial, e a avaliação, sem custo, indica o que faz sentido para você.',
+          'Trabalho com pacotes em ciclos de 5 sessões. Os valores por área e pacote estão no meu site, e na avaliação, sem custo, eu te indico o que faz sentido para você.',
       },
       {
         pergunta: 'Quais áreas podem ser tratadas?',
         resposta:
-          'Axilas, virilha, rosto e buço, pernas, braços, costas, barba e tronco estão entre as áreas divulgadas. A combinação certa sai na avaliação.',
+          'Atendo axilas, virilha, rosto e buço, pernas, braços, costas, barba e tronco. A combinação certa a gente define na avaliação.',
       },
       {
         pergunta: 'Qual é o equipamento?',
         resposta:
-          'O Ácrus HTM Triple Wave, próprio da clínica. Os parâmetros são ajustados ao fototipo e às características de cada pele, e o aparelho tem resfriamento.',
+          'Uso o Ácrus HTM Triple Wave. Ajusto os parâmetros ao fototipo e às características de cada pele, e o aparelho tem resfriamento.',
       },
       {
         pergunta: 'Depilação a laser dói?',
         resposta:
-          'A sensação muda conforme a pessoa e a área. O resfriamento do aparelho ajuda, e os parâmetros são definidos na avaliação.',
+          'A sensação muda conforme a pessoa e a área. O resfriamento do aparelho ajuda, e eu defino os parâmetros na avaliação.',
       },
       {
         pergunta: 'Quantas sessões são necessárias?',
         resposta:
-          'O protocolo completo costuma levar de 8 a 10 sessões, em ciclos de 5, com reavaliação ao final de cada ciclo. O intervalo entre sessões geralmente fica entre 30 e 45 dias.',
+          'No meu protocolo, o tratamento completo costuma levar de 8 a 10 sessões, em ciclos de 5, com reavaliação ao final de cada ciclo. O intervalo entre sessões geralmente fica entre 30 e 45 dias.',
       },
       {
         pergunta: 'A avaliação tem custo?',
-        resposta: 'Não. A avaliação é sem custo e serve para conversar sobre objetivo, pele e possibilidades.',
+        resposta: 'Não. Faço a avaliação sem custo para conversarmos sobre objetivo, pele e possibilidades.',
       },
       {
         pergunta: 'Como agendar?',
         resposta:
-          'Chame no WhatsApp (13) 99163-0136 e diga que veio pelo Meu Laser Day. Ela confirma horário, áreas e valores.',
+          'Me chama no WhatsApp (13) 99163-0136 e diz que veio pelo Meu Laser Day. Eu confirmo horário, áreas e valores.',
       },
       {
         pergunta: 'Quem é Grazielle Diniz?',
         resposta:
-          'Esteticista e cosmetóloga com mais de 8 anos de área. Atende na Enseada, no Guarujá, com depilação a laser, drenagem linfática e terapias faciais.',
+          'Sou esteticista e cosmetóloga, com mais de 8 anos de área. Atendo na Enseada, no Guarujá, com depilação a laser, drenagem linfática e terapias faciais.',
       },
     ],
   },
@@ -454,7 +454,7 @@ export const clinicas: Clinica[] = [
       alt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
       largura: 150,
       altura: 150,
-      legenda: 'Joana, do @joannaestetica. Foto do perfil no Instagram.',
+      legenda: 'Eu, Joana, do @joannaestetica. Foto do meu perfil no Instagram.',
       instagramUrl: 'https://www.instagram.com/joannaestetica/',
     },
     formacao: 'Esteticista · Fisioterapia em formação',
@@ -476,8 +476,8 @@ export const clinicas: Clinica[] = [
     galeria: [],
     videos: [
       {
-        titulo: 'Depilação a laser no perfil dela',
-        descricao: 'Vídeo sobre depilação a laser postado no Instagram da Joana.',
+        titulo: 'Depilação a laser no meu perfil',
+        descricao: 'Vídeo sobre depilação a laser que postei no meu Instagram.',
         poster: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
         posterAlt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
         posterLargura: 150,
@@ -486,8 +486,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Joana é esteticista e está cursando Fisioterapia. Atende no Jardim Helena Maria, no Guarujá, com estética facial e corporal e pós-operatório especializado.',
-      'No Instagram dela, @joannaestetica, ela divulga depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. O próximo Laser Day é na quarta-feira, 30 de dezembro de 2026. Áreas e valores ela passa no WhatsApp.',
+      'Prazer, eu sou Joana. Sou esteticista e estou cursando Fisioterapia. Atendo no Jardim Helena Maria, no Guarujá, com estética facial e corporal e pós-operatório especializado.',
+      'No meu Instagram, @joannaestetica, divulgo depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. Meu próximo Laser Day é na quarta-feira, 30 de dezembro de 2026. Áreas e valores eu te passo no WhatsApp.',
     ],
     proximaData: 'quarta-feira, 30 de dezembro de 2026',
     proximaDataISO: '2026-12-30',
@@ -502,27 +502,27 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Onde fica o atendimento?',
         resposta:
-          'Na Av. Ademar de Barros, 2131, sala 305, no Jardim Helena Maria, Guarujá – SP, CEP 11430-003.',
+          'Atendo na Av. Ademar de Barros, 2131, sala 305, no Jardim Helena Maria, Guarujá – SP, CEP 11430-003.',
       },
       {
         pergunta: 'Quando é o próximo Laser Day?',
         resposta:
-          'O próximo é na quarta-feira, 30 de dezembro de 2026, com horário agendado. Garanta o seu pelo WhatsApp (13) 99767-6727.',
+          'Meu próximo Laser Day é na quarta-feira, 30 de dezembro de 2026, com horário agendado. Garanta o seu pelo meu WhatsApp (13) 99767-6727.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser?',
         resposta:
-          'Depende da área. A Joana passa áreas, valores e pagamento pelo WhatsApp, antes de você agendar.',
+          'Depende da área. Eu te passo áreas, valores e pagamento pelo WhatsApp, antes de você agendar.',
       },
       {
         pergunta: 'Como funciona a depilação a laser?',
         resposta:
-          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. A profissional avalia sua pele antes de começar.',
+          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. Eu avalio sua pele antes de começar.',
       },
       {
         pergunta: 'Depilação a laser dói?',
         resposta:
-          'Depende da área e da sua sensibilidade. O comum é sentir o calor e uns beliscões rápidos. A Joana te orienta antes.',
+          'Depende da área e da sua sensibilidade. O comum é sentir o calor e uns beliscões rápidos. Eu te oriento antes.',
       },
       {
         pergunta: 'Quantas sessões são necessárias?',
@@ -532,17 +532,17 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Como devo me preparar para a sessão?',
         resposta:
-          'Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento. As orientações certas vêm no agendamento.',
+          'Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e me conte se usa algum medicamento. Eu te passo as orientações certas no agendamento.',
       },
       {
-        pergunta: 'O que mais a Joana atende?',
+        pergunta: 'O que mais você atende?',
         resposta:
-          'Estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, como ela divulga no Instagram.',
+          'Também atendo estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, como divulgo no meu Instagram.',
       },
       {
         pergunta: 'Como agendar no Guarujá?',
         resposta:
-          'Chame no WhatsApp (13) 99767-6727 e diga que veio pelo Meu Laser Day. Ela confirma horário, áreas e valores.',
+          'Me chama no WhatsApp (13) 99767-6727 e diz que veio pelo Meu Laser Day. Eu confirmo horário, áreas e valores.',
       },
     ],
   },
@@ -584,10 +584,10 @@ export const whatsappClinica = (c: Clinica) =>
   whatsappLink(
     c.whatsapp,
     c.proximaData
-      ? `Olá! Vim pelo Meu Laser Day e quero saber sobre o Laser Day de ${c.proximaData} em ${c.cidade}: áreas, valores e horários.`
+      ? `Olá, ${c.profissional.split(' ')[0]}! Vim pelo Meu Laser Day e quero saber sobre o seu Laser Day de ${c.proximaData} em ${c.cidade}: áreas, valores e horários.`
       : c.modelo === 'equipamento-proprio'
-        ? `Olá! Vim pelo Meu Laser Day e quero agendar depilação a laser em ${c.cidade}: áreas, valores e horários disponíveis.`
-        : `Olá! Vim pelo Meu Laser Day e quero saber a próxima data, as áreas e os valores da depilação a laser em ${c.cidade}.`,
+        ? `Olá, ${c.profissional.split(' ')[0]}! Vim pelo Meu Laser Day e quero agendar depilação a laser com você em ${c.cidade}: áreas, valores e horários disponíveis.`
+        : `Olá, ${c.profissional.split(' ')[0]}! Vim pelo Meu Laser Day e quero saber a sua próxima data, as áreas e os valores da depilação a laser em ${c.cidade}.`,
   );
 
 /** WhatsApp do Meu Laser Day / Áurea Laser (cadastro e interesse por cidade). */

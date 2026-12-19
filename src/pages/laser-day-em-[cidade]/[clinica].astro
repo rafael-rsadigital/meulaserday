@@ -249,16 +249,16 @@ const schema = {
           <p class="lead">
             {
               c.modelo === 'equipamento-proprio'
-                ? `Depilação a laser na ${c.bairro}, em ${c.cidade}, com o ${c.equipamento}.`
+                ? `Prazer, eu sou ${c.profissional}. Atendo na ${c.bairro}, em ${c.cidade}, e trabalho com o ${c.equipamento}.`
                 : c.equipamento
-                  ? `Laser Day no ${c.bairro}, em ${c.cidade}, com o ${c.equipamento}. Antes da sessão, ${c.profissional} avalia sua pele.`
-                  : `Depilação a laser no ${c.bairro}, em ${c.cidade}, com ${c.profissional}. Antes da sessão, ela avalia sua pele.`
+                  ? `Prazer, eu sou ${c.profissional}. No meu Laser Day, no ${c.bairro}, em ${c.cidade}, uso o ${c.equipamento}. Antes da sessão, eu avalio sua pele.`
+                  : `Prazer, eu sou ${c.profissional}. Atendo no ${c.bairro}, em ${c.cidade}, e avalio sua pele antes da sessão.`
             }
             {c.proximaData
-              ? ` Próxima data: ${c.proximaData}. Áreas e valores no WhatsApp.`
+              ? ` Meu próximo Laser Day é ${c.proximaData}. Áreas e valores eu te passo no WhatsApp.`
               : c.modelo === 'equipamento-proprio'
-                ? ' Áreas e valores no WhatsApp.'
-                : ' Data, áreas e valores: consulte no WhatsApp.'}
+                ? ' Áreas e valores eu te passo no WhatsApp.'
+                : ' Data, áreas e valores: me pergunta no WhatsApp.'}
           </p>
           <div class="result-actions">
             <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
@@ -270,34 +270,34 @@ const schema = {
           <div class="info-panel">
             <dl>
               <div>
-                <dt>Clínica</dt>
+                <dt>Meu espaço</dt>
                 <dd>{c.nome}</dd>
               </div>
               <div>
-                <dt>Endereço</dt>
+                <dt>Meu endereço</dt>
                 <dd>{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</dd>
               </div>
               <div>
-                <dt>{c.modelo === 'equipamento-proprio' ? 'Agendamento' : 'Próxima data'}</dt>
+                <dt>{c.modelo === 'equipamento-proprio' ? 'Meu agendamento' : 'Meu próximo Laser Day'}</dt>
                 <dd>
                   {c.proximaData ??
                     (c.modelo === 'equipamento-proprio'
                       ? 'Horário a combinar'
-                      : 'Consultar no WhatsApp')}
+                      : 'Me pergunta no WhatsApp')}
                 </dd>
               </div>
               {
                 c.horarios && (
                   <div>
-                    <dt>Horários</dt>
+                    <dt>Meus horários</dt>
                     <dd>{c.horarios}</dd>
                   </div>
                 )
               }
               <div>
-                <dt>Áreas e valores</dt>
+                <dt>Áreas que atendo e valores</dt>
                 <dd>
-                  {c.areas ? c.areas.join(', ') : 'Consultar no WhatsApp'}
+                  {c.areas ? c.areas.join(', ') : 'Eu te passo no WhatsApp'}
                   {c.valores ? ` · ${c.valores}` : ''}
                   {c.precosUrl && (
                     <>
@@ -312,7 +312,7 @@ const schema = {
               {
                 c.siteOficial && (
                   <div>
-                    <dt>Site oficial</dt>
+                    <dt>Meu site</dt>
                     <dd>
                       <a href={c.siteOficial} target="_blank" rel="noopener noreferrer">
                         {c.siteOficial.replace('https://www.', '').replace(/\/$/, '')}
@@ -322,7 +322,7 @@ const schema = {
                 )
               }
               <div>
-                <dt>Contato</dt>
+                <dt>Fale comigo</dt>
                 <dd>
                   <a href={`tel:+${c.whatsapp}`}>{c.whatsappExibicao}</a> ·
                   <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer"> {c.instagram}</a>
@@ -347,31 +347,31 @@ const schema = {
 
       <div class="trust-bar" aria-label="Informações da clínica">
         <div class="trust-item">
-          <strong>Formação</strong>
+          <strong>Minha formação</strong>
           <span>{c.formacao}</span>
         </div>
         <div class="trust-item">
-          <strong>Onde fica</strong>
+          <strong>Onde atendo</strong>
           <span>{c.bairro}, {c.cidade} – {c.estado}</span>
         </div>
         <div class="trust-item">
-          <strong>{c.equipamento ? 'Equipamento' : 'Agendamento'}</strong>
+          <strong>{c.equipamento ? 'Meu equipamento' : 'Meu agendamento'}</strong>
           <span>
             {c.equipamento
               ? c.modelo === 'equipamento-proprio'
                 ? c.equipamento
-                : `${c.equipamento}, no Laser Day`
+                : `${c.equipamento}, no meu Laser Day`
               : c.proximaData
-                ? `Próxima data: ${c.proximaData}`
-                : 'Data e valores no WhatsApp'}
+                ? `Meu próximo Laser Day: ${c.proximaData}`
+                : 'Data e valores comigo no WhatsApp'}
           </span>
         </div>
         <div class="trust-item">
-          <strong>{c.avaliacoes ? 'Avaliações no Google' : 'Antes da sessão'}</strong>
+          <strong>{c.avaliacoes ? 'Minhas avaliações no Google' : 'Antes de começar'}</strong>
           <span>
             {c.avaliacoes
               ? `${c.avaliacoes.nota} · ${c.avaliacoes.total} avaliações`
-              : 'Avaliação da pele e dos pelos'}
+              : 'Eu avalio sua pele e seus pelos'}
           </span>
         </div>
       </div>
@@ -382,11 +382,11 @@ const schema = {
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Como funciona</p>
-        <h2>{c.modelo === 'equipamento-proprio' ? 'Como agendar aqui' : 'Como é o Laser Day aqui'}</h2>
+        <h2>{c.modelo === 'equipamento-proprio' ? 'Como agendar comigo' : 'Como funciona meu Laser Day'}</h2>
         <p>
           {c.modelo === 'equipamento-proprio'
-            ? 'O aparelho fica na clínica, então você agenda a sessão no horário que couber na sua rotina. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'
-            : 'O aparelho fica na clínica só no dia marcado, e o atendimento é com horário agendado. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'}
+            ? 'Meu aparelho fica aqui na clínica, então você agenda a sessão comigo no horário que couber na sua rotina. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'
+            : 'No dia marcado, eu recebo você com horário agendado. O tratamento é progressivo: os pelos vão diminuindo ao longo das sessões.'}
         </p>
       </div>
       <div class="steps">
@@ -394,28 +394,28 @@ const schema = {
           <span class="step-number">1</span>
           <h3>
             {c.modelo === 'equipamento-proprio'
-              ? 'Escolha o horário'
+              ? 'Escolha seu horário comigo'
               : c.proximaData
                 ? 'Reserve seu horário'
                 : 'Pergunte a data'}
           </h3>
           <p>
             {c.modelo === 'equipamento-proprio'
-              ? 'Chame no WhatsApp, confirme áreas e valores e combine o horário.'
+              ? 'Me chama no WhatsApp que eu confirmo áreas e valores e a gente combina o horário.'
               : c.proximaData
-                ? `Chame no WhatsApp e garanta seu horário no Laser Day de ${c.proximaData}.`
-                : 'Chame no WhatsApp e confirme a próxima data, as áreas e os valores.'}
+                ? `Me chama no WhatsApp e garante seu horário no meu Laser Day de ${c.proximaData}.`
+                : 'Me chama no WhatsApp que eu confirmo a próxima data, as áreas e os valores.'}
           </p>
         </article>
         <article class="step">
           <span class="step-number">2</span>
-          <h3>Avaliação da pele</h3>
-          <p>{c.profissional} avalia sua pele, os pelos e a área antes de começar.</p>
+          <h3>Eu avalio sua pele</h3>
+          <p>Antes de começar, eu avalio sua pele, os pelos e a área que você quer tratar.</p>
         </article>
         <article class="step">
           <span class="step-number">3</span>
-          <h3>Sessão e cuidados</h3>
-          <p>Você faz a sessão no horário marcado e recebe as orientações para depois.</p>
+          <h3>Sua sessão comigo</h3>
+          <p>Você faz a sessão no horário marcado e eu te passo as orientações para depois.</p>
         </article>
       </div>
       <div class="result-actions" style="margin-top:28px">
@@ -430,16 +430,16 @@ const schema = {
       <section class="section section-teal" id="tecnologia" style="scroll-margin-top:90px">
         <div class="wrap two-col">
           <div>
-            <p class="eyebrow">Equipamento</p>
+            <p class="eyebrow">Meu equipamento</p>
             <h2>{c.equipamento}</h2>
             <p style="color:var(--muted);font-size:17px">
               {c.modelo === 'equipamento-proprio'
-                ? 'Os parâmetros são ajustados ao fototipo e às características de cada pele, e o equipamento tem resfriamento.'
-                : `É o aparelho usado no Laser Day da ${c.nome}. Como a clínica divulga, o tratamento é ajustado a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.`}
+                ? 'Ajusto os parâmetros ao fototipo e às características de cada pele, e o equipamento tem resfriamento.'
+                : `É o aparelho que uso no meu Laser Day. Ajusto o tratamento a cada pele, inclusive peles negras e fototipos mais altos, quando a minha avaliação indica.`}
             </p>
             <p style="color:var(--muted);font-size:17px">
-              Sensação e número de sessões variam de pessoa para pessoa. Por isso a avaliação vem
-              antes da primeira sessão, sem promessa de resultado.
+              Sensação e número de sessões variam de pessoa para pessoa. Por isso eu avalio
+              você antes da primeira sessão, sem promessa de resultado.
             </p>
             <a href="/guia/#sessoes" style="font-weight:700;text-decoration:none">
               Sessões e dor, no guia →
@@ -476,8 +476,8 @@ const schema = {
         <>
           <div class="section-head">
             <p class="eyebrow">Fotos</p>
-            <h2>Fotos da clínica</h2>
-            <p>{c.galeriaDescricao ?? (c.siteOficial ? 'Fotos do site oficial da clínica.' : `Fotos do perfil ${c.instagram}.`)}</p>
+            <h2>Conheça meu espaço</h2>
+            <p>{c.galeriaDescricao ?? (c.siteOficial ? 'Fotos reais do meu atendimento.' : `Fotos do meu perfil ${c.instagram}.`)}</p>
           </div>
       <div class="gallery-grid">
         {
@@ -538,7 +538,7 @@ const schema = {
           <div class="section-head">
             <p class="eyebrow">Avaliações no Google</p>
             <h2>{c.avaliacoes.nota} ★ · {c.avaliacoes.total} avaliações</h2>
-            <p>Nota e textos do Perfil da Empresa da clínica no Google.</p>
+            <p>É a nota e são os textos que minhas clientes deixaram no meu Perfil da Empresa no Google.</p>
           </div>
           <div class="reviews-grid">
             {c.avaliacoes.depoimentos.map((d) => (
@@ -560,23 +560,23 @@ const schema = {
         <figcaption><strong>{c.nome}</strong> · {c.bairro}, {c.cidade} – {c.estado}</figcaption>
       </figure>
       <div>
-        <p class="eyebrow">A profissional</p>
-        <h2>Quem atende</h2>
+        <p class="eyebrow">Prazer</p>
+        <h2>Eu sou {c.profissional}</h2>
         {c.sobre.map((p) => <p style="color:var(--muted);font-size:17px">{p}</p>)}
-        <h3 style="margin-top:26px">Também atende</h3>
+        <h3 style="margin-top:26px">Outros atendimentos</h3>
         <p style="color:var(--muted)">
-          Além do laser, é isto que a clínica divulga no perfil. Condições e horários, no WhatsApp.
+          Além do laser, também atendo o que está aqui embaixo. Condições e horários eu te passo no WhatsApp.
         </p>
-        <p class="service-list">{c.servicos.join(' · ')}</p>
+        <p class="service-list">{c.servicos.filter((servico) => servico !== 'Depilação a laser').join(' · ')}</p>
         <p style="margin-top:24px">
           <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
-            Instagram {c.instagram} →
+            Meu Instagram {c.instagram} →
           </a>
           {c.siteOficial && (
             <>
               <br />
               <a href={c.siteOficial} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
-                Site oficial →
+                Meu site →
               </a>
             </>
           )}
@@ -588,13 +588,13 @@ const schema = {
   <section class="section section-teal" id="localizacao" style="scroll-margin-top:90px">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Localização</p>
+        <p class="eyebrow">Onde atendo</p>
         <h2>{c.bairro}, <em>{c.cidade} – {c.estado}</em></h2>
         <p style="color:var(--muted)">{c.endereco} – {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
         <p style="color:var(--muted)">
           {c.modelo === 'equipamento-proprio'
-            ? `Atendimento com horário agendado. ${c.horarios ?? ''}`
-            : 'Confirme seu horário no WhatsApp antes de ir: o Laser Day é em datas marcadas, não todo dia.'}
+            ? `Atendo com horário agendado. Meus horários: ${c.horarios ?? ''}`
+            : 'Confirma seu horário comigo no WhatsApp antes de vir: meu Laser Day é em datas marcadas, não todo dia.'}
         </p>
         <a href={mapsBusca} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
           Abrir no Google Maps →
@@ -618,7 +618,7 @@ const schema = {
   <section class="section section-ivory" id="duvidas" style="scroll-margin-top:90px">
     <div class="wrap">
       <div class="section-head">
-        <h2>Perguntas frequentes</h2>
+        <h2>Perguntas que recebo</h2>
       </div>
       <div class="faq-list">
         {
@@ -631,8 +631,8 @@ const schema = {
         }
       </div>
       <p style="color:var(--muted);font-size:14px;margin-top:28px;max-width:820px">
-        Data, valor e agendamento quem confirma é a clínica. O Meu Laser Day só apresenta;
-        a avaliação e o procedimento são dela.
+        Data, valores e agendamento eu confirmo com você no WhatsApp. A avaliação e o
+        procedimento são feitos por mim.
       </p>
     </div>
   </section>
@@ -643,17 +643,17 @@ const schema = {
         <p class="eyebrow" style="color:#e3c3d3">{c.bairro} · {c.cidade}</p>
         <h2>
           {c.modelo === 'equipamento-proprio'
-            ? 'Quer agendar? Chame no WhatsApp.'
+            ? 'Quer agendar comigo?'
             : c.proximaData
-              ? 'Garanta seu horário no WhatsApp.'
-              : 'Próxima data? Pergunte no WhatsApp.'}
+              ? 'Garanta seu horário comigo.'
+              : 'Quer saber minha próxima data?'}
         </h2>
         <p>
           {c.modelo === 'equipamento-proprio'
-            ? `Chame a ${c.profissional}, diga que veio pelo Meu Laser Day e combine horário, áreas e valores.`
+            ? `Me chama no WhatsApp, diz que veio pelo Meu Laser Day e a gente combina horário, áreas e valores.`
             : c.proximaData
-              ? `O próximo Laser Day é ${c.proximaData}. Chame a ${c.nome}, diga que veio pelo Meu Laser Day e confirme horário, áreas e valores.`
-              : `Chame a ${c.nome}, diga que veio pelo Meu Laser Day e pergunte a data, as áreas e os valores.`}
+              ? `Meu próximo Laser Day é ${c.proximaData}. Me chama no WhatsApp, diz que veio pelo Meu Laser Day e eu confirmo horário, áreas e valores.`
+              : `Me chama no WhatsApp, diz que veio pelo Meu Laser Day e eu te passo a data, as áreas e os valores.`}
         </p>
         <div class="result-actions">
           <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
@@ -666,7 +666,7 @@ const schema = {
   </section>
 
   <a class="button button-whats cta-fixo-mobile" href={whats} target="_blank" rel="noopener noreferrer">
-    Consultar no WhatsApp
+    Falar comigo no WhatsApp
   </a>
   <script>
     document.body.classList.add('com-cta-fixo');
