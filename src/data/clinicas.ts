@@ -114,6 +114,8 @@ export interface Clinica {
   fotoEquipamento?: MidiaClinica;
   /** Linha de origem das fotos da galeria, quando difere do padrão. */
   galeriaDescricao?: string;
+  /** H1 próprio da página, quando difere do padrão nome + bairro + cidade. */
+  h1?: string;
   titulo?: string;
   descricao?: string;
   /** Serviços reais divulgados pela clínica (bio do Instagram). */
@@ -166,6 +168,7 @@ export const clinicas: Clinica[] = [
       fundo: '#f8ecec',
     },
     nome: 'Natalia Dias Estética e Saúde',
+    h1: 'Natalia Dias Estética e Saúde, clínica de estética em Santos no bairro Campo Grande',
     nomeAnterior: 'Natália Dias Esteticista',
     profissional: 'Natália Dias',
     cidade: 'Santos',
@@ -308,9 +311,9 @@ export const clinicas: Clinica[] = [
     valores: null,
     mapaEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3646.1211772072147!2d-46.33567412465792!3d-23.95615477853069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce032a8b5eac59%3A0x7b6a66f386e91e09!2sNat%C3%A1lia%20Dias%20Esteticista!5e0!3m2!1spt-BR!2sbr!4v1795032109300!5m2!1spt-BR!2sbr',
-    titulo: 'Natalia Dias Estética e Saúde | Depilação a laser no Campo Grande, Santos',
+    titulo: 'Natalia Dias Estética e Saúde | Clínica de estética em Santos, bairro Campo Grande',
     descricao:
-      'Natalia Dias Estética e Saúde, no Campo Grande, Santos: depilação a laser com avaliação da pele, drenagem linfática, limpeza de pele e cuidados com a pele. Agende pelo WhatsApp.',
+      'Natalia Dias Estética e Saúde, clínica de estética em Santos no bairro Campo Grande: depilação a laser, drenagem linfática, limpeza de pele e cuidados com a pele. Agende pelo WhatsApp.',
     faq: [
       {
         pergunta: 'Onde fica a clínica?',
@@ -586,6 +589,7 @@ export const clinicas: Clinica[] = [
       fundo: '#faf7ee',
     },
     nome: 'Joanna Estética & Saúde',
+    h1: 'Joanna Estética & Saúde, clínica de estética no Guarujá no bairro Jardim Helena Maria',
     nomeAnterior: 'Joana Esteticista',
     profissional: 'Joanna',
     cidade: 'Guarujá',
@@ -650,9 +654,9 @@ export const clinicas: Clinica[] = [
     valores: null,
     mapaEmbedUrl:
       'https://www.google.com/maps?q=Av.%20Ademar%20de%20Barros%2C%202131%2C%20Jardim%20Helena%20Maria%2C%20Guaruj%C3%A1%20-%20SP%2C%2011430-003&output=embed',
-    titulo: 'Joanna Estética & Saúde | Depilação a laser no Jardim Helena Maria, Guarujá',
+    titulo: 'Joanna Estética & Saúde | Clínica de estética no Guarujá, bairro Jardim Helena Maria',
     descricao:
-      'Joanna Estética & Saúde, no Jardim Helena Maria, Guarujá: depilação a laser, estética facial e corporal e pós-operatório especializado, com horário agendado. Áreas e valores no WhatsApp.',
+      'Joanna Estética & Saúde, clínica de estética no Guarujá no bairro Jardim Helena Maria: depilação a laser, estética facial e corporal e pós-operatório especializado, com horário agendado. Áreas e valores no WhatsApp.',
     faq: [
       {
         pergunta: 'Onde fica o atendimento?',
