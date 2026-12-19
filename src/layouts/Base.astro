@@ -10,10 +10,11 @@ interface Props {
   ogImageWidth?: number;
   ogImageHeight?: number;
   schema?: unknown;
+  preloadImage?: string;
   paginaAtual?: 'encontrar' | 'guia' | 'clinicas';
 }
 
-const { title, description, canonicalPath, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, schema, paginaAtual } = Astro.props;
+const { title, description, canonicalPath, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, schema, preloadImage, paginaAtual } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const ano = new Date().getFullYear();
 ---
@@ -26,6 +27,8 @@ const ano = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#3c2336" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

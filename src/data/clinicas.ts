@@ -58,6 +58,8 @@ export interface Clinica {
   /** Foto principal da landing page (profissional/equipamento). */
   fotoDestaque: MidiaClinica;
   formacao: string;
+  /** Cargo da profissional, para o schema da pessoa. */
+  cargo: string;
   /** Null quando a clínica não divulga o aparelho: a LP não inventa. */
   equipamento: string | null;
   /** Como a clínica atende o laser: data marcada, equipamento próprio ou a confirmar. */
@@ -124,6 +126,7 @@ export const clinicas: Clinica[] = [
       instagramUrl: 'https://www.instagram.com/p/DfpVCu2jqk-/',
     },
     formacao: 'Estética e Cosmética desde 2020 (Faculdade São Judas, Campus Unimonte)',
+    cargo: 'Esteticista',
     equipamento: 'Ácrus, da HTM',
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: sexta-feira, 15 de janeiro de 2027',
@@ -287,6 +290,7 @@ export const clinicas: Clinica[] = [
       linkRotulo: 'Site oficial',
     },
     formacao: 'Cosmetologia e Estética, mais de 8 anos de área',
+    cargo: 'Esteticista e cosmetóloga',
     equipamento: 'Ácrus HTM Triple Wave',
     modelo: 'equipamento-proprio',
     cardMeta: 'Equipamento próprio · horário a combinar',
@@ -449,6 +453,7 @@ export const clinicas: Clinica[] = [
       instagramUrl: 'https://www.instagram.com/joannaestetica/',
     },
     formacao: 'Esteticista · Fisioterapia em formação',
+    cargo: 'Esteticista',
     equipamento: null,
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: quarta-feira, 30 de dezembro de 2026',

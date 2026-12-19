@@ -22,8 +22,54 @@ const { clinica: c } = Astro.props;
 const whats = whatsappClinica(c);
 const urlPagina = new URL(urlClinica(c), Astro.site).href;
 const mapsBusca = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${c.endereco}, ${c.bairro}, ${c.cidade} ${c.estado}`,
+  `${c.nome}, ${c.endereco}, ${c.bairro}, ${c.cidade} - ${c.estado}, ${c.cep}`,
 )}`;
+
+const enderecoSchema = {
+  '@type': 'PostalAddress',
+  streetAddress: c.endereco,
+  addressLocality: c.cidade,
+  addressRegion: c.estado,
+  postalCode: c.cep,
+  addressCountry: 'BR',
+};
+
+const diasSemana: Record<string, string> = {
+  Mo: 'Monday',
+  Tu: 'Tuesday',
+  We: 'Wednesday',
+  Th: 'Thursday',
+  Fr: 'Friday',
+  Sa: 'Saturday',
+  Su: 'Sunday',
+};
+const ordemDias = Object.keys(diasSemana);
+const openingHoursSpecification = (c.horariosSchema ?? []).map((faixa) => {
+  const [dias, horas] = faixa.split(' ');
+  const [abre, fecha] = horas.split('-');
+  const [de, ate] = dias.split('-');
+  const lista = ate
+    ? ordemDias.slice(ordemDias.indexOf(de), ordemDias.indexOf(ate) + 1)
+    : [de];
+  return {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: lista.map((d) => `https://schema.org/${diasSemana[d]}`),
+    opens: abre,
+    closes: fecha,
+  };
+});
+
+const imagemPrincipal = {
+  '@type': 'ImageObject',
+  '@id': `${urlPagina}#primaryimage`,
+  contentUrl: new URL(c.fotoDestaque.src, Astro.site).href,
+  url: new URL(c.fotoDestaque.src, Astro.site).href,
+  name: c.fotoDestaque.alt,
+  caption: c.fotoDestaque.legenda,
+  width: c.fotoDestaque.largura,
+  height: c.fotoDestaque.altura,
+  representativeOfPage: true,
+};
 
 const schema = {
   '@context': 'https://schema.org',
@@ -34,23 +80,42 @@ const schema = {
       name: c.nome,
       ...(c.nomeAnterior ? { alternateName: c.nomeAnterior } : {}),
       url: urlPagina,
-      image: Array.from(new Set([c.fotoDestaque.src, c.foto, ...c.galeria.map((g) => g.src)])).map(
-        (src) => new URL(src, Astro.site).href,
-      ),
+      mainEntityOfPage: { '@id': `${urlPagina}#webpage` },
+      image: [
+        { '@id': `${urlPagina}#primaryimage` },
+        ...Array.from(new Set([c.foto, ...c.galeria.map((g) => g.src)]))
+          .filter((src) => src !== c.fotoDestaque.src)
+          .map((src) => new URL(src, Astro.site).href),
+      ],
       description:
         c.descricao ??
         `Depilação a laser em ${c.cidade} com ${c.nome}, no bairro ${c.bairro}. Avaliação da pele antes da sessão.`,
       telephone: `+${c.whatsapp}`,
-      sameAs: [c.instagramUrl, ...(c.siteOficial ? [c.siteOficial] : [])],
-      ...(c.horariosSchema ? { openingHours: c.horariosSchema } : {}),
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: c.endereco,
-        addressLocality: c.cidade,
-        addressRegion: c.estado,
-        postalCode: c.cep,
-        addressCountry: 'BR',
+      currenciesAccepted: 'BRL',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: `+${c.whatsapp}`,
+        contactType: 'customer service',
+        availableLanguage: ['pt-BR'],
+        url: whats,
       },
+      potentialAction: {
+        '@type': 'ReserveAction',
+        name: 'Agendar pelo WhatsApp',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: whats,
+          actionPlatform: [
+            'https://schema.org/DesktopWebPlatform',
+            'https://schema.org/MobileWebPlatform',
+          ],
+        },
+      },
+      sameAs: [c.instagramUrl, ...(c.siteOficial ? [c.siteOficial] : [])],
+      hasMap: mapsBusca,
+      ...(c.horariosSchema ? { openingHours: c.horariosSchema } : {}),
+      ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
+      address: enderecoSchema,
       ...(c.geo
         ? { geo: { '@type': 'GeoCoordinates', latitude: c.geo.latitude, longitude: c.geo.longitude } }
         : {}),
@@ -59,7 +124,14 @@ const schema = {
         { '@type': 'Place', name: `${c.bairro}, ${c.cidade} - ${c.estado}` },
       ],
       knowsAbout: Array.from(new Set(['Depilação a laser', 'Laser Day', ...c.servicos])),
-      founder: { '@type': 'Person', name: c.profissional, description: c.formacao },
+      founder: {
+        '@type': 'Person',
+        name: c.profissional,
+        jobTitle: c.cargo,
+        description: c.formacao,
+        sameAs: [c.instagramUrl],
+        worksFor: { '@id': `${urlPagina}#business` },
+      },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: `Serviços de ${c.nome} em ${c.cidade}`,
@@ -75,6 +147,7 @@ const schema = {
         })),
       },
     },
+    imagemPrincipal,
     {
       '@type': 'WebPage',
       '@id': `${urlPagina}#webpage`,
@@ -83,27 +156,36 @@ const schema = {
       inLanguage: 'pt-BR',
       isPartOf: { '@type': 'WebSite', name: 'Meu Laser Day', url: new URL('/', Astro.site).href },
       about: { '@id': `${urlPagina}#business` },
-      primaryImageOfPage: new URL(c.fotoDestaque.src, Astro.site).href,
+      mainEntity: { '@id': `${urlPagina}#business` },
+      primaryImageOfPage: { '@id': `${urlPagina}#primaryimage` },
+      breadcrumb: { '@id': `${urlPagina}#breadcrumb` },
     },
     ...(c.proximaDataISO
       ? [
           {
             '@type': 'Event',
+            '@id': `${urlPagina}#event`,
             name: `Laser Day em ${c.cidade} — ${c.nome}`,
+            description: `Dia de depilação a laser com ${c.profissional}, no bairro ${c.bairro}, em ${c.cidade}. Agendamento pelo WhatsApp.`,
+            image: [new URL(c.fotoDestaque.src, Astro.site).href],
             startDate: c.proximaDataISO,
             eventStatus: 'https://schema.org/EventScheduled',
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
             location: {
               '@type': 'Place',
+              '@id': `${urlPagina}#place`,
               name: c.nome,
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: c.endereco,
-                addressLocality: c.cidade,
-                addressRegion: c.estado,
-                postalCode: c.cep,
-                addressCountry: 'BR',
-              },
+              address: enderecoSchema,
+              ...(c.geo
+                ? {
+                    geo: {
+                      '@type': 'GeoCoordinates',
+                      latitude: c.geo.latitude,
+                      longitude: c.geo.longitude,
+                    },
+                  }
+                : {}),
+              hasMap: mapsBusca,
             },
             organizer: { '@id': `${urlPagina}#business` },
             url: urlPagina,
@@ -112,6 +194,7 @@ const schema = {
       : []),
     {
       '@type': 'FAQPage',
+      '@id': `${urlPagina}#faq`,
       mainEntity: c.faq.map((f) => ({
         '@type': 'Question',
         name: f.pergunta,
@@ -120,6 +203,7 @@ const schema = {
     },
     {
       '@type': 'BreadcrumbList',
+      '@id': `${urlPagina}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: new URL('/', Astro.site).href },
         {
@@ -147,6 +231,7 @@ const schema = {
   ogImageWidth={c.fotoDestaque.largura}
   ogImageHeight={c.fotoDestaque.altura}
   schema={schema}
+  preloadImage={c.fotoDestaque.src}
   paginaAtual="encontrar"
 >
   <section class="landing-hero">
