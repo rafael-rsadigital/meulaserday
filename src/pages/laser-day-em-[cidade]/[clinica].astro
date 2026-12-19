@@ -571,7 +571,7 @@ const schema = {
             </div>
           </>
         )}
-        {(onepage && c.galeria.length === 0 ? [] : c.videos).map((video) => (
+        {(onepage ? [] : c.videos).map((video) => (
           <div class="video-card lp-video" style="margin-top:30px">
             <div class="video-thumb">
               <img
