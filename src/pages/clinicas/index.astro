@@ -49,6 +49,7 @@ const interesse = whatsappLink(
         <button class="chip" type="button" data-filtro-rapido="" style="cursor:pointer;font:inherit">Todas</button>
       </div>
 
+      <p class="visually-hidden" id="filtro-status" aria-live="polite"></p>
       <div class="cards-grid" id="lista-clinicas">
         {clinicas.map((clinica) => <ClinicCard clinica={clinica} />)}
       </div>
@@ -76,6 +77,7 @@ const interesse = whatsappLink(
     const input = document.getElementById('filtro-clinicas') as HTMLInputElement;
     const cards = Array.from(document.querySelectorAll<HTMLElement>('#lista-clinicas .clinic-card'));
     const vazio = document.getElementById('sem-resultado');
+    const status = document.getElementById('filtro-status');
 
     const filtrar = () => {
       const termo = normalizar(input.value);
@@ -86,15 +88,22 @@ const interesse = whatsappLink(
         if (mostrar) visiveis += 1;
       });
       if (vazio) vazio.hidden = visiveis > 0;
+      if (status) status.textContent = visiveis === 1 ? '1 clínica encontrada' : `${visiveis} clínicas encontradas`;
     };
 
     input?.addEventListener('input', filtrar);
-    document.querySelectorAll<HTMLButtonElement>('[data-filtro-rapido]').forEach((botao) =>
+    const botoesFiltro = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filtro-rapido]'));
+    botoesFiltro.forEach((botao) => botao.setAttribute('aria-pressed', String(!botao.dataset.filtroRapido)));
+    botoesFiltro.forEach((botao) =>
       botao.addEventListener('click', () => {
         input.value = botao.dataset.filtroRapido ?? '';
+        botoesFiltro.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
         filtrar();
         input.focus();
       }),
+    );
+    input?.addEventListener('input', () =>
+      botoesFiltro.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.filtroRapido ?? '') === input.value))),
     );
   </script>
 </Base>

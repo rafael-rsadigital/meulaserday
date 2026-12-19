@@ -1027,3 +1027,132 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); }
     linear-gradient(96deg, color-mix(in srgb, var(--lp-fundo) 95%, white) 0%, color-mix(in srgb, var(--lp-fundo) 80%, transparent) 48%, color-mix(in srgb, var(--lp) 30%, transparent) 100%),
     var(--fundo) right center / cover no-repeat;
 }
+
+/* ===== Curadoria skills de design (Emil, Garden, Elaya, MengTo, Jakub) =====
+   Motion com propósito, agrupamento por espaço, estados completos.
+   Só transform/opacity, UI < 300ms, conteúdo visível sem JS. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms;
+  --dur-ui: 200ms;
+  --dur-reveal: 520ms;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-sm: 4px; --radius-md: 8px;
+  --shadow-card: 0 12px 26px rgba(46,24,48,.10);
+  --shadow-lift: 0 18px 36px rgba(46,24,48,.16);
+}
+html { scroll-padding-top: calc(var(--header-h) + 12px); }
+
+/* Tipografia: quebra equilibrada, sem órfã, medida de leitura */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.lp-texto, .section-head p { max-width: 65ch; }
+.agenda-when strong, .lp-booking-data { font-variant-numeric: tabular-nums; }
+
+/* Skip link: só aparece no foco do teclado */
+.skip-link {
+  position: fixed; top: -60px; left: 16px; z-index: 100;
+  background: var(--plum-night); color: #fff; font-weight: 700; font-size: 14px;
+  padding: 10px 16px; border-radius: var(--radius-sm); text-decoration: none;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.skip-link:focus-visible { top: 12px; }
+
+/* Botões e controles: press que responde, transição nomeada */
+.button {
+  transition: background-color var(--dur-ui) ease, border-color var(--dur-ui) ease,
+    color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-ui) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:active { transform: scale(0.97); }
+.button-dark:hover, .button-whats:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .button-dark:hover, .button-whats:hover { transform: translateY(-1px); }
+  .button-dark:active, .button-whats:active { transform: scale(0.97); }
+  .clinic-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .city-card:hover, .guide-card:hover { transform: translateY(-3px); }
+  .agenda-list li:hover { background: rgba(255,255,255,.05); }
+}
+.clinic-card, .city-card, .guide-card {
+  transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) ease,
+    background-color var(--dur-ui) ease;
+}
+.clinic-card:focus-within, .guide-card:focus-within {
+  box-shadow: var(--shadow-lift);
+}
+.city-card:active, .guide-card:active { transform: scale(0.99); }
+.main-nav a { transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease; }
+.agenda-who a, .agenda-link, .lp-link, .breadcrumb a, .footer-nav a {
+  transition: color var(--dur-ui) ease, text-decoration-color var(--dur-ui) ease;
+}
+
+/* Alvo de toque mínimo e controle distinto de conteúdo */
+.menu-toggle { min-width: 44px; min-height: 44px; }
+.menu-toggle span { transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) ease; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+.faq-list summary { min-height: 44px; align-items: center; }
+button.chip { min-height: 44px; padding-inline: var(--space-2); }
+button.chip[aria-pressed="true"] { color: var(--plum-deep); font-weight: 800; text-decoration-thickness: 2px; }
+
+/* Busca: foco evidente, resultado entra suave, estado vazio composto */
+.search-box { transition: box-shadow var(--dur-ui) ease, border-color var(--dur-ui) ease; }
+.search-box:focus-within {
+  border-color: var(--gold);
+  box-shadow: 5px 5px 0 rgba(217,138,31,.65), 0 0 0 3px rgba(217,138,31,.35), var(--sombra-premium);
+}
+.search-box input { caret-color: var(--plum); }
+.result-card {
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+  @starting-style { opacity: 0; transform: translateY(8px); }
+}
+.empty-state { transition: opacity 240ms var(--ease-out); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* FAQ: sinal gira, resposta entra sem empurrar o resto de forma brusca */
+.faq-list summary::after {
+  transition: transform var(--dur-ui) var(--ease-out), color var(--dur-ui) ease;
+}
+.faq-list details[open] summary::after { content: "+"; transform: rotate(45deg); }
+.faq-list details::details-content {
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out),
+    content-visibility 220ms allow-discrete;
+}
+.faq-list details[open]::details-content { opacity: 1; transform: none; }
+
+/* Agrupamento: respiro entre grupos maior que dentro deles */
+.section-head { margin-bottom: var(--space-6); }
+.cards-grid, .steps, .guide-grid, .city-grid { gap: var(--space-5); }
+.clinic-card-actions, .result-actions, .partner-actions { gap: var(--space-3); }
+.footer-nav { gap: var(--space-2) var(--space-5); }
+.agenda-who, .agenda-when { min-width: 0; }
+.lp-servicos li, .faq-list details p { overflow-wrap: break-word; }
+
+/* Reveal discreto ao rolar: classe só entra via JS, sem JS nada some */
+.reveal {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* CTA fixo respeita a área segura do celular */
+.cta-fixo-mobile { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
+/* Reduced motion: mais gentil, não zero */
+@media (prefers-reduced-motion: reduce) {
+  .button, .clinic-card, .city-card, .guide-card, .result-card,
+  .faq-list summary::after, .faq-list details::details-content,
+  .menu-toggle span, .skip-link { transition-duration: 1ms; }
+  .button:active, .city-card:active, .guide-card:active { transform: none; }
+  .clinic-card:hover, .city-card:hover, .guide-card:hover { transform: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

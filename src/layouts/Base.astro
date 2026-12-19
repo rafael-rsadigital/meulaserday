@@ -23,7 +23,7 @@ const ano = new Date().getFullYear();
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#3c2336" />
@@ -55,6 +55,7 @@ const ano = new Date().getFullYear();
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Meu Laser Day - início">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -70,7 +71,7 @@ const ano = new Date().getFullYear();
       </nav>
     </header>
 
-    <main>
+    <main id="conteudo">
       <slot />
     </main>
 
@@ -108,6 +109,34 @@ const ano = new Date().getFullYear();
           toggle?.setAttribute('aria-expanded', 'false');
         }),
       );
+
+      // Reveal discreto ao rolar: sem JS ou com reduced motion, tudo já nasce visível.
+      const reduzMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduzMotion && 'IntersectionObserver' in window) {
+        const alvos = document.querySelectorAll(
+          '.section-head, .clinic-card, .step, .guide-card, .city-card, .partner-band, .lp-booking, .review-card, .gallery-item',
+        );
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((entrada) => {
+              if (entrada.isIntersecting) {
+                entrada.target.classList.add('in');
+                observador.unobserve(entrada.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        alvos.forEach((el) => {
+          const caixa = el.getBoundingClientRect();
+          if (caixa.top > window.innerHeight * 0.92) {
+            const irmaos = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+            el.style.setProperty('--reveal-delay', `${Math.min(irmaos, 4) * 55}ms`);
+            el.classList.add('reveal');
+            observador.observe(el);
+          }
+        });
+      }
     </script>
   </body>
 </html>
