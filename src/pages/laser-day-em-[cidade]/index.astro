@@ -78,7 +78,7 @@ const schema = {
   schema={schema}
   paginaAtual="encontrar"
 >
-  <section class="page-hero">
+  <section class="page-hero page-hero--cidade">
     <div class="wrap">
       <p class="breadcrumb">
         <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> · {cidade.nome}
@@ -96,7 +96,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section section-ivory" style="padding-top:30px">
+  <section class="section section-ivory section-fit">
     <div class="wrap">
       <div class="cards-grid">
         {clinicas.map((clinica) => <ClinicCard clinica={clinica} />)}
@@ -108,7 +108,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section section-rose">
+  <section class="section section-rose section-fit">
     <div class="wrap">
       <div class="section-head">
         <h2>Perguntas frequentes</h2>
