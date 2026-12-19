@@ -138,14 +138,14 @@ export const clinicas: Clinica[] = [
     formatoPagina: 'onepage',
     tema: { primaria: '#b84a12', primariaEscura: '#7c2d0e', secundaria: '#c98a1b', fundo: '#fff4e8', fundoAlt: '#fde8d7' },
     subtitulo:
-      'Clínica de estética no Campo Grande, em Santos, com drenagem linfática, limpeza de pele, depilação a laser e cuidados para lipedema, gordura localizada, flacidez e acne. Atendimento direto comigo, com avaliação antes de cada procedimento.',
-    diferenciais: ['Avaliação antes da sessão', 'Ácrus, da HTM', 'Atendimento direto comigo'],
-    sobreTitulo: 'Cuidado com a pele, do laser ao pós-sessão',
+      'Clínica de estética no Campo Grande, em Santos, com drenagem linfática, limpeza de pele, depilação a laser e cuidados para lipedema, gordura localizada, flacidez e acne.',
+    diferenciais: ['Avaliação antes da sessão', 'Ácrus, da HTM', 'Horário agendado'],
+    sobreTitulo: 'Sobre a Natalia Dias',
     sessaoIntro:
-      'Meu Laser Day é o dia que reservo para concentrar os atendimentos de depilação a laser aqui no Campo Grande. Você chega com horário marcado, eu avalio sua pele e a área que quer tratar e só então ajusto o aparelho. Nada de sessão igual para todo mundo: fototipo, espessura do pelo e histórico da sua pele entram na decisão.',
+      'Meu Laser Day é o dia que reservo para concentrar os atendimentos de depilação a laser aqui no Campo Grande. Você chega com horário marcado e a avaliação da pele e da área define o ajuste do aparelho. Nada de sessão igual para todo mundo: fototipo, espessura do pelo e histórico da sua pele entram na decisão.',
     sessaoPassos: [
       { titulo: 'Você reserva seu horário', texto: 'Me chama no WhatsApp, me conta a área que quer tratar e eu confirmo disponibilidade, valores e as orientações de preparo para o seu caso.' },
-      { titulo: 'Eu avalio sua pele', texto: 'Antes da primeira sessão, olho pele, pelos e região. É essa avaliação que define se o laser é indicado para você e com quais parâmetros.' },
+      { titulo: 'Avaliação da pele', texto: 'Antes da primeira sessão, olho pele, pelos e região. É essa avaliação que define se o laser é indicado para você e com quais parâmetros.' },
       { titulo: 'Sessão e acompanhamento', texto: 'Você faz a sessão no horário marcado e sai com as orientações de cuidado. Nas sessões seguintes, acompanho como sua pele respondeu e ajusto o que for preciso.' },
     ],
     tecnologiaTitulo: 'Ácrus, da HTM',
@@ -515,18 +515,18 @@ export const clinicas: Clinica[] = [
     subtitulo:
       'Estética facial e corporal no Jardim Helena Maria, no Guarujá: depilação a laser, pós-operatório especializado, limpeza de pele, microagulhamento, ultrassom estético e massagem, sempre com horário agendado e atendimento próximo.',
     diferenciais: ['Atendimento com horário agendado', 'Estética facial e corporal', 'Jardim Helena Maria, Guarujá'],
-    sobreTitulo: 'Estética com olhar de cuidado integral',
+    sobreTitulo: 'Sobre a Joana',
     sessaoIntro:
-      'Meu Laser Day é o dia que reservo para os atendimentos de depilação a laser aqui no Jardim Helena Maria. Você agenda seu horário comigo, eu avalio sua pele antes de começar e te oriento sobre preparo e cuidados depois da sessão.',
+      'Meu Laser Day é o dia que reservo para os atendimentos de depilação a laser aqui no Jardim Helena Maria. Você agenda seu horário, passa pela avaliação da pele antes de começar e recebe as orientações de preparo e cuidados depois da sessão.',
     sessaoPassos: [
-      { titulo: 'Você agenda comigo', texto: 'Me chama no WhatsApp, me conta a área que quer tratar e eu confirmo horário, valores e as orientações de preparo.' },
-      { titulo: 'Avaliação antes da sessão', texto: 'Olho sua pele, os pelos e a região. Se algo precisar de cuidado antes do laser, eu te falo com franqueza.' },
+      { titulo: 'Você agenda seu horário', texto: 'Me chama no WhatsApp, me conta a área que quer tratar e eu confirmo horário, valores e as orientações de preparo.' },
+      { titulo: 'Avaliação da pele', texto: 'Olho sua pele, os pelos e a região. Se algo precisar de cuidado antes do laser, eu te falo com franqueza.' },
       { titulo: 'Sessão e orientações', texto: 'Você faz a sessão no horário marcado e sai sabendo como cuidar da pele nos dias seguintes e quando voltar.' },
     ],
     tecnologiaTitulo: 'Avaliação antes de qualquer sessão',
     tecnologiaTexto: [
       'A depilação a laser é um tratamento progressivo: a luz atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões.',
-      'Sensação e número de sessões mudam conforme área, espessura do pelo, tom de pele e resposta do seu corpo. Por isso, antes de começar, eu avalio você e explico o que esperar, sem promessa de resultado.',
+      'Sensação e número de sessões mudam conforme área, espessura do pelo, tom de pele e resposta do seu corpo. Por isso a avaliação vem antes da sessão, com explicação do que esperar, sem promessa de resultado.',
     ],
     atendimentoTexto: [
       'Se a lâmina e a cera viraram rotina cansativa, o Laser Day é o momento de tratar os pelos com acompanhamento, sessão a sessão, aqui no bairro.',
@@ -579,7 +579,7 @@ export const clinicas: Clinica[] = [
     videos: [
       {
         titulo: 'Depilação a laser',
-        descricao: 'Um pouco de como é o atendimento de depilação a laser comigo.',
+        descricao: 'Um pouco de como é o atendimento de depilação a laser.',
         poster: '/assets/images/clinicas/joannaestetica/joana-esteticista-guaruja.jpg',
         posterAlt: 'Joana, esteticista no Jardim Helena Maria, Guarujá',
         posterLargura: 150,
@@ -619,7 +619,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Como funciona a depilação a laser?',
         resposta:
-          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. Eu avalio sua pele antes de começar.',
+          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. A avaliação da pele vem antes da primeira sessão.',
       },
       {
         pergunta: 'Depilação a laser dói?',

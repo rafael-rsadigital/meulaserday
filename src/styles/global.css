@@ -1424,3 +1424,54 @@ html:has(.onepage) { scroll-padding-top: 84px; }
   .op-menu-toggle span, .whats-flutuante { transition-duration: 1ms; }
   .whats-flutuante:active { transform: none; }
 }
+
+/* Onepage enxuta: header só com hambúrguer transparente, passos só com
+   títulos e faixa de crédito no rodapé */
+.op-header {
+  justify-content: flex-end; background: transparent; backdrop-filter: none;
+  box-shadow: none; pointer-events: none; padding-block: 8px;
+}
+.op-header::after { content: none; }
+.op-menu-toggle { display: block; margin-left: 0; pointer-events: auto; background: transparent; }
+.op-nav {
+  display: none; position: absolute; top: 100%; right: max(20px, calc((100% - 1140px) / 2));
+  width: min(320px, calc(100vw - 40px)); flex-direction: column; align-items: stretch;
+  gap: 2px; margin-left: 0; padding: 10px 16px 14px; overflow: visible;
+  background: #fffdf9; border-radius: 8px; pointer-events: auto;
+  box-shadow: 0 18px 30px rgba(60, 35, 54, .16); border-bottom: 3px solid var(--lp);
+}
+.op-nav.open { display: flex; }
+.op-nav a { flex: none; padding-inline: 6px; border-bottom: 1px solid color-mix(in srgb, var(--lp) 18%, white); }
+.op-nav a:last-child { border-bottom: 0; }
+html:has(.onepage) { scroll-padding-top: 72px; }
+.op-passos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4);
+}
+.op-passos li {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid color-mix(in srgb, var(--lp) 30%, white);
+  border-top: 3px solid var(--lp); border-radius: 6px; padding: 16px 18px;
+}
+.op-passos h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.op-desenvolvido {
+  margin: 34px 0 0; padding-top: 18px; text-align: center;
+  border-top: 1px solid rgba(255,255,255,.22); font-size: 13.5px;
+}
+.op-desenvolvido a { text-decoration: none; opacity: .9; }
+.op-desenvolvido a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .op-passos { grid-template-columns: 1fr; gap: var(--space-3); }
+  .op-passos li { padding: 13px 16px; }
+  html:has(.onepage) { scroll-padding-top: 72px; }
+}
+
+/* WhatsApp flutuante fininho: pílula compacta com ícone e nome */
+.whats-flutuante {
+  display: inline-flex; align-items: center; gap: 8px;
+  width: auto; height: 44px; padding: 0 16px 0 14px;
+  border-radius: 999px; font-weight: 800; font-size: 15px;
+  line-height: 1; text-decoration: none; white-space: nowrap;
+}
+.whats-flutuante svg { flex: none; }
