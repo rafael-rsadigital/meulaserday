@@ -48,6 +48,8 @@ export interface Clinica {
    * para o site oficial da clínica, sem competir com ele.
    */
   formatoPagina: 'onepage' | 'perfil-guia';
+  /** Perfil do guia com o visual das onepages, mantendo links ao site oficial. */
+  visualOnepage?: boolean;
   /** Logotipo oficial da clínica, quando houver arquivo com qualidade. */
   logo?: { src: string; alt: string; largura: number; altura: number; fundo?: string };
   /** Identidade visual da LP da profissional. */
@@ -374,9 +376,10 @@ export const clinicas: Clinica[] = [
   },
   {
     formatoPagina: 'perfil-guia',
+    visualOnepage: true,
     tema: { primaria: '#17624a', primariaEscura: '#0d3d2e', secundaria: '#b8862b', fundo: '#eef6f1', fundoAlt: '#dcefe3' },
     subtitulo:
-      'Depilação a laser na Enseada com Ácrus HTM Triple Wave, avaliação sem custo e atendimento direto comigo, em horários amplos durante a semana.',
+      'Clínica de estética na Enseada, Guarujá, com Laser Day toda semana: depilação a laser, drenagem linfática, limpeza de pele e terapias faciais, com avaliação sem custo e atendimento direto comigo.',
     diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 57 avaliações'],
     sobreTitulo: 'Mais de 8 anos cuidando de pele na Enseada',
     sessaoIntro:
@@ -397,6 +400,7 @@ export const clinicas: Clinica[] = [
     ],
     slug: 'graziellediniz',
     nome: 'Grazielle Diniz - Estética e Depilação a Laser',
+    h1: 'Grazielle Diniz - Estética e Depilação a Laser',
     profissional: 'Grazielle Diniz',
     cidade: 'Guarujá',
     cidadeSlug: 'guaruja',

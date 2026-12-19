@@ -19,7 +19,7 @@ interface Props {
   clinica: Clinica;
 }
 const { clinica: c } = Astro.props;
-const onepage = c.formatoPagina === 'onepage';
+const onepage = c.formatoPagina === 'onepage' || c.visualOnepage === true;
 const prepCidade = c.cidadeSlug === 'guaruja' ? 'no' : 'em';
 const laserDayCidade = `Laser Day ${prepCidade} ${c.cidade}`;
 const prepBairro = c.bairro === 'Enseada' ? 'na' : 'no';
@@ -263,7 +263,7 @@ const schema = {
   style={`--lp:${c.tema.primaria};--lp-escura:${c.tema.primariaEscura};--lp-sec:${c.tema.secundaria};--lp-fundo:${c.tema.fundo};--lp-fundo-alt:${c.tema.fundoAlt}`}
 >
   {onepage && (
-    <header class="op-header" style={c.logo?.fundo ? `background:${c.logo.fundo}` : undefined}>
+    <header class="op-header" style={`background:${c.logo?.fundo ?? c.tema.fundo}`}>
       <a class="op-brand" href="#inicio" aria-label={`${c.nome} — início`}>
         {c.logo ? (
           <img
@@ -322,6 +322,9 @@ const schema = {
             <div class="result-actions op-hero-actions">
               <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
               <a class="button button-outline lp-button-outline" href="#laser-day">Ver o Laser Day</a>
+              {c.siteOficial && (
+                <a class="button button-outline lp-button-outline" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site oficial</a>
+              )}
             </div>
           ) : (
           <div class="lp-booking" aria-label="Agendamento">
@@ -374,9 +377,9 @@ const schema = {
     <section class="op-faixa" aria-label="Próximo Laser Day">
       <div class="wrap op-faixa-inner">
         <div>
-          <p class="op-faixa-rotulo">Próximo Laser Day</p>
-          <p class="op-faixa-data">{c.proximaData ?? 'Data a confirmar'}</p>
-          <p class="op-faixa-local">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}</p>
+          <p class="op-faixa-rotulo">{c.modelo === 'equipamento-proprio' ? 'Laser Day' : 'Próximo Laser Day'}</p>
+          <p class="op-faixa-data">{c.proximaData ?? (c.modelo === 'equipamento-proprio' ? 'Toda semana' : 'Data a confirmar')}</p>
+          <p class="op-faixa-local">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}{c.horarios ? ` · ${c.horarios}` : ''}</p>
         </div>
         <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Garantir meu horário</a>
       </div>
