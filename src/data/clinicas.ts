@@ -154,8 +154,8 @@ export const clinicas: Clinica[] = [
       'O laser age na estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. Sensação e número de sessões variam de pessoa para pessoa, por isso não prometo resultado nem prazo: prometo avaliação séria e acompanhamento.',
     ],
     atendimentoTexto: [
-      'Se você cansa de lâmina, cera e pelo encravado, a depilação a laser entra como tratamento progressivo, sessão a sessão. Na avaliação, conversamos sobre a área que incomoda, sua rotina e o que esperar do processo.',
-      'Como também trabalho com drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne, consigo olhar sua pele como um todo, não só a área do laser.',
+      'Na clínica são realizados os procedimentos listados ao lado: depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
+      'Para saber qual procedimento é indicado para o seu caso, agende uma avaliação pelo WhatsApp.',
     ],
     slug: 'nathaliadias',
     nome: 'Natalia Dias Estética e Saúde',
@@ -254,8 +254,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Sou Natália Dias, moro em Santos e sou formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. Atendo no Campo Grande, bairro onde construí minha clientela tratando pele de verdade, sem fórmula pronta.',
-      'No laser, meu compromisso é avaliação antes de sessão: pele negra, fototipo alto, pelo fino ou grosso, cada caso pede um ajuste. E como também atendo drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne, acompanho você além da depilação.',
+      'A Natalia Dias Estética e Saúde é uma clínica de estética no bairro Campo Grande, em Santos. Os atendimentos incluem depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
+      'Na depilação a laser, a clínica utiliza o Ácrus, da HTM, equipamento moderno e seguro para todos os fototipos de pele. A tecnologia Triple Wave combina três comprimentos de onda: Alexandrite (755 nm), Diodo (810 nm) e Nd:YAG (1064 nm). Antes da sessão, a avaliação da pele é necessária para determinar os parâmetros adequados para cada área e tipo de pele.',
     ],
     proximaData: 'sexta-feira, 15 de janeiro de 2027',
     proximaDataISO: '2027-01-15',
@@ -529,8 +529,8 @@ export const clinicas: Clinica[] = [
       'Sensação e número de sessões mudam conforme área, espessura do pelo, tom de pele e resposta do seu corpo. Por isso a avaliação vem antes da sessão, com explicação do que esperar, sem promessa de resultado.',
     ],
     atendimentoTexto: [
-      'Se a lâmina e a cera viraram rotina cansativa, o Laser Day é o momento de tratar os pelos com acompanhamento, sessão a sessão, aqui no bairro.',
-      'Também atendo estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem. Esse repertório me ajuda a enxergar sua pele além da área do laser.',
+      'Na clínica são realizados os procedimentos listados ao lado: depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem.',
+      'Para saber qual procedimento é indicado para o seu caso, agende uma avaliação pelo WhatsApp.',
     ],
     slug: 'joannaestetica',
     nome: 'Joana Esteticista',
@@ -588,8 +588,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Sou Joana, esteticista e estudante de Fisioterapia. Atendo no Jardim Helena Maria, no Guarujá, com estética facial e corporal e pós-operatório especializado, sempre com horário agendado e atendimento próximo.',
-      'No meu Instagram, @joannaestetica, mostro meu trabalho com depilação a laser, limpeza de pele, microagulhamento, ultrassom estético e massagem. Aqui na página você encontra o essencial; áreas e valores eu te passo no WhatsApp, conforme o seu caso.',
+      'A Joana Esteticista é uma clínica de estética no bairro Jardim Helena Maria, no Guarujá. Os atendimentos incluem depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, com horário agendado.',
+      'Na depilação a laser, a avaliação da pele é necessária antes da sessão para determinar os parâmetros adequados para cada área e tipo de pele.',
     ],
     proximaData: 'quarta-feira, 30 de dezembro de 2026',
     proximaDataISO: '2026-12-30',

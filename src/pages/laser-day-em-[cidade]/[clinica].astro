@@ -280,9 +280,9 @@ const schema = {
       )}
       <div class="landing-grid lp-hero-grid">
         <div>
-          <p class="eyebrow lp-eyebrow">
-            {onepage ? `Clínica de estética em ${c.cidade} no bairro ${c.bairro}` : `${c.profissional} · ${c.bairro}, ${c.cidade} – ${c.estado}`}
-          </p>
+          {!onepage && (
+            <p class="eyebrow lp-eyebrow">{c.profissional} · {c.bairro}, {c.cidade} – {c.estado}</p>
+          )}
           <h1>{c.nome} {prepBairro} <em>{c.bairro}</em>, {c.cidade}</h1>
           <p class="lead lp-lead">{c.subtitulo}</p>
           <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>
@@ -461,6 +461,11 @@ const schema = {
           </p>
         )}
         {!c.areas && <p class="lp-texto">Áreas e valores eu te passo no WhatsApp, conforme o seu caso.</p>}
+        {onepage && (
+          <div class="result-actions" style="margin-top:22px">
+            <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
+          </div>
+        )}
       </div>
       <div>
         <h3>Meus atendimentos</h3>
@@ -683,6 +688,16 @@ const schema = {
     document.addEventListener('keydown', (evento) => {
       if (evento.key === 'Escape') fecharOpMenu();
     });
+    const opFooter = document.querySelector('.op-footer');
+    const whatsFlutuante = document.querySelector('.whats-flutuante');
+    if (opFooter && whatsFlutuante && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (entradas) => {
+          whatsFlutuante.classList.toggle('whats-oculto', entradas[0].isIntersecting);
+        },
+        { threshold: 0.05 },
+      ).observe(opFooter);
+    }
   </script>
 </div>
 </Base>

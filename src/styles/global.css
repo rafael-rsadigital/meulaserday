@@ -1475,3 +1475,31 @@ html:has(.onepage) { scroll-padding-top: 72px; }
   line-height: 1; text-decoration: none; white-space: nowrap;
 }
 .whats-flutuante svg { flex: none; }
+
+/* Onepage sem barra superior: só hambúrguer flutuante transparente sobre a hero */
+.op-header {
+  position: fixed; top: calc(10px + env(safe-area-inset-top, 0px));
+  right: max(16px, calc((100% - 1140px) / 2));
+  width: auto; padding: 0; background: transparent;
+  backdrop-filter: none; box-shadow: none;
+}
+.op-nav { top: calc(100% + 8px); right: 0; }
+.onepage .lp-hero { padding-top: clamp(56px, 8svh, 76px); }
+html:has(.onepage) { scroll-padding-top: 16px; }
+
+/* Faixa de crédito colada no fim da página, cor distinta do rodapé */
+.onepage .op-footer { padding: 40px 0 0; }
+.op-footer-inner { padding-bottom: 36px; }
+.op-desenvolvido {
+  margin: 0; padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: rgba(0, 0, 0, .38); border-top: 0; text-align: center;
+}
+
+/* WhatsApp flutuante some com o rodapé visível */
+.whats-flutuante {
+  transition: transform var(--dur-ui) var(--ease-out), background var(--dur-ui) ease,
+    opacity var(--dur-ui) ease, visibility var(--dur-ui);
+}
+.whats-flutuante.whats-oculto {
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+}
