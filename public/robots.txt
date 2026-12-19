@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meulaserday.com.br/sitemap-index.xml
+Sitemap: https://www.meulaserday.com.br/sitemap-index.xml

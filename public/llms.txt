@@ -10,12 +10,12 @@ As landing pages são para profissionais que alugam o equipamento Ácrus, da HTM
 
 ## Páginas principais
 
-- https://meulaserday.com.br/: guia do Laser Day, com busca por cidade e bairro.
-- https://meulaserday.com.br/clinicas/: clínicas participantes, com busca e filtro.
-- https://meulaserday.com.br/guia/: guia sobre Laser Day e depilação a laser (preparo, sessões, cuidados).
-- https://meulaserday.com.br/laser-day-em-santos/: Laser Day de depilação a laser em Santos, São Paulo.
-- https://meulaserday.com.br/laser-day-em-santos/nathaliadias/: Natália Dias Esteticista, Campo Grande, Santos.
-- https://meulaserday.com.br/para-clinicas/: como clínicas aparecem no guia.
+- https://www.meulaserday.com.br/: guia do Laser Day, com busca por cidade e bairro.
+- https://www.meulaserday.com.br/clinicas/: clínicas participantes, com busca e filtro.
+- https://www.meulaserday.com.br/guia/: guia sobre Laser Day e depilação a laser (preparo, sessões, cuidados).
+- https://www.meulaserday.com.br/laser-day-em-santos/: Laser Day de depilação a laser em Santos, São Paulo.
+- https://www.meulaserday.com.br/laser-day-em-santos/nathaliadias/: Natália Dias Esteticista, Campo Grande, Santos.
+- https://www.meulaserday.com.br/para-clinicas/: como clínicas aparecem no guia.
 
 ## Observação
 
