@@ -191,6 +191,44 @@ export const clinicas: Clinica[] = [
     tecnologiaSlug: 'acrus-htm',
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: sexta-feira, 15 de janeiro de 2027',
+    avaliacoes: {
+      nota: '5,0',
+      total: 23,
+      depoimentos: [
+        {
+          autor: 'Luciana Brandi',
+          texto: 'Excelente profissional, primeira vez que faço uma limpeza de pele tão completa, maravilhosa e sem dor, muito bom, recomendo.',
+        },
+        {
+          autor: 'Karla Vannuchi',
+          texto: 'Depilação maravilhosa, meninas atenciosas, simplesmente amei! Super recomendo!',
+        },
+        {
+          autor: 'Livia Reys',
+          texto: 'Super recomendo! Atendimento maravilhoso e personalizado. Profissionais do melhor gabarito. Parabéns',
+        },
+        {
+          autor: 'Francieli Gonçalves',
+          texto: 'Esteticista atenciosa, ótima massagem, procedimentos muito bem feitos e ambiente agradável. Super indico',
+        },
+        {
+          autor: 'Felipe Augusto da Silva Rodrigues',
+          texto: 'Lugar excepcional! Ambiente estruturado, pronto pra propiciar uma experiência ímpar. Natália é uma profissional extremamente competente e disposta a proporcionar uma experiência muito acima da média, parabéns!',
+        },
+        {
+          autor: 'Talita Nolasco',
+          texto: 'A experiência foi maravilhosa, me senti renovada! A Naty é muito cuidadosa e atenta a detalhes. Recomendo!',
+        },
+        {
+          autor: 'Iomara Rios',
+          texto: 'A limpeza de pele tem feito toda a diferença para mim... E já fiz drenagem também e AMEI. Seu espaço é super aconchegante e cada detalhe especial. Amo de coração e não troco por nada',
+        },
+        {
+          autor: 'Bruna Lucena',
+          texto: 'Profissional muito competente, entende muito do que diz.. passa muita confiança do seu trabalho. Recomendo superrrrrr',
+        },
+      ],
+    },
     fotoEquipamento: {
       src: '/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg',
       alt: 'Equipamento de depilação a laser Ácrus da HTM usado no Laser Day da Natália Dias em Santos',

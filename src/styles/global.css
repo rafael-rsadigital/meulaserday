@@ -1602,7 +1602,28 @@ html:has(.onepage) { scroll-padding-top: 16px; }
 }
 
 /* Depoimentos em carrossel, cards no espírito dos cards do Google */
-.reviews-carousel-wrap { position: relative; }
+.reviews-badge {
+  max-width: 560px; margin-top: 14px; padding: 14px 18px;
+  background: #fff; border: 1px solid color-mix(in srgb, var(--lp) 28%, white);
+  border-radius: 12px;
+}
+.reviews-badge summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; cursor: pointer;
+  list-style: none; color: var(--ink); font-size: 16px;
+}
+.reviews-badge summary::-webkit-details-marker { display: none; }
+.reviews-badge summary:focus-visible {
+  outline: 3px solid var(--lp-sec); outline-offset: 3px; border-radius: 6px;
+}
+.reviews-badge-stars { color: #f4b400; letter-spacing: 2px; line-height: 1; }
+.reviews-badge-toggle {
+  flex: none; display: grid; place-items: center; margin-left: auto;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--lp) 45%, white);
+  color: var(--lp-escura); font-size: 13px; font-weight: 800;
+}
+.reviews-badge p { margin: 12px 0 8px; }
+.reviews-carousel-wrap { position: relative; margin-top: 22px; }
 .reviews-carousel {
   display: grid; grid-auto-flow: column;
   grid-auto-columns: minmax(min(330px, 86vw), 380px);

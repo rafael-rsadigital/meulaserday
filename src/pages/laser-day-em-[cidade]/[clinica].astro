@@ -568,8 +568,21 @@ const schema = {
       <div class="wrap">
         <div class="section-head lp-head">
           <p class="eyebrow lp-eyebrow">Avaliações no Google</p>
-          <h2>{c.avaliacoes.nota} ★ · {c.avaliacoes.total} avaliações</h2>
-          <p>Nota e textos das minhas clientes.</p>
+          <h2>O que dizem as clientes</h2>
+          <details class="reviews-badge">
+            <summary>
+              <span class="reviews-badge-stars" aria-hidden="true">★★★★★</span>
+              <strong>{c.avaliacoes.nota} · {c.avaliacoes.total} avaliações no Google</strong>
+              <span class="reviews-badge-toggle" aria-hidden="true">?</span>
+            </summary>
+            <p>
+              Esta é a nota consolidada da clínica no Google. Para ler os comentários, conferir
+              fotos e ver as avaliações mais recentes, acesse o perfil oficial.
+            </p>
+            <a class="lp-link" href={mapsBusca} target="_blank" rel="noopener noreferrer">
+              Ler avaliações no Google →
+            </a>
+          </details>
         </div>
         <div class="reviews-carousel-wrap">
           <div class="reviews-carousel" data-reviews-carousel tabindex="0" role="region" aria-label="Depoimentos de clientes no Google">
