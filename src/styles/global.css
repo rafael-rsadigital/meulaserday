@@ -180,7 +180,7 @@ figure.hero-photo { margin: 0; }
   color: #fff;
 }
 .clinic-card-band-kicker { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; color: #e3c3d3; }
-.clinic-card-band-place { font: 800 20px var(--display); letter-spacing: -0.01em; }
+.clinic-card-band-place { font: 800 19px var(--display); letter-spacing: -0.01em; white-space: nowrap; }
 .clinic-card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
 .clinic-card-body h3 a { color: var(--ink); text-decoration: none; }
 .clinic-card-body h3 a:hover { color: var(--plum); }

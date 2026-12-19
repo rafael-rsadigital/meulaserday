@@ -162,7 +162,7 @@ const schema = {
           <p class="lead">
             {
               c.modelo === 'equipamento-proprio'
-                ? `Depilação a laser na ${c.bairro}, em ${c.cidade}, com equipamento próprio na clínica, o ${c.equipamento}. Você não depende de uma data única: agenda no horário que couber.`
+                ? `Depilação a laser na ${c.bairro}, em ${c.cidade}, com o ${c.equipamento}.`
                 : c.equipamento
                   ? `Laser Day no ${c.bairro}, em ${c.cidade}, com o ${c.equipamento}. Antes da sessão, ${c.profissional} avalia sua pele.`
                   : `Depilação a laser no ${c.bairro}, em ${c.cidade}, com ${c.profissional}. Antes da sessão, ela avalia sua pele.`
@@ -195,7 +195,7 @@ const schema = {
                 <dd>
                   {c.proximaData ??
                     (c.modelo === 'equipamento-proprio'
-                      ? 'Equipamento próprio · horário a combinar'
+                      ? 'Horário a combinar'
                       : 'Consultar no WhatsApp')}
                 </dd>
               </div>
@@ -272,7 +272,7 @@ const schema = {
           <span>
             {c.equipamento
               ? c.modelo === 'equipamento-proprio'
-                ? `${c.equipamento}, próprio da clínica`
+                ? c.equipamento
                 : `${c.equipamento}, no Laser Day`
               : c.proximaData
                 ? `Próxima data: ${c.proximaData}`
@@ -347,7 +347,7 @@ const schema = {
             <h2>{c.equipamento}</h2>
             <p style="color:var(--muted);font-size:17px">
               {c.modelo === 'equipamento-proprio'
-                ? `É o aparelho da ${c.nome}, e ele fica na clínica. Os parâmetros são ajustados ao fototipo e às características de cada pele, e o equipamento tem resfriamento.`
+                ? 'Os parâmetros são ajustados ao fototipo e às características de cada pele, e o equipamento tem resfriamento.'
                 : `É o aparelho usado no Laser Day da ${c.nome}. Como a clínica divulga, o tratamento é ajustado a cada pele, inclusive peles negras e fototipos mais altos, quando a avaliação indica.`}
             </p>
             <p style="color:var(--muted);font-size:17px">

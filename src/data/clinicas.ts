@@ -291,7 +291,7 @@ export const clinicas: Clinica[] = [
     modelo: 'equipamento-proprio',
     cardMeta: 'Equipamento próprio · horário a combinar',
     resumoCard:
-      'Depilação a laser na Enseada, em Guarujá, com equipamento próprio na clínica. Você agenda no horário que couber.',
+      'Depilação a laser na Enseada, em Guarujá. Você agenda no horário que couber.',
     siteOficial: 'https://www.esteticagraziellediniz.com.br/',
     precosUrl: 'https://www.esteticagraziellediniz.com.br/depilacao-laser-guaruja/depilacao-a-laser-preco/',
     horarios: 'Segunda a sexta, 08h às 21h · Sábado, 08h às 18h',
@@ -360,7 +360,7 @@ export const clinicas: Clinica[] = [
     ],
     sobre: [
       'Grazielle Diniz é formada em Cosmetologia e Estética e trabalha na área há mais de 8 anos. O atendimento é direto com ela, na Enseada, no Guarujá.',
-      'O aparelho de laser é dela e fica na clínica: você não depende de uma data única de Laser Day. Agenda a sessão no horário que couber na sua rotina, dentro dos horários de atendimento. A avaliação é sem custo e define áreas, parâmetros e o caminho do tratamento.',
+      'A avaliação é sem custo: nela, ela define áreas, parâmetros e o caminho do tratamento.',
     ],
     proximaData: null,
     areas: ['Axilas', 'Virilha', 'Rosto e buço', 'Pernas', 'Braços', 'Costas', 'Barba', 'Tronco'],
@@ -379,7 +379,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Preciso esperar uma data de Laser Day?',
         resposta:
-          'Não. O aparelho é da clínica e fica lá. Você agenda a sessão no horário que couber, de segunda a sexta das 08h às 21h e sábado das 08h às 18h.',
+          'Não. Você agenda no horário que couber: segunda a sexta, das 08h às 21h, e sábado, das 08h às 18h.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser no Guarujá?',
