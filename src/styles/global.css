@@ -1156,3 +1156,105 @@ button.chip[aria-pressed="true"] { color: var(--plum-deep); font-weight: 800; te
   .clinic-card:hover, .city-card:hover, .guide-card:hover { transform: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ===== Site onepage da clínica (Natalia, Joana) =====
+   Header e rodapé próprios, identidade da profissional, Laser Day em
+   destaque. A Grazielle segue como perfil do guia, sem estas classes. */
+.onepage section[id] { scroll-margin-top: 92px; }
+.op-header {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: var(--space-5);
+  padding: 10px max(20px, calc((100% - 1140px) / 2));
+  background: rgba(255,253,249,.96); backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--lp) 30%, white);
+}
+.op-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: linear-gradient(90deg, var(--lp), var(--lp-sec));
+}
+.op-brand {
+  font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.2;
+  color: var(--lp-escura); text-decoration: none; min-width: 0;
+}
+.op-nav { display: flex; gap: var(--space-1) var(--space-4); margin-left: auto; }
+.op-nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 700; font-size: 14.5px; color: var(--ink); text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease;
+}
+.op-nav a:hover { color: var(--lp-escura); border-bottom-color: var(--lp); }
+.op-header-cta { flex: none; }
+.op-hero-actions { margin-top: var(--space-5); }
+.onepage .lp-hero { padding-top: clamp(28px, 5svh, 52px); }
+.op-faixa {
+  background:
+    radial-gradient(520px 240px at 102% -80px, color-mix(in srgb, var(--lp-sec) 50%, transparent), transparent 62%),
+    linear-gradient(140deg, var(--lp-escura), color-mix(in srgb, var(--lp-escura) 72%, black) 80%);
+  color: #fff; padding: clamp(22px, 4svh, 34px) 0;
+}
+.op-faixa-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-5); flex-wrap: wrap;
+}
+.op-faixa-rotulo {
+  margin: 0; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase;
+  font-weight: 800; color: color-mix(in srgb, var(--lp-fundo-alt) 85%, white);
+}
+.op-faixa-data {
+  margin: 4px 0 2px; font-family: var(--display); font-weight: 800;
+  font-size: clamp(24px, 3.4vw, 36px); line-height: 1.15; text-wrap: balance;
+}
+.op-faixa-local { margin: 0; color: color-mix(in srgb, var(--lp-fundo) 88%, white); font-size: 15px; }
+.op-contato-dados { color: color-mix(in srgb, var(--lp-fundo) 92%, white); line-height: 1.7; }
+.op-contato-dados a { color: #fff; font-weight: 700; }
+.op-footer {
+  background: color-mix(in srgb, var(--lp-escura) 88%, black);
+  color: color-mix(in srgb, var(--lp-fundo) 90%, white);
+  padding: 40px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+}
+.op-footer-inner {
+  display: flex; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap;
+}
+.op-footer-nome { font-family: var(--display); font-weight: 800; font-size: 19px; color: #fff; margin: 0 0 6px; }
+.op-footer-endereco { margin: 0 0 14px; }
+.op-footer-credito { margin: 0; font-size: 13.5px; opacity: .85; }
+.op-footer a { color: #fff; }
+.op-footer-nav { display: grid; gap: var(--space-1); align-content: start; }
+.op-footer-nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 700; text-decoration: none;
+}
+.op-footer-nav a:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .op-header { flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding-block: 8px; }
+  .op-brand { flex: 1 1 auto; }
+  .op-nav {
+    order: 3; flex: 1 1 100%; margin-left: 0;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .op-nav::-webkit-scrollbar { display: none; }
+  .op-nav a { flex: none; }
+  .onepage section[id] { scroll-margin-top: 128px; }
+  .op-faixa-inner { align-items: flex-start; }
+  .op-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-nav a { transition-duration: 1ms; }
+}
+
+/* Onepage: encaixe do hero e âncoras sob o header próprio */
+html:has(.onepage) { scroll-padding-top: 84px; }
+.onepage section[id] { scroll-margin-top: 10px; }
+@media (min-width: 901px) {
+  .onepage .lp-hero { padding-block: clamp(18px, 3svh, 34px); }
+  .onepage .hero-photo img { max-height: calc(100svh - 205px); }
+}
+@media (max-width: 900px) {
+  html:has(.onepage) { scroll-padding-top: 122px; }
+  .op-brand { flex: 1 1 0; font-size: 15.5px; }
+  .op-header-cta { padding-inline: 14px; }
+}
+@media (min-width: 901px) {
+  .onepage .lp-hero { min-height: calc(100svh - 65px); }
+}

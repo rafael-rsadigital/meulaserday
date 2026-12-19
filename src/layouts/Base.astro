@@ -12,9 +12,12 @@ interface Props {
   schema?: unknown;
   preloadImage?: string;
   paginaAtual?: 'encontrar' | 'guia' | 'clinicas';
+  /** 'proprio' = site onepage da clínica: sem header/footer do guia. */
+  chrome?: 'guia' | 'proprio';
+  ogSiteName?: string;
 }
 
-const { title, description, canonicalPath, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, schema, preloadImage, paginaAtual } = Astro.props;
+const { title, description, canonicalPath, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, schema, preloadImage, paginaAtual, chrome = 'guia', ogSiteName } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const ano = new Date().getFullYear();
 ---
@@ -39,7 +42,7 @@ const ano = new Date().getFullYear();
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Meu Laser Day" />
+    <meta property="og:site_name" content={ogSiteName ?? 'Meu Laser Day'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -56,6 +59,7 @@ const ano = new Date().getFullYear();
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    {chrome === 'guia' && (
     <header class="site-header">
       <a class="brand" href="/" aria-label="Meu Laser Day - início">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -70,11 +74,13 @@ const ano = new Date().getFullYear();
         <a class="nav-cta" href="/para-clinicas/" aria-current={paginaAtual === 'clinicas' ? 'page' : undefined}>Para clínicas</a>
       </nav>
     </header>
+    )}
 
     <main id="conteudo">
       <slot />
     </main>
 
+    {chrome === 'guia' && (
     <footer class="site-footer">
       <div class="footer-inner">
         <a class="brand brand-footer" href="/">
@@ -94,6 +100,7 @@ const ano = new Date().getFullYear();
         <p class="footer-copy">© {ano} Meu Laser Day. Todos os direitos reservados.</p>
       </div>
     </footer>
+    )}
 
     <script>
       const toggle = document.querySelector('.menu-toggle');

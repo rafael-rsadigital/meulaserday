@@ -19,6 +19,10 @@ interface Props {
   clinica: Clinica;
 }
 const { clinica: c } = Astro.props;
+const onepage = c.formatoPagina === 'onepage';
+const prepCidade = c.cidadeSlug === 'guaruja' ? 'no' : 'em';
+const laserDayCidade = `Laser Day ${prepCidade} ${c.cidade}`;
+const prepBairro = c.bairro === 'Enseada' ? 'na' : 'no';
 const whats = whatsappClinica(c);
 const urlPagina = new URL(urlClinica(c), Astro.site).href;
 const mapsBusca = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -154,7 +158,7 @@ const schema = {
       '@type': 'WebPage',
       '@id': `${urlPagina}#webpage`,
       url: urlPagina,
-      name: `Depilação a laser em ${c.cidade} | ${c.profissional}`,
+      name: c.titulo ?? `${c.nome} | ${c.bairro}, ${c.cidade}`,
       inLanguage: 'pt-BR',
       isPartOf: { '@type': 'WebSite', name: 'Meu Laser Day', url: new URL('/', Astro.site).href },
       about: { '@id': `${urlPagina}#business` },
@@ -167,7 +171,7 @@ const schema = {
           {
             '@type': 'Event',
             '@id': `${urlPagina}#event`,
-            name: `Laser Day em ${c.cidade} — ${c.nome}`,
+            name: `Laser Day de ${c.nome} — ${c.bairro}, ${c.cidade}`,
             description: `Dia de depilação a laser com ${c.profissional}, no bairro ${c.bairro}, em ${c.cidade}. Agendamento pelo WhatsApp.`,
             image: [new URL(c.fotoDestaque.src, Astro.site).href],
             startDate: c.proximaDataISO,
@@ -211,7 +215,7 @@ const schema = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: `Depilação a laser em ${c.cidade}`,
+          name: laserDayCidade,
           item: new URL(urlCidade(c.cidadeSlug), Astro.site).href,
         },
         { '@type': 'ListItem', position: 3, name: c.nome, item: urlPagina },
@@ -235,25 +239,53 @@ const schema = {
   schema={schema}
   preloadImage={c.fotoDestaque.src}
   paginaAtual="encontrar"
+  chrome={onepage ? 'proprio' : 'guia'}
+  ogSiteName={onepage ? c.nome : undefined}
 >
 
 <div
-  class="lp"
+  class={onepage ? 'lp onepage' : 'lp'}
   style={`--lp:${c.tema.primaria};--lp-escura:${c.tema.primariaEscura};--lp-sec:${c.tema.secundaria};--lp-fundo:${c.tema.fundo};--lp-fundo-alt:${c.tema.fundoAlt}`}
 >
-  <section class="landing-hero lp-hero">
+  {onepage && (
+    <header class="op-header">
+      <a class="op-brand" href="#inicio">{c.nome}</a>
+      <nav class="op-nav" aria-label={`Navegação de ${c.nome}`}>
+        <a href="#inicio">Início</a>
+        <a href="#laser-day">Laser Day</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#atendimentos">Atendimentos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="button button-whats op-header-cta" href={whats} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </header>
+  )}
+
+  <section class="landing-hero lp-hero" id={onepage ? 'inicio' : undefined}>
     <div class="wrap">
-      <p class="breadcrumb">
-        <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> ·
-        <a href={urlCidade(c.cidadeSlug)}>{c.cidade}</a> · {c.nome}
-      </p>
+      {!onepage && (
+        <p class="breadcrumb">
+          <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> ·
+          <a href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a> · {c.nome}
+        </p>
+      )}
       <div class="landing-grid lp-hero-grid">
         <div>
-          <p class="eyebrow lp-eyebrow">{c.profissional} · {c.bairro}, {c.cidade} – {c.estado}</p>
-          <h1>Depilação a laser em <em>{c.cidade}</em> com {c.profissional}</h1>
+          <p class="eyebrow lp-eyebrow">
+            {onepage ? `Estética · ${c.bairro}, ${c.cidade}` : `${c.profissional} · ${c.bairro}, ${c.cidade} – ${c.estado}`}
+          </p>
+          <h1>{c.nome} {prepBairro} <em>{c.bairro}</em>, {c.cidade}</h1>
           <p class="lead lp-lead">{c.subtitulo}</p>
           <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>
 
+          {onepage ? (
+            <div class="result-actions op-hero-actions">
+              <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+              <a class="button button-outline lp-button-outline" href="#laser-day">Ver o Laser Day</a>
+            </div>
+          ) : (
           <div class="lp-booking" aria-label="Agendamento">
             <p class="lp-booking-rotulo">
               {c.modelo === 'equipamento-proprio' ? 'Agende seu horário' : 'Próximo Laser Day'}
@@ -271,15 +303,19 @@ const schema = {
                 Chamar no WhatsApp
               </a>
               <a class="button button-outline lp-button-outline" href="#localizacao">Como chegar</a>
+              {c.siteOficial && (
+                <a class="button button-outline lp-button-outline" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site oficial</a>
+              )}
             </div>
             <p class="lp-booking-contato">
               <a href={`tel:+${c.whatsapp}`}>{c.whatsappExibicao}</a> ·
               <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer">{c.instagram}</a>
               {c.siteOficial && (
-                <> · <a href={c.siteOficial} target="_blank" rel="noopener noreferrer">meu site</a></>
+                <> · <a href={c.siteOficial} target="_blank" rel="noopener noreferrer">meu site oficial</a></>
               )}
             </p>
           </div>
+          )}
         </div>
 
         <figure class={c.fotoDestaque.largura <= 200 ? 'hero-photo hero-photo-pequena lp-photo' : 'hero-photo lp-photo'}>
@@ -296,13 +332,26 @@ const schema = {
     </div>
   </section>
 
-  <section class="section lp-section lp-section-clara" id="sobre" style="scroll-margin-top:90px">
+  {onepage && (
+    <section class="op-faixa" aria-label="Próximo Laser Day">
+      <div class="wrap op-faixa-inner">
+        <div>
+          <p class="op-faixa-rotulo">Próximo Laser Day</p>
+          <p class="op-faixa-data">{c.proximaData ?? 'Data a confirmar comigo'}</p>
+          <p class="op-faixa-local">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}</p>
+        </div>
+        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Garantir meu horário</a>
+      </div>
+    </section>
+  )}
+
+  <section class="section lp-section lp-section-clara" id="sobre">
     <div class="wrap two-col lp-sobre-grid">
       <figure class={c.fotoLargura <= 200 ? 'sobre-foto sobre-foto-pequena lp-photo' : 'sobre-foto lp-photo'}>
         <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
       </figure>
       <div>
-        <p class="eyebrow lp-eyebrow">Eu sou {c.profissional}</p>
+        <p class="eyebrow lp-eyebrow">{onepage ? '01 — Sobre' : `Eu sou ${c.profissional}`}</p>
         <h2>{c.sobreTitulo}</h2>
         {c.sobre.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
         <p class="lp-formacao">{c.formacao}</p>
@@ -321,11 +370,17 @@ const schema = {
     </div>
   </section>
 
-  <section class="section lp-section lp-section-tinta" id="como-funciona" style="scroll-margin-top:90px">
+  <section class="section lp-section lp-section-tinta" id={onepage ? 'laser-day' : 'como-funciona'}>
     <div class="wrap">
       <div class="section-head lp-head">
-        <p class="eyebrow lp-eyebrow">Como funciona</p>
-        <h2>{c.modelo === 'equipamento-proprio' ? 'Sua sessão comigo, passo a passo' : 'Meu Laser Day, passo a passo'}</h2>
+        <p class="eyebrow lp-eyebrow">{onepage ? '02 — Laser Day' : 'Como funciona'}</p>
+        <h2>
+          {onepage
+            ? `Laser Day de depilação a laser ${prepBairro} ${c.bairro}`
+            : c.modelo === 'equipamento-proprio'
+              ? 'Sua sessão comigo, passo a passo'
+              : 'Meu Laser Day, passo a passo'}
+        </h2>
         <p>{c.sessaoIntro}</p>
       </div>
       <div class="steps lp-steps">
@@ -344,10 +399,10 @@ const schema = {
     </div>
   </section>
 
-  <section class="section lp-section lp-section-clara" id="tecnologia" style="scroll-margin-top:90px">
+  <section class="section lp-section lp-section-clara" id="tecnologia">
     <div class={c.fotoEquipamento ? "wrap two-col" : "wrap lp-coluna-texto"}>
       <div>
-        <p class="eyebrow lp-eyebrow">{c.equipamento ? 'Tecnologia' : 'Antes de começar'}</p>
+        <p class="eyebrow lp-eyebrow">{onepage ? '03 — Tecnologia' : c.equipamento ? 'Tecnologia' : 'Antes de começar'}</p>
         <h2>{c.tecnologiaTitulo}</h2>
         {c.tecnologiaTexto.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
         <a class="lp-link" href="/guia/#sessoes">Sessões e dor, no guia →</a>
@@ -367,11 +422,11 @@ const schema = {
     </div>
   </section>
 
-  <section class="section lp-section lp-section-tinta" id="atendimento" style="scroll-margin-top:90px">
+  <section class="section lp-section lp-section-tinta" id={onepage ? 'atendimentos' : 'atendimento'}>
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow lp-eyebrow">Atendimento</p>
-        <h2>Para quem é, e o que mais eu atendo</h2>
+        <p class="eyebrow lp-eyebrow">{onepage ? '04 — Atendimentos' : 'Atendimento'}</p>
+        <h2>{onepage ? 'Meus atendimentos' : 'Para quem é, e o que mais eu atendo'}</h2>
         {c.atendimentoTexto.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
         {c.areas && (
           <>
@@ -399,13 +454,13 @@ const schema = {
   </section>
 
   {(c.galeria.length > 0 || c.videos.length > 0) && (
-    <section class="section lp-section lp-section-clara" id="galeria" style="scroll-margin-top:90px">
+    <section class="section lp-section lp-section-clara" id="galeria">
       <div class="wrap">
         {c.galeria.length > 0 && (
           <>
             <div class="section-head lp-head">
-              <p class="eyebrow lp-eyebrow">Fotos</p>
-              <h2>Meu espaço e meu atendimento</h2>
+              <p class="eyebrow lp-eyebrow">{onepage ? '05 — Galeria' : 'Fotos'}</p>
+              <h2>{onepage ? 'Galeria' : 'Meu espaço e meu atendimento'}</h2>
               <p>{c.galeriaDescricao ?? `Fotos do meu perfil ${c.instagram}.`}</p>
             </div>
             <div class="gallery-grid">
@@ -416,6 +471,12 @@ const schema = {
               ))}
             </div>
           </>
+        )}
+        {onepage && c.galeria.length === 0 && (
+          <div class="section-head lp-head">
+            <p class="eyebrow lp-eyebrow">05 — Galeria</p>
+            <h2>Galeria</h2>
+          </div>
         )}
         {c.videos.map((video) => (
           <div class="video-card lp-video" style="margin-top:30px">
@@ -444,7 +505,7 @@ const schema = {
   )}
 
   {c.avaliacoes && (
-    <section class="section lp-section lp-section-tinta" id="avaliacoes" style="scroll-margin-top:90px">
+    <section class="section lp-section lp-section-tinta" id="avaliacoes">
       <div class="wrap">
         <div class="section-head lp-head">
           <p class="eyebrow lp-eyebrow">Avaliações no Google</p>
@@ -463,10 +524,10 @@ const schema = {
     </section>
   )}
 
-  <section class="section lp-section lp-section-clara" id="localizacao" style="scroll-margin-top:90px">
+  <section class="section lp-section lp-section-clara" id="localizacao">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow lp-eyebrow">Onde atendo</p>
+        <p class="eyebrow lp-eyebrow">{onepage ? '06 — Localização' : 'Onde atendo'}</p>
         <h2>{c.bairro}, <em>{c.cidade} – {c.estado}</em></h2>
         <p class="lp-texto">{c.endereco} – {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
         <p class="lp-texto">
@@ -476,7 +537,7 @@ const schema = {
         </p>
         <a class="lp-link" href={mapsBusca} target="_blank" rel="noopener noreferrer">Abrir no Google Maps →</a>
         <p class="lp-texto" style="margin-top:24px">
-          <a href={urlCidade(c.cidadeSlug)}>Depilação a laser em {c.cidade}</a><br />
+          <a href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a><br />
           <a href="/clinicas/">Outras clínicas</a> · <a href="/guia/">Guia</a>
         </p>
       </div>
@@ -491,10 +552,10 @@ const schema = {
     </div>
   </section>
 
-  <section class="section lp-section lp-section-tinta" id="duvidas" style="scroll-margin-top:90px">
+  <section class="section lp-section lp-section-tinta" id="duvidas">
     <div class="wrap">
       <div class="section-head lp-head">
-        <p class="eyebrow lp-eyebrow">Dúvidas</p>
+        <p class="eyebrow lp-eyebrow">{onepage ? '07 — Dúvidas' : 'Dúvidas'}</p>
         <h2>Perguntas que recebo</h2>
       </div>
       <div class="faq-list lp-faq">
@@ -511,7 +572,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section lp-section lp-section-clara">
+  <section class="section lp-section lp-section-clara" id={onepage ? 'contato' : undefined}>
     <div class="wrap">
       <div class="final-cta lp-final">
         <p class="eyebrow lp-eyebrow-claro">{c.bairro} · {c.cidade}</p>
@@ -526,13 +587,44 @@ const schema = {
           Me chama no WhatsApp, diz que veio pelo MeuLaserDay e eu confirmo
           {c.modelo === 'equipamento-proprio' ? ' horário, áreas e valores.' : ' seu horário, áreas e valores.'}
         </p>
+        {onepage && (
+          <p class="op-contato-dados">
+            {c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}<br />
+            <a href={`tel:+${c.whatsapp}`}>{c.whatsappExibicao}</a> ·
+            <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer">{c.instagram}</a>
+          </p>
+        )}
         <div class="result-actions">
           <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-          <a class="button button-light" href={urlCidade(c.cidadeSlug)}>{c.cidade}</a>
+          {c.siteOficial && (
+            <a class="button button-light" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site oficial</a>
+          )}
+          <a class="button button-light" href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a>
         </div>
       </div>
     </div>
   </section>
+
+  {onepage && (
+    <footer class="op-footer">
+      <div class="wrap op-footer-inner">
+        <div>
+          <p class="op-footer-nome">{c.nome}</p>
+          <p class="op-footer-endereco">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
+          <p class="op-footer-credito">
+            Página no <a href="/">Meu Laser Day</a> · <a href={urlCidade(c.cidadeSlug)}>{laserDayCidade}</a>
+          </p>
+        </div>
+        <nav class="op-footer-nav" aria-label="Links da clínica">
+          <a href="#laser-day">Laser Day</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#atendimentos">Atendimentos</a>
+          <a href="#localizacao">Localização</a>
+          <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer">{c.instagram}</a>
+        </nav>
+      </div>
+    </footer>
+  )}
 
   <a class="button button-whats cta-fixo-mobile" href={whats} target="_blank" rel="noopener noreferrer">
     Falar comigo no WhatsApp

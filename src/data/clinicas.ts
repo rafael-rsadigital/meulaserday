@@ -42,6 +42,12 @@ export interface TemaClinica {
 }
 
 export interface Clinica {
+  /**
+   * Formato da página: 'onepage' = site onepage da clínica dentro do guia
+   * (sem site próprio); 'perfil-guia' = perfil do guia comercial apontando
+   * para o site oficial da clínica, sem competir com ele.
+   */
+  formatoPagina: 'onepage' | 'perfil-guia';
   /** Identidade visual da LP da profissional. */
   tema: TemaClinica;
   /** Subtítulo fixo da LP: benefício, bairro/cidade e diferencial, sem data. */
@@ -124,6 +130,7 @@ export interface Clinica {
 
 export const clinicas: Clinica[] = [
   {
+    formatoPagina: 'onepage',
     tema: { primaria: '#b84a12', primariaEscura: '#7c2d0e', secundaria: '#c98a1b', fundo: '#fff4e8', fundoAlt: '#fde8d7' },
     subtitulo:
       'Depilação a laser no Campo Grande com avaliação individual da pele e tecnologia Ácrus da HTM, para tratar os pelos com o acompanhamento de quem também cuida da sua pele em outros procedimentos.',
@@ -249,6 +256,9 @@ export const clinicas: Clinica[] = [
     valores: null,
     mapaEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3646.1211772072147!2d-46.33567412465792!3d-23.95615477853069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce032a8b5eac59%3A0x7b6a66f386e91e09!2sNat%C3%A1lia%20Dias%20Esteticista!5e0!3m2!1spt-BR!2sbr!4v1795032109300!5m2!1spt-BR!2sbr',
+    titulo: 'Natalia Dias Estética e Saúde | Depilação a laser no Campo Grande, Santos',
+    descricao:
+      'Natalia Dias Estética e Saúde, no Campo Grande, Santos: depilação a laser com avaliação da pele, drenagem linfática, limpeza de pele e cuidados com a pele. Agende pelo WhatsApp.',
     faq: [
       {
         pergunta: 'Onde fica a clínica?',
@@ -308,6 +318,7 @@ export const clinicas: Clinica[] = [
     ],
   },
   {
+    formatoPagina: 'perfil-guia',
     tema: { primaria: '#17624a', primariaEscura: '#0d3d2e', secundaria: '#b8862b', fundo: '#eef6f1', fundoAlt: '#dcefe3' },
     subtitulo:
       'Depilação a laser na Enseada com Ácrus HTM Triple Wave, avaliação sem custo e atendimento direto comigo, em horários amplos durante a semana.',
@@ -434,7 +445,7 @@ export const clinicas: Clinica[] = [
     valores: 'Pacotes de 5 sessões, com valores no meu site',
     mapaEmbedUrl:
       'https://www.google.com/maps?q=Av.%20Dom%20Pedro%20I%2C%201785%2C%20Enseada%2C%20Guaruj%C3%A1%20-%20SP%2C%2011440-002&output=embed',
-    titulo: 'Depilação a Laser no Guarujá (Enseada) | Grazielle Diniz',
+    titulo: 'Grazielle Diniz - Estética e Depilação a Laser | Enseada, Guarujá',
     descricao:
       'Depilação a laser na Enseada, Guarujá, com Grazielle Diniz e equipamento próprio Ácrus HTM Triple Wave. Horário a combinar, avaliação sem custo.',
     faq: [
@@ -490,6 +501,7 @@ export const clinicas: Clinica[] = [
     ],
   },
   {
+    formatoPagina: 'onepage',
     tema: { primaria: '#d95d14', primariaEscura: '#8a3410', secundaria: '#7a4a21', fundo: '#fff3e6', fundoAlt: '#ffe3cb' },
     subtitulo:
       'Depilação a laser no Jardim Helena Maria com atendimento próximo e o olhar de quem também trabalha estética facial, corporal e pós-operatório.',
@@ -574,9 +586,9 @@ export const clinicas: Clinica[] = [
     valores: null,
     mapaEmbedUrl:
       'https://www.google.com/maps?q=Av.%20Ademar%20de%20Barros%2C%202131%2C%20Jardim%20Helena%20Maria%2C%20Guaruj%C3%A1%20-%20SP%2C%2011430-003&output=embed',
-    titulo: 'Depilação a Laser no Guarujá (Jardim Helena Maria) | Joana Esteticista',
+    titulo: 'Joana Esteticista | Depilação a laser no Jardim Helena Maria, Guarujá',
     descricao:
-      'Depilação a laser no Jardim Helena Maria, Guarujá, com Joana Esteticista. Atendimento com horário agendado. Áreas e valores no WhatsApp.',
+      'Joana Esteticista, no Jardim Helena Maria, Guarujá: depilação a laser, estética facial e corporal e pós-operatório especializado, com horário agendado. Áreas e valores no WhatsApp.',
     faq: [
       {
         pergunta: 'Onde fica o atendimento?',

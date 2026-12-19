@@ -10,14 +10,18 @@ export function getStaticPaths() {
 const { cidade } = Astro.props;
 const clinicas = clinicasDaCidade(cidade.slug);
 const bairros = cidade.bairros.join(', ');
+// A página da cidade fica com a intenção genérica "laser day em [cidade]";
+// as páginas das clínicas são de marca e não competem por esse H1.
+const prep = cidade.slug === 'guaruja' ? 'no' : 'em';
+const laserDayCidade = `Laser Day ${prep} ${cidade.nome}`;
 
 const faq = [
   {
-    pergunta: `Onde fazer depilação a laser em ${cidade.nome}?`,
-    resposta: `No guia, ${cidade.nome} tem clínica em ${bairros}. Na página de cada uma você vê endereço, mapa e WhatsApp.`,
+    pergunta: `Onde tem Laser Day ${prep} ${cidade.nome}?`,
+    resposta: `No guia, ${cidade.nome} tem clínica de depilação a laser em ${bairros}. Na página de cada uma você vê endereço, mapa e WhatsApp.`,
   },
   {
-    pergunta: `Como funciona o Laser Day em ${cidade.nome}?`,
+    pergunta: `Como funciona o Laser Day ${prep} ${cidade.nome}?`,
     resposta:
       'Depende da clínica: algumas marcam um dia e recebem o aparelho, outras têm equipamento próprio e agendam no horário que couber. Data, áreas e valores você confirma com ela no WhatsApp.',
   },
@@ -38,7 +42,7 @@ const schema = {
   '@graph': [
     {
       '@type': 'ItemList',
-      name: `Clínicas de depilação a laser em ${cidade.nome}`,
+      name: `${laserDayCidade}: clínicas de depilação a laser`,
       itemListElement: clinicas.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
@@ -62,7 +66,7 @@ const schema = {
         {
           '@type': 'ListItem',
           position: 3,
-          name: `Depilação a laser em ${cidade.nome}`,
+          name: laserDayCidade,
           item: new URL(urlCidade(cidade.slug), Astro.site).href,
         },
       ],
@@ -72,8 +76,8 @@ const schema = {
 ---
 
 <Base
-  title={`Depilação a Laser em ${cidade.nome} | Laser Day`}
-  description={`Depilação a laser em ${cidade.nome} – ${cidade.estado}: clínicas do guia em ${bairros}, com endereço e WhatsApp direto.`}
+  title={`${laserDayCidade} | Depilação a laser`}
+  description={`${laserDayCidade} – ${cidade.estado}: depilação a laser com clínicas do guia em ${bairros}, datas, endereço e WhatsApp direto de cada uma.`}
   canonicalPath={urlCidade(cidade.slug)}
   schema={schema}
   paginaAtual="encontrar"
@@ -83,12 +87,12 @@ const schema = {
       <p class="breadcrumb">
         <a href="/">Início</a> · <a href="/clinicas/">Clínicas</a> · {cidade.nome}
       </p>
-      <p class="eyebrow">Laser Day · {cidade.nome} – {cidade.estado}</p>
-      <h1>Depilação a laser em <em>{cidade.nome}</em></h1>
+      <p class="eyebrow">Depilação a laser · {cidade.nome} – {cidade.estado}</p>
+      <h1>Laser Day {prep} <em>{cidade.nome}</em></h1>
       <p class="lead">
         {clinicas.length === 1
-          ? `No guia, a clínica de ${cidade.nome} fica no bairro ${bairros}. Áreas e valores você confirma com ela.`
-          : `No guia, ${cidade.nome} tem ${clinicas.length} clínicas, em ${bairros}. Áreas e valores você confirma com cada uma.`}
+          ? `Depilação a laser em ${cidade.nome} com data marcada: no guia, a clínica fica no bairro ${bairros}. Áreas e valores você confirma com ela.`
+          : `Depilação a laser em ${cidade.nome}: no guia são ${clinicas.length} clínicas, em ${bairros}, com data marcada ou horário a combinar. Áreas e valores você confirma com cada uma.`}
       </p>
       <p class="meta-line">
         {clinicas.map((c) => `${c.bairro}: ${c.cardMeta}`).join(' · ')}
