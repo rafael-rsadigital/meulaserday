@@ -36,7 +36,7 @@ const faqHome = [
   {
     pergunta: 'O que é o Laser Day?',
     resposta:
-      'É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o equipamento não fica o mês todo: ela aluga o aparelho geralmente por 1 ou 2 dias por mês e atende quem agendou. Hoje, no guia, o Laser Day é de depilação a laser; a proposta está abrindo para outros lasers. Clínica com equipamento próprio agenda com mais flexibilidade.',
+      'É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o equipamento não fica o mês todo: ela aluga o aparelho geralmente por 1 ou 2 dias por mês e atende quem agendou. Clínica com equipamento próprio agenda com mais flexibilidade.',
     link: '/guia/#o-que-e',
     linkRotulo: 'Como funciona',
   },
@@ -72,7 +72,7 @@ const schema = {
       url: 'https://www.meulaserday.com.br/',
       inLanguage: 'pt-BR',
       description:
-        'Guia de clínicas que realizam Laser Day, em datas programadas ou com equipamento próprio. Hoje reúne depilação a laser e está abrindo para outros tratamentos a laser.',
+        'Guia de clínicas que realizam Laser Day, em datas programadas ou com equipamento próprio.',
     },
     {
       '@type': 'FAQPage',
@@ -89,7 +89,7 @@ const schema = {
 
 <Base
   title="Laser Day perto de você | Meu Laser Day"
-  description="Encontre clínicas que realizam Laser Day na sua cidade. Hoje o guia reúne depilação a laser, em datas programadas ou com equipamento próprio, e está abrindo para outros tratamentos a laser."
+  description="Encontre clínicas que realizam Laser Day na sua cidade, em datas programadas ou com equipamento próprio. Busque por cidade ou bairro e fale direto com a clínica."
   canonicalPath="/"
   ogImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
   ogImageAlt="Equipamento a laser em um Laser Day"
@@ -102,9 +102,8 @@ const schema = {
         <p class="eyebrow">Meu Laser Day</p>
         <h1>Laser Day <em>perto de você</em></h1>
         <p class="lead">
-          Aqui você encontra clínicas que realizam Laser Day na sua cidade. Hoje o guia
-          reúne depilação a laser e está abrindo para outros lasers. Busque sua cidade ou
-          bairro e fale direto com a clínica.
+          Aqui você encontra clínicas que realizam Laser Day na sua cidade. Busque sua
+          cidade ou bairro e fale direto com a clínica.
         </p>
         <form class="search-box" id="busca-home" role="search">
           <input
@@ -187,9 +186,8 @@ const schema = {
           É um dia inteiro dedicado a um tratamento a laser. Em muita clínica, o aparelho
           não fica o mês todo: ela aluga o equipamento geralmente por 1 ou 2 dias por mês,
           recebe o aparelho na data marcada e atende quem agendou. Por isso o Laser Day tem
-          data programada. Hoje, no guia, ele é de depilação a laser; outros lasers entram
-          conforme novas clínicas chegam. Já a clínica com equipamento próprio agenda com
-          mais flexibilidade.
+          data programada. Já a clínica com equipamento próprio agenda com mais
+          flexibilidade.
         </p>
       </div>
       <div class="steps">
@@ -241,7 +239,7 @@ const schema = {
       <div class="section-head">
         <p class="eyebrow">Cidades</p>
         <h2>Onde já tem</h2>
-        <p>O guia está começando. Novas cidades entram conforme as clínicas chegam.</p>
+        <p>Clínicas participantes por cidade e bairro.</p>
       </div>
       <div class="city-grid">
         {
@@ -265,8 +263,8 @@ const schema = {
         <p class="eyebrow">Para clínicas</p>
         <h2>Tem clínica? <em style="color:#e3c3d3">Entre para o guia.</em></h2>
         <p>
-          Sua clínica entra no guia com página própria para divulgar seu Laser Day, seja de
-          depilação a laser ou de outro laser. Quem aluga a Ácrus com a Áurea participa sem
+          Sua clínica entra no guia com página própria para divulgar seu Laser Day. Quem
+          aluga a Ácrus com a Áurea participa sem
           custo adicional; quem não aluga pode entrar por assinatura.
         </p>
         <div class="partner-actions">
@@ -316,7 +314,7 @@ const schema = {
         );
         resultado.innerHTML = `<div class="result-card">
           <h3>Ainda não tem em “${input.value.trim()}”</h3>
-          <p>O guia está começando. Deixe seu interesse: ajuda a gente a priorizar sua cidade.</p>
+          <p>Deixe seu interesse e avisamos quando tiver clínica na sua cidade.</p>
           <div class="result-actions">
             <a class="button button-whats" href="https://wa.me/${WHATSAPP_GUIA}?text=${mensagem}" target="_blank" rel="noopener noreferrer">Avisar interesse</a>
             <a class="button button-outline" href="/clinicas/">Ver clínicas</a>
