@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import ClinicCard from '../components/ClinicCard.astro';
 import {
   clinicas,
   cidades,
@@ -30,14 +29,61 @@ const dataCurta = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
 const diaSemana = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
+// Faixa de próximas datas: mostra as primeiras e manda o resto para /clinicas/.
+const agendaVisivel = agenda.slice(0, 6);
+const temMaisClinicas = agenda.length > agendaVisivel.length;
+const faqHome = [
+  {
+    pergunta: 'O que é o Laser Day?',
+    resposta:
+      'É um dia inteiro dedicado à depilação a laser. A clínica aluga o equipamento geralmente por 1 ou 2 dias por mês, recebe o aparelho na data marcada e atende quem agendou. Clínica com equipamento próprio não depende dessa data e agenda com mais flexibilidade.',
+    link: '/guia/#o-que-e',
+    linkRotulo: 'Como funciona',
+  },
+  {
+    pergunta: 'Como me preparar para a sessão?',
+    resposta:
+      'As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento ou produto na região.',
+    link: '/guia/#preparo',
+    linkRotulo: 'Preparo completo',
+  },
+  {
+    pergunta: 'Depilação a laser dói? Quantas sessões são necessárias?',
+    resposta:
+      'Depende da área e da sua sensibilidade; o mais comum é sentir o calor e uns beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a espessura do pelo, o tom de pele e como seu corpo responde.',
+    link: '/guia/#sessoes',
+    linkRotulo: 'Dor e sessões',
+  },
+  {
+    pergunta: 'Como agendo?',
+    resposta:
+      'Busque sua cidade ou bairro aqui na página, abra a página da clínica e chame no WhatsApp. É ela quem confirma data ou horário, áreas e valores.',
+    link: '/clinicas/',
+    linkRotulo: 'Ver clínicas',
+  },
+];
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Meu Laser Day',
-  url: 'https://www.meulaserday.com.br/',
-  inLanguage: 'pt-BR',
-  description:
-    'Guia de clínicas de depilação a laser, em datas programadas (Laser Day) ou com equipamento próprio, com página completa de cada clínica.',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.meulaserday.com.br/#website',
+      name: 'Meu Laser Day',
+      url: 'https://www.meulaserday.com.br/',
+      inLanguage: 'pt-BR',
+      description:
+        'Guia de clínicas de depilação a laser, em datas programadas (Laser Day) ou com equipamento próprio, com página completa de cada clínica.',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://www.meulaserday.com.br/#faq',
+      mainEntity: faqHome.map((f) => ({
+        '@type': 'Question',
+        name: f.pergunta,
+        acceptedAnswer: { '@type': 'Answer', text: f.resposta },
+      })),
+    },
+  ],
 };
 ---
 
@@ -75,39 +121,6 @@ const schema = {
           {cidades.map((cidade) => <a class="chip" href={urlCidade(cidade.slug)}>{cidade.nome} – {cidade.estado}</a>)}
         </div>
         <div class="search-result" id="busca-home-resultado" aria-live="polite"></div>
-        <div class="agenda">
-          <p class="agenda-head">Próximas datas</p>
-          <ul class="agenda-list">
-            {
-              agenda.map((c) => (
-                <li>
-                  <div class="agenda-when">
-                    {c.proximaDataISO ? (
-                      <>
-                        <strong>{dataCurta(c.proximaDataISO)}</strong>
-                        <span>{diaSemana(c.proximaDataISO)}</span>
-                      </>
-                    ) : (
-                      <>
-                        <strong>Datas flexíveis</strong>
-                        <span>equipamento próprio</span>
-                      </>
-                    )}
-                  </div>
-                  <div class="agenda-who">
-                    <a href={urlClinica(c)}>{c.nome}</a>
-                    <span>
-                      {c.bairro}, {c.cidade} – {c.estado}
-                    </span>
-                  </div>
-                  <a class="agenda-link" href={urlClinica(c)}>
-                    Ver clínica →
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
       </div>
     </div>
   </section>
@@ -116,13 +129,51 @@ const schema = {
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">No guia</p>
-        <h2>Clínicas</h2>
+        <h2>Próximas datas</h2>
         <p>
-          Cada clínica tem página própria aqui no guia. Horário, áreas e valores você confirma com ela.
+          Quem tem equipamento próprio atende com datas flexíveis. As demais clínicas
+          atendem no Laser Day, em data programada. Horário, áreas e valores você confirma
+          com a clínica.
         </p>
       </div>
-      <div class="cards-grid">
-        {clinicas.map((clinica) => <ClinicCard clinica={clinica} />)}
+      <div class="agenda agenda-faixa">
+        <ul class="agenda-list">
+          {
+            agendaVisivel.map((c) => (
+              <li>
+                <div class="agenda-when">
+                  {c.proximaDataISO ? (
+                    <>
+                      <strong>{dataCurta(c.proximaDataISO)}</strong>
+                      <span>{diaSemana(c.proximaDataISO)}</span>
+                    </>
+                  ) : (
+                    <>
+                      <strong>Datas flexíveis</strong>
+                      <span>equipamento próprio</span>
+                    </>
+                  )}
+                </div>
+                <div class="agenda-who">
+                  <a href={urlClinica(c)}>{c.nome}</a>
+                  <span>
+                    {c.bairro}, {c.cidade} – {c.estado}
+                  </span>
+                </div>
+                <a class="agenda-link" href={urlClinica(c)}>
+                  Ver clínica →
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          temMaisClinicas && (
+            <p class="agenda-mais">
+              <a href="/clinicas/">Ver todas as clínicas →</a>
+            </p>
+          )
+        }
       </div>
     </div>
   </section>
@@ -133,8 +184,11 @@ const schema = {
         <p class="eyebrow">Nunca fez?</p>
         <h2>O que é o Laser Day</h2>
         <p>
-          Em muita clínica, o aparelho não fica o mês todo: ela marca um dia, recebe o
-          equipamento e atende quem agendou. Esse dia é o Laser Day.
+          É um dia inteiro dedicado à depilação a laser. Em muita clínica, o aparelho não
+          fica o mês todo: ela aluga o equipamento geralmente por 1 ou 2 dias por mês,
+          recebe o aparelho na data marcada e atende quem agendou. Por isso o Laser Day tem
+          data programada. Já a clínica com equipamento próprio não depende dessa data e
+          agenda com mais flexibilidade.
         </p>
       </div>
       <div class="steps">
@@ -163,22 +217,20 @@ const schema = {
         <p class="eyebrow">Guia</p>
         <h2>Dúvidas comuns</h2>
       </div>
-      <div class="guide-grid">
-        <article class="guide-card">
-          <h3>O que é o Laser Day?</h3>
-          <p>O dia marcado em que a clínica atende com o aparelho de laser.</p>
-          <a href="/guia/#o-que-e">Como funciona →</a>
-        </article>
-        <article class="guide-card">
-          <h3>Como me preparar?</h3>
-          <p>O que fazer (e o que evitar) nos dias antes da sessão.</p>
-          <a href="/guia/#preparo">Preparo →</a>
-        </article>
-        <article class="guide-card">
-          <h3>Dói? Quantas sessões?</h3>
-          <p>A sensação na pele e por que o número de sessões muda de pessoa para pessoa.</p>
-          <a href="/guia/#sessoes">Sessões →</a>
-        </article>
+      <div class="faq-list faq-home">
+        {
+          faqHome.map((f) => (
+            <details>
+              <summary>{f.pergunta}</summary>
+              <p>
+                {f.resposta}{' '}
+                <a class="faq-home-link" href={f.link}>
+                  {f.linkRotulo} →
+                </a>
+              </p>
+            </details>
+          ))
+        }
       </div>
     </div>
   </section>

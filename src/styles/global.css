@@ -1266,3 +1266,41 @@ html:has(.onepage) { scroll-padding-top: 84px; }
 @media (max-width: 900px) {
   .hero-grid-limpa { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===== Home: hero limpa, próximas datas em faixa, FAQ em lista =====
+   A agenda saiu da hero e virou lista na segunda seção, no lugar dos
+   cards de clínica: escala para muitas clínicas sem virar grade. */
+.hero-grid-limpa .search-box, .hero-grid-limpa .search-result { max-width: 620px; }
+.agenda-faixa {
+  margin-top: 0; max-width: none; padding: 6px 26px 10px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+  border: 1px solid rgba(217,138,31,.5); border-top: 4px solid var(--gold);
+  border-radius: 6px; box-shadow: var(--sombra-premium);
+}
+.agenda-faixa .agenda-list li {
+  grid-template-columns: 190px 1fr auto; gap: 6px 28px;
+  align-items: center; padding: 16px 0;
+  border-bottom: 1px dashed rgba(99,54,79,.28);
+}
+.agenda-faixa .agenda-list li:last-child { border-bottom: 0; }
+.agenda-faixa .agenda-when strong { font-size: 20px; color: var(--plum-night); }
+.agenda-faixa .agenda-when span, .agenda-faixa .agenda-who span { font-size: 14px; }
+.agenda-faixa .agenda-who a { font-size: 18px; font-family: var(--display); }
+.agenda-faixa .agenda-link { color: #a44a74; font-size: 15px; padding: 10px 2px; }
+.agenda-mais { margin: 0; padding: 14px 0 8px; border-top: 1px solid rgba(99,54,79,.22); }
+.agenda-mais a { font-weight: 800; color: #a44a74; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .agenda-faixa .agenda-list li:hover { background: rgba(247,227,236,.45); }
+}
+.faq-home { max-width: 860px; }
+.faq-home-link { font-weight: 700; color: #a44a74; white-space: nowrap; }
+@media (max-width: 900px) {
+  .agenda-faixa { padding: 2px 16px 6px; }
+  .agenda-faixa .agenda-list li {
+    grid-template-columns: 104px 1fr; gap: 2px 14px; padding: 13px 0; align-items: baseline;
+  }
+  .agenda-faixa .agenda-link { display: none; }
+  .agenda-faixa .agenda-when strong { font-size: 16px; }
+  .agenda-faixa .agenda-who a { font-size: 16px; }
+  .agenda-faixa .agenda-when span, .agenda-faixa .agenda-who span { font-size: 12.5px; }
+}
