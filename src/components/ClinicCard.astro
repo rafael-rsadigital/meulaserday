@@ -8,7 +8,7 @@ const { clinica: c } = Astro.props;
 const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} depilação a laser laser day`;
 ---
 
-<article class="clinic-card" data-busca={busca}>
+<article class="clinic-card" data-busca={busca} data-cidade={c.cidadeSlug}>
   <div class="clinic-card-band" aria-hidden="true">
     <span class="clinic-card-band-kicker">Laser Day</span>
     <span class="clinic-card-band-place">{c.bairro} · {c.cidade}</span>

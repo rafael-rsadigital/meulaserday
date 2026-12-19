@@ -336,3 +336,244 @@ figure.hero-photo { margin: 0; }
 .hero-photo-pequena img { width: 150px; height: 150px; margin: 36px auto 6px; object-fit: cover; border-radius: 50%; }
 .sobre-foto-pequena { background: #fff; text-align: center; }
 .sobre-foto-pequena img { width: 150px; height: 150px; margin: 36px auto 6px; object-fit: cover; border-radius: 50%; }
+
+/* ===== Upgrade visual: sistema de cor por seção ===== */
+:root {
+  --ivory: #fbf3e7;
+  --rose-tint: #f7e3ec;
+  --rose-soft: #f2d3e0;
+  --teal-tint: #e2efec;
+  --teal: #1e5a54;
+  --teal-bright: #2e7d74;
+  --gold: #d98a1f;
+  --gold-soft: #f6dfba;
+  --plum-night: #2e1830;
+}
+body { background: #fffdf9; }
+::selection { background: var(--rose-soft); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+
+/* Seções com fundo próprio */
+.section { padding: 68px 0; }
+.section-ivory { background: var(--ivory); }
+.section-rose {
+  background:
+    radial-gradient(circle, rgba(183,121,152,.20) 1.2px, transparent 1.3px) 0 0/22px 22px,
+    var(--rose-tint);
+}
+.section-teal {
+  background:
+    radial-gradient(560px 300px at 88% -60px, rgba(46,125,116,.16), transparent 70%),
+    var(--teal-tint);
+}
+.section-dark {
+  background:
+    radial-gradient(700px 360px at 12% -80px, rgba(217,138,31,.22), transparent 65%),
+    radial-gradient(640px 420px at 92% 110%, rgba(192,92,135,.35), transparent 65%),
+    linear-gradient(140deg, var(--plum-night), #47253f 70%);
+  color: #f6e9f0;
+}
+.section-dark h2, .section-dark h3 { color: #fff; }
+.section-dark .section-head { border-top-color: var(--gold); }
+.section-dark .section-head p { color: #e8d3df; }
+.section-dark .eyebrow { color: var(--gold-soft); }
+.section-head { border-top: 3px solid var(--plum); }
+.section-teal .section-head { border-top-color: var(--teal); }
+.section-teal .eyebrow { color: var(--teal); }
+.section-teal .eyebrow::before { background: var(--teal-bright); }
+.section-rose .section-head { border-top-color: #c05c87; }
+
+/* Header com fio de luz */
+.site-header { background: rgba(255,253,249,.97); box-shadow: 0 1px 0 var(--line); }
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: linear-gradient(90deg, var(--teal-bright), var(--gold) 45%, #c05c87 80%, var(--plum));
+}
+.site-header { position: sticky; }
+.main-nav a { border-bottom: 2px solid transparent; }
+.main-nav a:hover, .main-nav a[aria-current="page"] { border-bottom-color: var(--gold); }
+
+/* Botões: curtos, quase retos, com presença */
+.button { border-radius: 4px; box-shadow: 0 2px 0 rgba(46,24,48,.18); }
+.button-dark { background: var(--plum-night); }
+.button-dark:hover { background: var(--plum); transform: translateY(-1px); }
+.button-whats:hover { transform: translateY(-1px); }
+.button-outline { background: #fff; border-color: var(--plum); }
+.button-outline:hover { background: var(--rose-tint); }
+
+/* Hero da home: feixes de luz + pontos */
+.hero {
+  position: relative; overflow: hidden; padding: 72px 0 76px;
+  background:
+    radial-gradient(760px 420px at 96% -120px, rgba(217,138,31,.28), transparent 62%),
+    radial-gradient(680px 480px at -10% 110%, rgba(46,125,116,.18), transparent 62%),
+    radial-gradient(circle, rgba(99,54,79,.14) 1.2px, transparent 1.3px) 0 0/24px 24px,
+    linear-gradient(155deg, #fdf6ec 0%, var(--rose-tint) 58%, #f3dbe6 100%);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 62%, rgba(217,138,31,.35) 62.15%, transparent 62.5%),
+    linear-gradient(112deg, transparent 70%, rgba(192,92,135,.30) 70.15%, transparent 70.45%),
+    linear-gradient(112deg, transparent 78%, rgba(46,125,116,.28) 78.15%, transparent 78.45%);
+}
+.hero .wrap { position: relative; }
+.hero h1 { font-size: clamp(40px, 5.8vw, 68px); }
+.hero .eyebrow { color: #a44a74; }
+.search-box { border: 2px solid var(--plum-night); border-radius: 6px; box-shadow: 6px 6px 0 rgba(217,138,31,.45); }
+.search-hints a.chip { font-weight: 700; }
+
+/* Agenda: cartão branco com data em destaque */
+.agenda { background: #fff; border: 1px solid #e5cfd9; border-top: 4px solid var(--gold); border-radius: 6px; padding: 20px 22px 8px; box-shadow: 0 14px 30px rgba(60,35,54,.10); }
+.agenda-head { color: #a44a74; }
+.agenda-list { border-top: 0; }
+.agenda-list li { border-bottom: 1px dashed #e0c6d2; padding: 14px 0; }
+.agenda-list li:last-child { border-bottom: 0; }
+.agenda-when strong { color: var(--plum-night); font-family: var(--display); font-size: 19px; }
+.agenda-link { color: #a44a74; }
+
+/* Painel do guia: ameixa escuro com feixes */
+.guide-panel {
+  position: relative; overflow: hidden; border: 0; border-radius: 8px; color: #f6e9f0;
+  background:
+    radial-gradient(420px 260px at 110% -40px, rgba(217,138,31,.35), transparent 65%),
+    linear-gradient(150deg, #47253f, var(--plum-night) 75%);
+  box-shadow: 0 24px 44px rgba(46,24,48,.28);
+}
+.guide-panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 72%, rgba(246,223,186,.5) 72.2%, transparent 72.6%),
+    linear-gradient(115deg, transparent 82%, rgba(242,211,224,.45) 82.2%, transparent 82.6%);
+}
+.guide-panel > * { position: relative; }
+.guide-panel-head { border-bottom-color: rgba(246,233,240,.25); }
+.guide-panel-head span { color: #e0c6d2; }
+.guide-panel .brand-mark span { background: var(--gold-soft); }
+.guide-panel-steps li { border-bottom-color: rgba(246,233,240,.22); }
+.guide-panel-steps p { color: #e8d3df; }
+.guide-panel-steps .step-number { color: var(--gold); }
+.guide-panel-cities { border-top-color: rgba(246,233,240,.25); }
+.guide-panel-cities > span { color: var(--gold-soft); }
+.guide-panel a.chip { color: #fff; text-decoration-color: var(--gold); }
+.guide-panel .chip-row > * + *::before { color: var(--gold); }
+
+/* Cards de clínica: cor por cidade, data em destaque */
+.clinic-card { border: 1px solid #e7d5c8; border-radius: 8px; box-shadow: 0 10px 24px rgba(60,35,54,.08); transition: transform .16s ease, box-shadow .16s ease; }
+.clinic-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(60,35,54,.16); }
+.clinic-card-band {
+  position: relative; overflow: hidden; padding: 22px;
+  background:
+    radial-gradient(300px 160px at 108% -30px, rgba(217,138,31,.5), transparent 65%),
+    linear-gradient(125deg, #5b2c4a, var(--plum-night));
+}
+.clinic-card[data-cidade="santos"] .clinic-card-band {
+  background:
+    radial-gradient(300px 160px at 108% -30px, rgba(246,223,186,.55), transparent 65%),
+    linear-gradient(125deg, var(--teal-bright), #143f3b);
+}
+.clinic-card-band::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(112deg, transparent 76%, rgba(255,255,255,.35) 76.3%, transparent 76.8%);
+}
+.clinic-card-band-kicker { color: var(--gold-soft); }
+.clinic-card[data-cidade="santos"] .clinic-card-band-kicker { color: #bfe3dc; }
+.clinic-card-body { padding: 24px 22px 22px; }
+.clinic-card-meta {
+  display: inline-block; align-self: flex-start; color: #8a4d08; background: #fdf0d8;
+  border-left: 4px solid var(--gold); padding: 6px 10px; font-size: 13.5px; margin-bottom: 14px;
+}
+.clinic-card-body h3 { font-size: 22px; }
+
+/* Passos e cards de guia */
+.step { border: 1px solid #cfe0db; border-top: 4px solid var(--teal-bright); border-radius: 8px; box-shadow: 0 10px 22px rgba(30,90,84,.08); }
+.step-number {
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  background: var(--teal); color: #fff; font: italic 400 24px var(--serif); margin-bottom: 16px;
+}
+.section-ivory .step { border-color: #ecd9bd; border-top-color: var(--gold); }
+.section-ivory .step-number { background: var(--gold); color: #3a2403; }
+.guide-panel-steps .step-number { background: none; width: auto; height: auto; display: block; color: var(--gold); }
+.guide-card { border: 1px solid #e8c9d6; border-top: 4px solid #c05c87; border-radius: 8px; box-shadow: 0 10px 22px rgba(99,54,79,.08); }
+.guide-card a { color: #a44a74; }
+
+/* Cidades sobre fundo escuro */
+.city-card { background: rgba(255,253,249,.06); border: 1px solid rgba(246,223,186,.45); border-radius: 8px; }
+.city-card:hover { background: rgba(255,253,249,.13); }
+.city-card .city-kicker { color: var(--gold-soft); }
+.city-card span { color: #e8d3df; }
+
+/* Faixa para clínicas e CTA final */
+.partner-band, .final-cta {
+  position: relative; overflow: hidden; border-radius: 8px;
+  background:
+    radial-gradient(520px 300px at 102% -60px, rgba(217,138,31,.4), transparent 62%),
+    radial-gradient(460px 320px at -6% 115%, rgba(46,125,116,.45), transparent 62%),
+    linear-gradient(140deg, #47253f, var(--plum-night) 75%);
+  box-shadow: 0 22px 40px rgba(46,24,48,.25);
+}
+.partner-band .eyebrow { color: var(--gold-soft); }
+.video-card { border-radius: 8px; background: linear-gradient(140deg, #47253f, var(--plum-night)); }
+
+/* Heros internos tingidos */
+.page-hero {
+  padding: 60px 0 44px; margin-bottom: 0;
+  background:
+    radial-gradient(640px 320px at 98% -90px, rgba(217,138,31,.3), transparent 62%),
+    radial-gradient(circle, rgba(99,54,79,.13) 1.2px, transparent 1.3px) 0 0/24px 24px,
+    linear-gradient(155deg, #fdf6ec, var(--rose-tint));
+  border-bottom: 1px solid #ecd3de;
+}
+.landing-hero {
+  position: relative; overflow: hidden; padding: 48px 0 64px;
+  background:
+    radial-gradient(720px 400px at 100% -100px, rgba(217,138,31,.3), transparent 62%),
+    radial-gradient(600px 420px at -8% 112%, rgba(46,125,116,.16), transparent 62%),
+    linear-gradient(155deg, #fdf6ec 0%, var(--rose-tint) 65%, #f3dbe6 100%);
+}
+.meta-line { color: #7a4a08; font-weight: 700; }
+
+/* LP: foto com moldura, painel quente, confiança colorida */
+.hero-photo, .sobre-foto { border: 0; border-radius: 8px; box-shadow: 14px 14px 0 rgba(217,138,31,.5), 0 24px 40px rgba(60,35,54,.22); background: #fff; }
+.hero-photo-pequena, .sobre-foto-pequena { box-shadow: 14px 14px 0 rgba(217,138,31,.5); }
+.info-panel { background: #fffaf1; border: 1px solid #ecd9bd; border-top: 4px solid var(--gold); border-radius: 8px; }
+.info-panel dt { color: #a44a74; }
+.trust-item { background: rgba(255,255,255,.72); border: 1px solid #ecd3de; border-top: 4px solid #c05c87; padding: 14px 16px; border-radius: 6px; }
+.trust-item:nth-child(2) { border-top-color: var(--teal-bright); }
+.trust-item:nth-child(3) { border-top-color: var(--gold); }
+.trust-item:nth-child(4) { border-top-color: var(--plum); }
+.gallery-item { border: 1px solid #e8c9d6; border-radius: 8px; box-shadow: 0 12px 24px rgba(99,54,79,.12); }
+.review-card { border: 1px solid #ecd9bd; border-top: 4px solid var(--gold); border-radius: 8px; box-shadow: 0 10px 22px rgba(99,54,79,.07); }
+.map-wrap { border: 1px solid #cfe0db; border-radius: 8px; box-shadow: 10px 10px 0 rgba(46,125,116,.3); }
+.result-card { border: 1px solid #e5cfd9; border-left: 5px solid var(--gold); border-radius: 6px; box-shadow: 0 12px 26px rgba(60,35,54,.1); }
+.empty-state { border-color: #d9a8bf; background: #fffaf1; }
+
+/* FAQ legível sobre fundos tintos */
+.faq-list { border-top: 0; gap: 10px; }
+.faq-list details { background: #fff; border: 1px solid #e8d8cf; border-left: 5px solid var(--rose-soft); border-radius: 6px; padding: 16px 20px; }
+.faq-list details[open] { border-left-color: var(--gold); }
+.faq-list summary::marker { color: #a44a74; }
+
+/* Rodapé escuro */
+.site-footer {
+  border-top: 0; color: #e8d3df; padding: 56px 0 44px;
+  background:
+    radial-gradient(560px 280px at 96% -70px, rgba(192,92,135,.4), transparent 62%),
+    linear-gradient(150deg, #3a1f38, var(--plum-night));
+}
+.site-footer .brand { color: #fff; }
+.site-footer .brand-accent { color: var(--gold-soft); }
+.site-footer .brand-mark span { background: var(--gold-soft); }
+.footer-nav a { color: #f0dde6; }
+.footer-nav a:hover { color: var(--gold-soft); }
+.footer-note { color: #d9bfd0; }
+.footer-note a { color: var(--gold-soft); }
+.footer-copy { color: #b99aab; }
+
+@media (max-width: 720px) {
+  .section { padding: 52px 0; }
+  .hero { padding: 52px 0 56px; }
+  .agenda { padding: 18px 18px 6px; }
+  .hero-photo, .sobre-foto { box-shadow: 8px 8px 0 rgba(217,138,31,.5), 0 18px 30px rgba(60,35,54,.2); }
+  .search-box { box-shadow: 4px 4px 0 rgba(217,138,31,.45); }
+}
