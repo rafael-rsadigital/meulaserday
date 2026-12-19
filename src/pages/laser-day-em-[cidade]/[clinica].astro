@@ -321,13 +321,11 @@ const schema = {
           {!onepage && <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>}
 
           {onepage ? (
-            <div class="result-actions op-hero-actions">
-              <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-              <a class="button button-outline lp-button-outline" href="#laser-day">Ver o Laser Day</a>
-              {c.siteOficial && (
+            c.siteOficial ? (
+              <div class="result-actions op-hero-actions">
                 <a class="button button-outline lp-button-outline" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site oficial</a>
-              )}
-            </div>
+              </div>
+            ) : null
           ) : (
           <div class="lp-booking" aria-label="Agendamento">
             <p class="lp-booking-rotulo">
@@ -531,6 +529,7 @@ const schema = {
                 </div>
                 <button class="story-tap story-tap-prev" type="button" data-story-prev aria-label="Foto anterior"></button>
                 <figure class="story-stage">
+                  <img class="story-backdrop" data-story-backdrop src={storyItems[0].src} alt="" aria-hidden="true" loading="lazy" />
                   <img data-story-image src={storyItems[0].src} alt={storyItems[0].alt} width={storyItems[0].largura} height={storyItems[0].altura} loading="lazy" />
                   <video data-story-video playsinline muted preload="metadata" hidden></video>
                 </figure>
@@ -565,6 +564,7 @@ const schema = {
             </div>
               <button class="story-tap story-tap-prev" type="button" data-story-prev aria-label="Foto anterior"></button>
               <figure class="story-stage">
+                <img class="story-backdrop" data-story-backdrop src={storyItems[0].src} alt="" aria-hidden="true" loading="lazy" />
                 <img data-story-image src={storyItems[0].src} alt={storyItems[0].alt} width={storyItems[0].largura} height={storyItems[0].altura} loading="lazy" />
                 <video data-story-video playsinline muted preload="metadata" hidden></video>
               </figure>
@@ -813,6 +813,7 @@ const schema = {
     if (storyEmbed instanceof HTMLElement) {
       const items = [...storyEmbed.querySelectorAll('[data-story-item]')];
       const image = storyEmbed.querySelector('[data-story-image]');
+      const backdrop = storyEmbed.querySelector('[data-story-backdrop]');
       const video = storyEmbed.querySelector('[data-story-video]');
       const count = storyEmbed.querySelector('[data-story-count]');
       const fills = [...storyEmbed.querySelectorAll('[data-story-progress-fill]')];
@@ -887,6 +888,7 @@ const schema = {
           if (!isVideo) {
             image.src = src;
             image.alt = item?.getAttribute('data-alt') || '';
+            if (backdrop instanceof HTMLImageElement) backdrop.src = src;
           }
         }
         if (video instanceof HTMLVideoElement) {

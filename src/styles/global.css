@@ -1752,11 +1752,12 @@ html:has(.onepage) { scroll-padding-top: 16px; }
 
 /* Galeria em modo storie dentro da seção, sem bolinha de destaque:
    imagem expandida em formato vertical, barrinha em cima, toque nas
-   laterais sem seta visível e sem legenda. */
+   laterais sem seta visível e sem legenda. A foto aparece inteira
+   (contain), sem corte, sobre fundo desfocado da própria imagem. */
 .story-embed {
   position: relative; overflow: hidden; isolation: isolate;
-  width: min(430px, 100%, calc(min(78svh, 760px) * 9 / 16));
-  aspect-ratio: 9 / 16;
+  width: min(480px, 100%, calc(min(82svh, 800px) * 4 / 5));
+  aspect-ratio: 4 / 5;
   margin-inline: auto;
   border-radius: 18px;
   background: var(--lp-escura);
@@ -1768,8 +1769,17 @@ html:has(.onepage) { scroll-padding-top: 16px; }
 .story-embed .story-stage img,
 .story-embed .story-stage video {
   display: block; width: 100%; height: 100%;
-  max-width: none; max-height: none; object-fit: cover;
+  max-width: none; max-height: none; object-fit: contain;
 }
+.story-embed .story-stage { background: var(--lp-escura); }
+.story-embed .story-backdrop {
+  position: absolute; inset: 0;
+  object-fit: cover !important;
+  filter: blur(28px) saturate(1.15) brightness(.82);
+  transform: scale(1.25);
+}
+.story-embed .story-stage img[data-story-image],
+.story-embed .story-stage video { position: relative; z-index: 1; }
 .story-embed .story-stage [hidden] { display: none; }
 .story-embed .story-progress {
   top: 12px; left: 12px; right: 12px;
@@ -1781,7 +1791,7 @@ html:has(.onepage) { scroll-padding-top: 16px; }
 }
 @media (max-width: 640px) {
   .story-embed {
-    width: min(100%, calc(min(80svh, 680px) * 9 / 16));
+    width: min(100%, calc(min(80svh, 680px) * 4 / 5));
     border-radius: 14px;
   }
 }
