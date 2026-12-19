@@ -1,0 +1,30 @@
+---
+import { urlClinica, whatsappClinica, type Clinica } from '../data/clinicas';
+
+interface Props {
+  clinica: Clinica;
+}
+const { clinica: c } = Astro.props;
+const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} depilação a laser laser day`;
+---
+
+<article class="clinic-card" data-busca={busca}>
+  <a class="clinic-card-photo" href={urlClinica(c)} aria-label={`Ver página de ${c.nome}`}>
+    <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
+  </a>
+  <div class="clinic-card-body">
+    <p class="chip-row">
+      <span class="chip">{c.bairro} · {c.cidade} – {c.estado}</span>
+      <span class="chip chip-soft">{c.proximaData ? `Próximo Laser Day: ${c.proximaData}` : 'Consultar próxima data'}</span>
+    </p>
+    <h3><a href={urlClinica(c)}>{c.nome}</a></h3>
+    <p class="clinic-card-text">
+      Laser Day de depilação a laser no bairro {c.bairro}, em {c.cidade}.
+      {c.areas ? ` Áreas atendidas: ${c.areas.join(', ')}.` : ' Consulte áreas e valores pelo WhatsApp.'}
+    </p>
+    <div class="clinic-card-actions">
+      <a class="button button-dark" href={urlClinica(c)}>Ver página da clínica</a>
+      <a class="button button-whats" href={whatsappClinica(c)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </div>
+</article>

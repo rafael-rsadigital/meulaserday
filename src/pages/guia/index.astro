@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cidades, urlCidade } from '../../data/clinicas';
+
+const secoes = [
+  {
+    id: 'o-que-e',
+    titulo: 'O que é o Laser Day?',
+    paragrafos: [
+      'Laser Day é o dia programado em que uma clínica de estética realiza sessões de depilação a laser com um equipamento locado para aquela data. Em vez de a clínica comprar o aparelho, ela agenda o dia, recebe a máquina e atende as clientes marcadas.',
+      'Para quem procura depilação a laser, isso significa que a disponibilidade acontece em datas específicas, e não todos os dias. Por isso vale confirmar a próxima data e reservar o horário com antecedência, direto com a clínica.',
+    ],
+  },
+  {
+    id: 'como-funciona',
+    titulo: 'Como a depilação a laser funciona?',
+    paragrafos: [
+      'A depilação a laser usa a energia da luz direcionada ao pelo para atingir sua estrutura e reduzir progressivamente o crescimento. É um tratamento progressivo: os resultados aparecem ao longo das sessões, e não em uma única aplicação.',
+      'O equipamento, os parâmetros e o protocolo são definidos pela profissional após avaliar a pele, os pelos e a área a ser tratada. Essa avaliação é parte essencial do atendimento e não deve ser pulada.',
+    ],
+  },
+  {
+    id: 'preparo',
+    titulo: 'Como se preparar para a sessão',
+    paragrafos: [
+      'As orientações exatas vêm da clínica no agendamento, mas em geral elas podem incluir evitar métodos que retirem o pelo pela raiz antes da sessão, proteger a pele do sol e informar à profissional sobre medicamentos, produtos em uso e condições de pele.',
+      'Se você usa algum medicamento, fez algum procedimento recente na pele ou tem alguma condição específica, conte antes de agendar. É a avaliação profissional que diz se aquele é o momento adequado para você.',
+    ],
+  },
+  {
+    id: 'sessoes',
+    titulo: 'Dói? Quantas sessões são necessárias?',
+    paragrafos: [
+      'A sensação varia conforme a área do corpo, a sensibilidade da pele e o equipamento utilizado. Algumas pessoas relatam aquecimento ou pequenos beliscões durante a aplicação.',
+      'Também não existe um número de sessões igual para todo mundo. A quantidade depende da região, do ciclo de crescimento dos pelos, da espessura, do tom de pele e da resposta individual. A clínica consegue estimar melhor depois de avaliar o seu caso.',
+    ],
+  },
+  {
+    id: 'cuidados',
+    titulo: 'Cuidados depois da sessão',
+    paragrafos: [
+      'Depois da sessão, siga as recomendações da profissional que te atendeu. Em geral, elas envolvem proteger a pele do sol e observar como a região responde nos dias seguintes.',
+      'Se notar qualquer reação fora do esperado, fale com a clínica que realizou o atendimento. Cada pele responde de um jeito, e o acompanhamento é responsabilidade de quem fez o procedimento.',
+    ],
+  },
+  {
+    id: 'escolher',
+    titulo: 'Como escolher onde fazer',
+    paragrafos: [
+      'Antes de agendar, confirme quem vai te atender, onde fica a clínica, qual é a próxima data do Laser Day, quais áreas são atendidas e quais são os valores e condições. Desconfie de promessas de resultado garantido ou de remoção definitiva em poucas sessões.',
+      'No Meu Laser Day, cada clínica participante tem uma página completa com endereço, informações da profissional e contato direto pelo WhatsApp, para você perguntar tudo antes de marcar.',
+    ],
+  },
+];
+---
+
+<Base
+  title="Guia do Laser Day: depilação a laser sem mistério | Meu Laser Day"
+  description="O que é Laser Day, como a depilação a laser funciona, preparo, sessões, dor e cuidados. Guia direto para quem está pensando em agendar."
+  canonicalPath="/guia/"
+  paginaAtual="guia"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Início</a> · Guia</p>
+      <p class="eyebrow">Guia do Laser Day</p>
+      <h1>Depilação a laser, <em>sem mistério</em></h1>
+      <p class="lead">
+        O essencial para entender o Laser Day antes de agendar: como funciona, como se preparar
+        e o que perguntar para a clínica.
+      </p>
+      <p class="chip-row" style="margin-top:22px">
+        {secoes.map((s) => <a class="chip" href={`#${s.id}`}>{s.titulo}</a>)}
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:30px">
+    <div class="wrap" style="max-width:860px;margin-inline:auto">
+      {
+        secoes.map((s) => (
+          <article id={s.id} style="margin-bottom:44px;scroll-margin-top:110px">
+            <h2>{s.titulo}</h2>
+            {s.paragrafos.map((p) => <p style="color:var(--muted);font-size:17px">{p}</p>)}
+          </article>
+        ))
+      }
+
+      <div class="partner-band">
+        <p class="eyebrow">Pronto para agendar?</p>
+        <h2>Veja onde tem <em style="color:#e3c3d3">Laser Day</em></h2>
+        <p>Confira as clínicas participantes do guia e fale direto com a que fica perto de você.</p>
+        <div class="partner-actions">
+          <a class="button button-light" href="/clinicas/">Encontrar clínica</a>
+          {cidades.map((cidade) => (
+            <a class="button button-outline" href={urlCidade(cidade.slug)}>
+              Laser Day em {cidade.nome}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <p style="color:var(--muted);font-size:14px;margin-top:30px">
+        Este guia é informativo e não substitui a avaliação da profissional que vai te atender.
+        Indicação, protocolo, valores, datas e agendamentos são definidos por cada clínica.
+      </p>
+    </div>
+  </section>
+</Base>

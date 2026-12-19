@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import ClinicCard from '../components/ClinicCard.astro';
+import {
+  clinicas,
+  cidades,
+  urlCidade,
+  urlClinica,
+  whatsappClinica,
+  whatsappLink,
+  WHATSAPP_GUIA,
+} from '../data/clinicas';
+
+const dadosBusca = clinicas.map((c) => ({
+  nome: c.nome,
+  cidade: c.cidade,
+  estado: c.estado,
+  bairro: c.bairro,
+  url: urlClinica(c),
+  urlCidade: urlCidade(c.cidadeSlug),
+  whats: whatsappClinica(c),
+}));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Meu Laser Day',
+  url: 'https://meulaserday.com.br/',
+  inLanguage: 'pt-BR',
+  description:
+    'Guia para encontrar clínicas que oferecem Laser Day de depilação a laser, com página completa de cada clínica participante.',
+};
+---
+
+<Base
+  title="Meu Laser Day | Encontre depilação a laser perto de você"
+  description="Guia do Laser Day: encontre clínicas de depilação a laser por cidade e bairro, veja a página completa de cada clínica e fale direto pelo WhatsApp."
+  canonicalPath="/"
+  ogImage="/assets/images/hero-laser-day-handpiece-reference-optimized.jpg"
+  ogImageAlt="Equipamento de depilação a laser em um Laser Day"
+  schema={schema}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Guia do Laser Day · depilação a laser</p>
+        <h1>Encontre um <em>Laser Day</em> perto de você</h1>
+        <p class="lead">
+          O Meu Laser Day reúne clínicas que oferecem depilação a laser em dias programados.
+          Busque pela sua cidade ou bairro, conheça a clínica e fale direto com ela pelo WhatsApp.
+        </p>
+        <form class="search-box" id="busca-home" role="search">
+          <input
+            type="search"
+            id="busca-home-input"
+            placeholder="Sua cidade ou bairro (ex.: Santos, Campo Grande)"
+            aria-label="Buscar clínica por cidade ou bairro"
+            autocomplete="off"
+          />
+          <button class="button button-dark" type="submit">Buscar</button>
+        </form>
+        <div class="search-hints">
+          <span>Cidades no guia:</span>
+          {cidades.map((cidade) => <a class="chip" href={urlCidade(cidade.slug)}>{cidade.nome} – {cidade.estado}</a>)}
+        </div>
+        <div class="search-result" id="busca-home-resultado" aria-live="polite"></div>
+      </div>
+      <div class="guide-panel" aria-label="Como o guia Meu Laser Day funciona">
+        <div class="guide-panel-head">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <div>
+            <strong>Guia do Laser Day</strong>
+            <span>Depilação a laser, cidade por cidade</span>
+          </div>
+        </div>
+        <ol class="guide-panel-steps">
+          <li>
+            <span class="step-number">1</span>
+            <div>
+              <strong>Busque por cidade ou bairro</strong>
+              <p>Veja onde já tem clínica participante do guia.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div>
+              <strong>Abra a página completa da clínica</strong>
+              <p>Endereço, profissional, fotos, dúvidas e contato direto.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div>
+              <strong>Consulte data e agende no WhatsApp</strong>
+              <p>Próximo Laser Day, áreas e valores direto com a clínica.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="guide-panel-cities">
+          <span>Cidades no guia</span>
+          <div class="chip-row" style="margin:0">
+            {cidades.map((cidade) => (
+              <a class="chip" href={urlCidade(cidade.slug)}>
+                Laser Day em {cidade.nome} – {cidade.estado}
+              </a>
+            ))}
+            <a class="chip chip-soft" href="/guia/">Guia: preparo e cuidados</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proximos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Clínicas participantes</p>
+        <h2>Laser Day para <em>conhecer e agendar</em></h2>
+        <p>
+          Cada clínica do guia tem uma página completa, com endereço, informações do atendimento e contato direto.
+          Datas, áreas e valores são confirmados pela própria clínica.
+        </p>
+      </div>
+      <div class="cards-grid">
+        {clinicas.map((clinica) => <ClinicCard clinica={clinica} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Para quem nunca fez</p>
+        <h2>Como funciona o <em>Laser Day</em></h2>
+        <p>
+          No Laser Day, a clínica recebe o equipamento de depilação a laser em uma data programada
+          e atende as clientes agendadas naquele dia.
+        </p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3>Encontre a clínica</h3>
+          <p>Busque pela sua cidade ou bairro e abra a página completa da clínica participante.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3>Consulte data e condições</h3>
+          <p>Fale pelo WhatsApp para saber a próxima data, as áreas atendidas, os valores e as orientações de preparo.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3>Agende e faça a avaliação</h3>
+          <p>A profissional avalia a sua pele e os pelos antes da sessão e orienta o protocolo adequado para você.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guia-rapido">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Guia rápido</p>
+        <h2>Antes de agendar, <em>tire suas dúvidas</em></h2>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>O que é o Laser Day?</h3>
+          <p>É o dia programado em que a clínica realiza sessões de depilação a laser com equipamento locado para aquela data.</p>
+          <a href="/guia/#o-que-e">Entender como funciona →</a>
+        </article>
+        <article class="guide-card">
+          <h3>Como me preparar?</h3>
+          <p>Preparo, cuidados com o sol e o que informar à profissional antes da sessão.</p>
+          <a href="/guia/#preparo">Ver o preparo →</a>
+        </article>
+        <article class="guide-card">
+          <h3>Dói? Quantas sessões?</h3>
+          <p>O que esperar da sensação e por que o número de sessões varia de pessoa para pessoa.</p>
+          <a href="/guia/#sessoes">Ler no guia →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="cidades">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Onde já tem Laser Day</p>
+        <h2>Cidades <em>atendidas</em></h2>
+        <p>O guia está começando e novas clínicas entram conforme os cadastros são confirmados.</p>
+      </div>
+      <div class="city-grid">
+        {
+          cidades.map((cidade) => (
+            <a class="city-card" href={urlCidade(cidade.slug)}>
+              <span class="city-kicker">Laser Day em</span>
+              <strong>
+                {cidade.nome} – {cidade.estado}
+              </strong>
+              <span>Bairros: {cidade.bairros.join(', ')}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="partner-band">
+        <p class="eyebrow">Para clínicas e profissionais</p>
+        <h2>Oferece Laser Day? <em style="color:#e3c3d3">Apareça no guia.</em></h2>
+        <p>
+          Quem aluga o equipamento Ácrus, da HTM, com a Áurea Laser Locação ganha o cadastro no Meu Laser Day
+          e uma página completa da clínica para divulgar o Laser Day, sem custo adicional.
+        </p>
+        <div class="partner-actions">
+          <a class="button button-light" href="/para-clinicas/">Como funciona para clínicas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ dadosBusca, WHATSAPP_GUIA }}>
+    const normalizar = (t) =>
+      t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const form = document.getElementById('busca-home');
+    const input = document.getElementById('busca-home-input');
+    const resultado = document.getElementById('busca-home-resultado');
+
+    form?.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const termo = normalizar(input.value);
+      if (!termo) {
+        resultado.innerHTML =
+          '<div class="result-card"><h3>Digite sua cidade ou bairro</h3><p>Exemplo: Santos ou Campo Grande.</p></div>';
+        input.focus();
+        return;
+      }
+      const encontradas = dadosBusca.filter((c) =>
+        [c.nome, c.cidade, c.bairro, `${c.cidade} ${c.estado}`].some((campo) =>
+          normalizar(campo).includes(termo),
+        ),
+      );
+      if (encontradas.length) {
+        resultado.innerHTML = encontradas
+          .map(
+            (c) => `<div class="result-card">
+              <h3>${c.nome}</h3>
+              <p>Laser Day de depilação a laser no bairro ${c.bairro}, em ${c.cidade} – ${c.estado}. Consulte a próxima data, áreas e valores pelo WhatsApp.</p>
+              <div class="result-actions">
+                <a class="button button-dark" href="${c.url}">Ver página da clínica</a>
+                <a class="button button-whats" href="${c.whats}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </div>`,
+          )
+          .join('');
+      } else {
+        const mensagem = encodeURIComponent(
+          `Olá! Procurei Laser Day de depilação a laser em "${input.value.trim()}" no Meu Laser Day e ainda não encontrei clínica. Podem me avisar quando tiver?`,
+        );
+        resultado.innerHTML = `<div class="result-card">
+          <h3>Ainda não temos clínica em “${input.value.trim()}”</h3>
+          <p>O guia está começando e novas cidades entram conforme as clínicas são cadastradas. Deixe seu interesse pelo WhatsApp: isso ajuda a priorizar a sua cidade.</p>
+          <div class="result-actions">
+            <a class="button button-whats" href="https://wa.me/${WHATSAPP_GUIA}?text=${mensagem}" target="_blank" rel="noopener noreferrer">Quero Laser Day na minha cidade</a>
+            <a class="button button-outline" href="/clinicas/">Ver clínicas do guia</a>
+          </div>
+        </div>`;
+      }
+    });
+  </script>
+</Base>

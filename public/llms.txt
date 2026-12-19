@@ -1,0 +1,22 @@
+# Meu Laser Day
+
+> Guia para encontrar clínicas que oferecem Laser Day de depilação a laser.
+
+O Meu Laser Day ajuda quem procura depilação a laser a encontrar clínicas por cidade e bairro. Cada clínica participante tem uma landing page completa dentro do guia, com endereço, informações do atendimento e contato direto pelo WhatsApp. Datas, áreas, valores e agendamentos são confirmados diretamente com cada clínica.
+
+## Para clínicas
+
+As landing pages são para profissionais que alugam o equipamento Ácrus, da HTM, com a Áurea Laser Locação (https://aurealaserlocacao.com.br/). Quem aluga ganha o cadastro no guia e a página completa da clínica, sem custo adicional.
+
+## Páginas principais
+
+- https://meulaserday.com.br/: guia do Laser Day, com busca por cidade e bairro.
+- https://meulaserday.com.br/clinicas/: clínicas participantes, com busca e filtro.
+- https://meulaserday.com.br/guia/: guia sobre Laser Day e depilação a laser (preparo, sessões, cuidados).
+- https://meulaserday.com.br/laser-day-em-santos/: Laser Day de depilação a laser em Santos, São Paulo.
+- https://meulaserday.com.br/laser-day-em-santos/nathaliadias/: Natália Dias Esteticista, Campo Grande, Santos.
+- https://meulaserday.com.br/para-clinicas/: como clínicas aparecem no guia.
+
+## Observação
+
+Cada clínica é responsável por seus procedimentos, avaliações, preços, condições, orientações e agendamentos. Confirme as informações diretamente com o estabelecimento.

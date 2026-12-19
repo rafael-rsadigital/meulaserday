@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import ClinicCard from '../../components/ClinicCard.astro';
+import { clinicas, urlClinica, whatsappLink, WHATSAPP_GUIA } from '../../data/clinicas';
+
+const exemplo = clinicas[0];
+const whatsAtivar = whatsappLink(
+  WHATSAPP_GUIA,
+  'Olá! Alugo (ou quero alugar) o equipamento com a Áurea Laser Locação e quero ativar o cadastro e a landing page da minha clínica no Meu Laser Day.',
+);
+const whatsCondicoes = whatsappLink(
+  WHATSAPP_GUIA,
+  'Olá! Tenho uma clínica, ofereço Laser Day de depilação a laser e quero conhecer as condições para aparecer no Meu Laser Day.',
+);
+---
+
+<Base
+  title="Para clínicas: Laser Day no guia com landing page | Meu Laser Day"
+  description="Clínicas que alugam o Ácrus da HTM com a Áurea Laser Locação ganham cadastro no guia Meu Laser Day e uma landing page completa para divulgar o Laser Day."
+  canonicalPath="/para-clinicas/"
+  paginaAtual="clinicas"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Início</a> · Para clínicas</p>
+      <p class="eyebrow">Para clínicas e profissionais</p>
+      <h1>Alugou a máquina, <em>ganhou a página</em></h1>
+      <p class="lead">
+        Quem aluga o equipamento <strong>Ácrus, da HTM</strong>, com a{' '}
+        <a href="https://aurealaserlocacao.com.br/" target="_blank" rel="noopener noreferrer">Áurea Laser Locação</a>{' '}
+        ganha o cadastro no guia Meu Laser Day e uma <strong>landing page completa da clínica</strong>
+        para divulgar o Laser Day de depilação a laser, sem custo adicional.
+      </p>
+      <div class="result-actions" style="margin-top:24px">
+        <a class="button button-whats" href={whatsAtivar} target="_blank" rel="noopener noreferrer">
+          Ativar minha página no guia
+        </a>
+        <a class="button button-outline" href={urlClinica(exemplo)}>Ver exemplo real</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">O que está incluído</p>
+        <h2>Não é um cadastro simples. <em>É uma página sua.</em></h2>
+        <p>
+          A página reúne as informações que a cliente procura antes de chamar no WhatsApp,
+          em um link próprio para compartilhar no Instagram, nos Stories e nas conversas.
+        </p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">A</span>
+          <h3>Presença no guia</h3>
+          <p>Sua clínica aparece na busca por cidade e bairro e na página da sua cidade, junto das outras participantes.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">B</span>
+          <h3>Landing page completa</h3>
+          <p>Foto, sobre a profissional, endereço com mapa, dúvidas frequentes e botão de WhatsApp com mensagem que identifica a origem.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">C</span>
+          <h3>Contato direto com você</h3>
+          <p>A cliente fala direto no WhatsApp da sua clínica. Datas, áreas, valores e agendamento continuam sendo seus.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Exemplo real no guia</p>
+        <h2>Veja como fica a página de uma clínica participante</h2>
+        <p style="color:var(--muted)">
+          A página da {exemplo.nome}, no bairro {exemplo.bairro} em {exemplo.cidade}, já está no guia.
+          Abra para ver a estrutura que a sua clínica recebe: apresentação, localização, dúvidas frequentes
+          e contato direto.
+        </p>
+        <a class="button button-dark" href={urlClinica(exemplo)}>Abrir a página de exemplo</a>
+      </div>
+      <ClinicCard clinica={exemplo} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Como ativa</p>
+        <h2>Em três passos, <em>sem você montar nada</em></h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3>Alugue o Ácrus</h3>
+          <p>Agende a locação do equipamento com a Áurea Laser Locação para a data do seu Laser Day.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3>Envie os dados da clínica</h3>
+          <p>Nome, endereço, WhatsApp, Instagram, foto e informações do atendimento. A página é montada para você.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3>Divulgue seu link</h3>
+          <p>Compartilhe a página no Instagram e no WhatsApp e receba as clientes direto no seu número.</p>
+        </article>
+      </div>
+
+      <div class="partner-band" style="margin-top:48px">
+        <p class="eyebrow">Ainda não aluga com a Áurea?</p>
+        <h2>Conheça a locação e o guia</h2>
+        <p>
+          Fale com a Áurea Laser Locação para conhecer as condições de locação do Ácrus
+          e de divulgação da sua clínica no Meu Laser Day.
+        </p>
+        <div class="partner-actions">
+          <a class="button button-light" href="https://aurealaserlocacao.com.br/" target="_blank" rel="noopener noreferrer">
+            aurealaserlocacao.com.br
+          </a>
+          <a class="button button-whats" href={whatsCondicoes} target="_blank" rel="noopener noreferrer">
+            Falar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

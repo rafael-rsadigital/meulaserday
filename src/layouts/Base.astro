@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  schema?: unknown;
+  paginaAtual?: 'encontrar' | 'guia' | 'clinicas';
+}
+
+const { title, description, canonicalPath, ogImage, ogImageAlt, schema, paginaAtual } = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site).href;
+const ano = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#3c2336" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Meu Laser Day" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).href} />}
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    {ogImage && <meta name="twitter:card" content="summary_large_image" />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Meu Laser Day - início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>meu<span class="brand-accent">laser</span>day</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="/clinicas/" aria-current={paginaAtual === 'encontrar' ? 'page' : undefined}>Encontrar clínica</a>
+        <a href="/guia/" aria-current={paginaAtual === 'guia' ? 'page' : undefined}>Guia</a>
+        <a class="nav-cta" href="/para-clinicas/" aria-current={paginaAtual === 'clinicas' ? 'page' : undefined}>Para clínicas</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand brand-footer" href="/">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>meu<span class="brand-accent">laser</span>day</span>
+        </a>
+        <nav class="footer-nav" aria-label="Links do rodapé">
+          <a href="/clinicas/">Encontrar clínica</a>
+          <a href="/guia/">Guia do Laser Day</a>
+          <a href="/para-clinicas/">Para clínicas</a>
+        </nav>
+        <p class="footer-note">
+          O Meu Laser Day é um guia de clínicas que oferecem Laser Day de depilação a laser, iniciativa da{' '}
+          <a href="https://aurealaserlocacao.com.br/" target="_blank" rel="noopener noreferrer">Áurea Laser Locação</a>.
+          Avaliação, preços, datas e agendamentos são confirmados diretamente com cada clínica.
+        </p>
+        <p class="footer-copy">© {ano} Meu Laser Day. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.main-nav');
+      toggle?.addEventListener('click', () => {
+        const aberto = nav?.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(Boolean(aberto)));
+        toggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+      });
+      nav?.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => {
+          nav.classList.remove('open');
+          toggle?.setAttribute('aria-expanded', 'false');
+        }),
+      );
+    </script>
+  </body>
+</html>

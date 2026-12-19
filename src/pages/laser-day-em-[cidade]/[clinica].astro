@@ -1,0 +1,443 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  clinicas,
+  urlCidade,
+  urlClinica,
+  whatsappClinica,
+  type Clinica,
+} from '../../data/clinicas';
+
+export function getStaticPaths() {
+  return clinicas.map((clinica) => ({
+    params: { cidade: clinica.cidadeSlug, clinica: clinica.slug },
+    props: { clinica },
+  }));
+}
+
+interface Props {
+  clinica: Clinica;
+}
+const { clinica: c } = Astro.props;
+const whats = whatsappClinica(c);
+const urlPagina = new URL(urlClinica(c), Astro.site).href;
+const mapsBusca = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${c.endereco}, ${c.bairro}, ${c.cidade} ${c.estado}`,
+)}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['HealthAndBeautyBusiness', 'LocalBusiness'],
+      '@id': `${urlPagina}#business`,
+      name: c.nome,
+      url: urlPagina,
+      image: [c.fotoDestaque.src, c.foto, ...c.galeria.map((g) => g.src)].map(
+        (src) => new URL(src, Astro.site).href,
+      ),
+      description: `Laser Day de depilação a laser em ${c.cidade} com ${c.nome}, no bairro ${c.bairro}, com equipamento ${c.equipamento} e avaliação individual da pele.`,
+      telephone: `+${c.whatsapp}`,
+      sameAs: [c.instagramUrl],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: c.endereco,
+        addressLocality: c.cidade,
+        addressRegion: c.estado,
+        postalCode: c.cep,
+        addressCountry: 'BR',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: c.geo.latitude, longitude: c.geo.longitude },
+      areaServed: [
+        { '@type': 'City', name: c.cidade },
+        { '@type': 'Place', name: `${c.bairro}, ${c.cidade} - ${c.estado}` },
+      ],
+      knowsAbout: ['Depilação a laser', 'Laser Day', ...c.servicos],
+      founder: { '@type': 'Person', name: c.profissional, description: c.formacao },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `Serviços de ${c.nome} em ${c.cidade}`,
+        itemListElement: c.servicos.map((servico) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: servico,
+            serviceType: servico,
+            areaServed: `${c.cidade}, ${c.estado}`,
+            provider: { '@id': `${urlPagina}#business` },
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${urlPagina}#webpage`,
+      url: urlPagina,
+      name: `Depilação a laser em ${c.cidade} | ${c.profissional}`,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@type': 'WebSite', name: 'Meu Laser Day', url: 'https://meulaserday.com.br/' },
+      about: { '@id': `${urlPagina}#business` },
+      primaryImageOfPage: new URL(c.fotoDestaque.src, Astro.site).href,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: c.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.pergunta,
+        acceptedAnswer: { '@type': 'Answer', text: f.resposta },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://meulaserday.com.br/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: `Laser Day em ${c.cidade}`,
+          item: new URL(urlCidade(c.cidadeSlug), Astro.site).href,
+        },
+        { '@type': 'ListItem', position: 3, name: c.nome, item: urlPagina },
+      ],
+    },
+  ],
+};
+---
+
+<Base
+  title={`Depilação a Laser em ${c.cidade} (${c.bairro}) | ${c.profissional}`}
+  description={`Laser Day de depilação a laser em ${c.cidade}, no bairro ${c.bairro}, com ${c.nome} e equipamento ${c.equipamento}. Consulte a próxima data, áreas e valores pelo WhatsApp.`}
+  canonicalPath={urlClinica(c)}
+  ogImage={c.fotoDestaque.src}
+  ogImageAlt={c.fotoDestaque.alt}
+  schema={schema}
+  paginaAtual="encontrar"
+>
+  <section class="landing-hero">
+    <div class="wrap">
+      <p class="breadcrumb">
+        <a href="/">Início</a> · <a href="/clinicas/">Encontrar clínica</a> ·
+        <a href={urlCidade(c.cidadeSlug)}>Laser Day em {c.cidade}</a> · {c.nome}
+      </p>
+      <div class="landing-grid">
+        <div>
+          <p class="eyebrow">Laser Day · {c.bairro}, {c.cidade} – {c.estado}</p>
+          <h1>Depilação a laser em <em>{c.cidade}</em> com {c.profissional}</h1>
+          <p class="lead">
+            O Laser Day da {c.nome} acontece no bairro {c.bairro}, em {c.cidade}, com o equipamento{' '}
+            {c.equipamento} e avaliação individual da pele antes da sessão.
+            {c.proximaData
+              ? ` Próxima data: ${c.proximaData}.`
+              : ' Consulte a próxima data, as áreas atendidas e os valores pelo WhatsApp.'}
+          </p>
+          <div class="result-actions">
+            <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
+              Consultar pelo WhatsApp
+            </a>
+            <a class="button button-outline" href="#localizacao">Ver localização</a>
+          </div>
+
+          <div class="info-panel">
+            <dl>
+              <div>
+                <dt>Clínica</dt>
+                <dd>{c.nome}</dd>
+              </div>
+              <div>
+                <dt>Endereço</dt>
+                <dd>{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</dd>
+              </div>
+              <div>
+                <dt>Próximo Laser Day</dt>
+                <dd>{c.proximaData ?? 'Consultar próxima data pelo WhatsApp'}</dd>
+              </div>
+              <div>
+                <dt>Áreas e valores</dt>
+                <dd>
+                  {c.areas ? c.areas.join(', ') : 'Consultar áreas e valores pelo WhatsApp'}
+                  {c.valores ? ` · ${c.valores}` : ''}
+                </dd>
+              </div>
+              <div>
+                <dt>Contato</dt>
+                <dd>
+                  <a href={`tel:+${c.whatsapp}`}>{c.whatsappExibicao}</a> ·
+                  <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer"> {c.instagram}</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <figure class="hero-photo">
+          <img
+            src={c.fotoDestaque.src}
+            alt={c.fotoDestaque.alt}
+            width={c.fotoDestaque.largura}
+            height={c.fotoDestaque.altura}
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption>{c.fotoDestaque.legenda}</figcaption>
+        </figure>
+      </div>
+
+      <div class="trust-bar" aria-label="Informações da clínica">
+        <div class="trust-item">
+          <strong>Formação</strong>
+          <span>{c.formacao}</span>
+        </div>
+        <div class="trust-item">
+          <strong>Onde fica</strong>
+          <span>{c.bairro}, {c.cidade} – {c.estado}</span>
+        </div>
+        <div class="trust-item">
+          <strong>Equipamento</strong>
+          <span>{c.equipamento}, no Laser Day</span>
+        </div>
+        <div class="trust-item">
+          <strong>Avaliação individual</strong>
+          <span>Pele, pelos e área avaliados antes da sessão</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona" style="scroll-margin-top:90px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Depilação a laser em {c.cidade}</p>
+        <h2>Como funciona o <em>Laser Day</em></h2>
+        <p>
+          No Laser Day, o equipamento de depilação a laser fica na clínica em uma data programada e
+          atende as clientes agendadas naquele dia. É um tratamento progressivo para reduzir o
+          crescimento dos pelos, com protocolo definido após a avaliação da sua pele.
+        </p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3>Consulte data, áreas e valores</h3>
+          <p>Chame no WhatsApp, informe que veio pelo Meu Laser Day e confirme a próxima data do Laser Day em {c.cidade}.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3>Faça a avaliação da pele</h3>
+          <p>A {c.profissional} avalia pele, pelos e a área escolhida para orientar preparo, parâmetros e cuidados.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3>Agende e siga as orientações</h3>
+          <p>Combine o horário, siga o preparo indicado e tire as dúvidas sobre intervalo entre sessões e cuidados depois.</p>
+        </article>
+      </div>
+      <div class="result-actions" style="margin-top:28px">
+        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Falar com a clínica</a>
+        <a class="button button-outline" href="/guia/#preparo">Ver o preparo no guia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="tecnologia" style="scroll-margin-top:90px">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Tecnologia do Laser Day</p>
+        <h2>Equipamento <em>{c.equipamento}</em></h2>
+        <p style="color:var(--muted);font-size:17px">
+          O Laser Day da {c.nome} usa o equipamento {c.equipamento}. Como a própria clínica divulga,
+          o tratamento é ajustado às características de cada pele, incluindo a possibilidade de atender
+          peles negras e fototipos mais altos quando a avaliação indica.
+        </p>
+        <p style="color:var(--muted);font-size:17px">
+          Sensação, número de sessões e resultado variam de pessoa para pessoa, conforme área, pele e
+          pelos. Por isso a avaliação antes da primeira sessão faz parte do atendimento, e nenhuma
+          promessa substitui essa conversa.
+        </p>
+        <a href="/guia/#sessoes" style="font-weight:700;text-decoration:none">
+          Entenda sessões e sensação no guia →
+        </a>
+      </div>
+      <figure class="gallery-item">
+        <img
+          src="/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg"
+          alt="Equipamento de depilação a laser Ácrus da HTM usado no Laser Day em Santos"
+          width="640"
+          height="432"
+          loading="lazy"
+          style="height:340px"
+        />
+        <figcaption>
+          O {c.equipamento} em um Laser Day da clínica.
+          <a href="https://www.instagram.com/reel/De2eUwNB83A/" target="_blank" rel="noopener noreferrer">
+            Ver o registro no Instagram
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="galeria" style="scroll-margin-top:90px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Direto do Instagram da clínica</p>
+        <h2>Conheça o trabalho da <em>{c.profissional}</em></h2>
+        <p>
+          Fotos publicadas pela própria clínica em {c.instagram}. Toque em uma imagem para ver o post
+          completo no Instagram.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        {
+          c.galeria.map((midia) => (
+            <figure class="gallery-item">
+              {midia.instagramUrl ? (
+                <a href={midia.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
+                </a>
+              ) : (
+                <img src={midia.src} alt={midia.alt} width={midia.largura} height={midia.altura} loading="lazy" />
+              )}
+              <figcaption>{midia.legenda}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      {
+        c.videos.map((video) => (
+          <div class="video-card" style="margin-top:34px">
+            <a class="video-thumb" href={video.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Assistir: ${video.titulo} (abre o Instagram)`}>
+              <img
+                src={video.poster}
+                alt={video.posterAlt}
+                width={video.posterLargura}
+                height={video.posterAltura}
+                loading="lazy"
+              />
+              <span class="video-play"><span>▶ Assistir no Instagram</span></span>
+            </a>
+            <div>
+              <p class="eyebrow" style="color:#e3c3d3">Vídeo do Laser Day</p>
+              <h3>{video.titulo}</h3>
+              <p>{video.descricao}</p>
+              <div class="result-actions">
+                <a class="button button-light" href={video.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  Ver o reel
+                </a>
+                <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
+                  Consultar próxima data
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-alt" id="sobre" style="scroll-margin-top:90px">
+    <div class="wrap two-col">
+      <figure class="sobre-foto">
+        <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
+        <figcaption><strong>{c.nome}</strong> · {c.bairro}, {c.cidade} – {c.estado}</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Sobre a profissional</p>
+        <h2>Atendimento em <em>{c.cidade}</em></h2>
+        {c.sobre.map((p) => <p style="color:var(--muted);font-size:17px">{p}</p>)}
+        <h3 style="margin-top:26px">Outros atendimentos da clínica</h3>
+        <p style="color:var(--muted)">
+          Além do Laser Day de depilação a laser, a clínica divulga estes atendimentos no perfil dela.
+          Consulte condições e disponibilidade pelo WhatsApp.
+        </p>
+        <div class="service-chips">
+          {c.servicos.map((servico) => <span class="chip">{servico}</span>)}
+        </div>
+        <p style="margin-top:24px">
+          <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
+            Conheça o trabalho no Instagram {c.instagram} →
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="localizacao" style="scroll-margin-top:90px">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Localização</p>
+        <h2>{c.bairro}, <em>{c.cidade} – {c.estado}</em></h2>
+        <p style="color:var(--muted)">{c.endereco} – {c.bairro}, {c.cidade} – {c.estado}, {c.cep}</p>
+        <p style="color:var(--muted)">
+          A clínica fica no bairro {c.bairro}, em {c.cidade}. Confirme o horário do seu atendimento
+          pelo WhatsApp antes de ir, porque o Laser Day acontece em datas programadas.
+        </p>
+        <a href={mapsBusca} target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">
+          Abrir no Google Maps →
+        </a>
+        <p style="color:var(--muted);margin-top:26px">
+          <a href={urlCidade(c.cidadeSlug)}>← Voltar para o Laser Day em {c.cidade}</a><br />
+          <a href="/clinicas/">Ver outras clínicas do guia</a> · <a href="/guia/">Ler o guia do Laser Day</a>
+        </p>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src={c.mapaEmbedUrl}
+          title={`Mapa de ${c.nome} em ${c.cidade}`}
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="duvidas" style="scroll-margin-top:90px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Dúvidas frequentes</p>
+        <h2>Antes de <em>agendar</em></h2>
+        <p>Respostas diretas sobre o Laser Day de depilação a laser em {c.cidade} com a {c.nome}.</p>
+      </div>
+      <div class="faq-list">
+        {
+          c.faq.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.pergunta}</summary>
+              <p>{f.resposta}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-top:28px;max-width:820px">
+        Informações de atendimento, valores e agendamentos são confirmadas diretamente com a clínica.
+        O Meu Laser Day é o guia que apresenta a clínica; a avaliação e o procedimento são responsabilidade dela.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="final-cta">
+        <p class="eyebrow" style="color:#e3c3d3">Laser Day em {c.cidade}</p>
+        <h2>Quer saber a próxima data?</h2>
+        <p>
+          Chame a {c.nome} no WhatsApp, informe que veio pelo Meu Laser Day e consulte a próxima data,
+          as áreas atendidas e os valores do Laser Day no bairro {c.bairro}, em {c.cidade}.
+        </p>
+        <div class="result-actions">
+          <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
+            Consultar pelo WhatsApp
+          </a>
+          <a class="button button-light" href={urlCidade(c.cidadeSlug)}>Laser Day em {c.cidade}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="button button-whats cta-fixo-mobile" href={whats} target="_blank" rel="noopener noreferrer">
+    Consultar Laser Day no WhatsApp
+  </a>
+  <script>
+    document.body.classList.add('com-cta-fixo');
+  </script>
+</Base>
