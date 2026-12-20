@@ -146,9 +146,6 @@ const schema = {
                 </div>
                 <div class="cidade-guia-corpo">
                   <div class="cidade-guia-cabeca">
-                    <p class="cidade-guia-categoria">
-                      Depilação a laser · Tecnologia {c.tecnologia}
-                    </p>
                     <h3>
                       <a href={urlClinica(c)}>{c.nome}</a>
                     </h3>
@@ -159,7 +156,7 @@ const schema = {
                       <span class="cidade-guia-status">
                         {c.proximaDataISO
                           ? `Laser Day em ${dataCompleta(c.proximaDataISO)}`
-                          : 'Semanal'}
+                          : 'Laser Day Semanal'}
                       </span>
                       {c.avaliacoes && (
                         <span
@@ -172,7 +169,9 @@ const schema = {
                       )}
                     </div>
                   </div>
-                  <p class="cidade-guia-descricao">{c.resumoCard ?? c.subtitulo}</p>
+                  <p class="cidade-guia-descricao">
+                    {c.resumoCard ?? c.subtitulo} Tecnologia {c.tecnologia}.
+                  </p>
                   <div class="cidade-guia-acoes">
                     <a
                       class="button button-outline cidade-guia-conheca"
