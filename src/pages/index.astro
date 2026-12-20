@@ -256,29 +256,13 @@ const schema = {
           Condições de participação pelo WhatsApp.
         </p>
         <div class="partner-actions">
-          <a class="button button-light" href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
+          <a class="button button-light" href="/para-clinicas/">Cadastrar meu Laser Day no Guia</a>
         </div>
       </div>
     </div>
   </section>
 
   <script define:vars={{ dadosBusca, WHATSAPP_GUIA }}>
-    // Foto da hero fixa: vai sumindo conforme a dobra seguinte sobe por cima.
-    const fundoHero = document.querySelector('.hero-fundo');
-    const heroEl = document.querySelector('.hero');
-    if (fundoHero && heroEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let ticking = false;
-      const atualizarFade = () => {
-        ticking = false;
-        const altura = heroEl.offsetHeight || window.innerHeight;
-        const progresso = Math.min(Math.max(window.scrollY / altura, 0), 1);
-        fundoHero.style.opacity = String(1 - progresso);
-      };
-      window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(atualizarFade); }
-      }, { passive: true });
-      atualizarFade();
-    }
     const normalizar = (t) =>
       t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     const form = document.getElementById('busca-home');
