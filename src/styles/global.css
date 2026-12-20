@@ -3229,3 +3229,27 @@ body.chrome-guia section.page-hero--clinicas {
   .op-contato-item { transition-duration: 1ms; }
 }
 .onepage .op-contatos .eyebrow.lp-eyebrow-claro { color: color-mix(in srgb, var(--lp-sec) 45%, white); }
+
+/* Onepage enxuta 20/12: info pratica, servicos em topicos, Laser Day unico */
+.onepage .op-info { margin: 26px 0 0; border-top: 1px solid color-mix(in srgb, var(--lp-sec) 45%, transparent); }
+.onepage .op-info > div { display: grid; grid-template-columns: 190px 1fr; gap: 18px; padding: 13px 2px; border-bottom: 1px solid color-mix(in srgb, var(--lp-sec) 32%, transparent); }
+.onepage .op-info dt { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--lp); padding-top: 3px; }
+.onepage .op-info dd { margin: 0; line-height: 1.55; }
+.onepage .op-servicos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); column-gap: clamp(28px, 4vw, 56px); border-top: 1px solid color-mix(in srgb, var(--lp-sec) 45%, transparent); }
+.onepage .op-servicos a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 2px; color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--lp-sec) 32%, transparent); font-family: "Fraunces", Georgia, serif; font-size: 19px; font-weight: 500; transition: padding-left var(--dur-ui) ease, color var(--dur-ui) ease; }
+.onepage .op-servicos a:hover { padding-left: 10px; color: var(--lp); }
+.onepage .op-servicos a:focus-visible { outline: 3px solid var(--lp-sec); outline-offset: -3px; }
+.onepage .op-laser-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
+.onepage .op-laser h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 22px; margin: 26px 0 8px; color: var(--lp-escura); }
+.onepage .op-laser h3:first-child { margin-top: 0; }
+.onepage .op-passos-simples { margin: 16px 0 0; padding-left: 20px; line-height: 1.9; font-weight: 600; }
+/* Diferenciacao discreta por clinica, alem da paleta */
+.onepage.op-graziellediniz .op-laser { background: linear-gradient(160deg, var(--lp-fundo-alt), #fffdf9 70%); }
+.onepage.op-nataliadias .op-servicos a { border-bottom-style: dashed; }
+.onepage.op-joannaestetica .op-info > div { grid-template-columns: 150px 1fr; }
+@media (max-width: 760px) {
+  .onepage .op-laser-grid { grid-template-columns: 1fr; gap: 8px; }
+  .onepage .op-laser h3 { margin-top: 22px; }
+  .onepage .op-info > div, .onepage.op-joannaestetica .op-info > div { grid-template-columns: 1fr; gap: 3px; }
+  .onepage .lp-section { padding-block: 44px; }
+}

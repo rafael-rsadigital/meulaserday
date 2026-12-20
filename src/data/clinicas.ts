@@ -307,7 +307,7 @@ export const clinicas: Clinica[] = [
     ],
     sobre: [
       'Natalia Dias é esteticista. Sua clínica, a Natalia Dias Estética e Saúde, fica localizada no bairro Campo Grande, em Santos. Os atendimentos incluem depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
-      'Na depilação a laser, a clínica utiliza o Ácrus, da HTM, equipamento moderno e seguro para todos os fototipos de pele. A tecnologia Triple Wave combina três comprimentos de onda: Alexandrite (755 nm), Diodo (810 nm) e Nd:YAG (1064 nm). Antes da sessão, a avaliação da pele é necessária para determinar os parâmetros adequados para cada área e tipo de pele.',
+      'Formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. O atendimento é com horário agendado.',
     ],
     proximaData: 'sexta-feira, 15 de janeiro de 2027',
     proximaDataISO: '2027-01-15',
@@ -381,7 +381,7 @@ export const clinicas: Clinica[] = [
     visualOnepage: true,
     tema: { primaria: '#17624a', primariaEscura: '#0d3d2e', secundaria: '#b8862b', fundo: '#eef6f1', fundoAlt: '#dcefe3' },
     subtitulo:
-      'Clínica de estética na Enseada, Guarujá, com Laser Day toda semana: depilação a laser, drenagem linfática, limpeza de pele e terapias faciais, com avaliação sem custo e atendimento direto comigo.',
+      'Clínica de estética na Enseada, Guarujá: depilação a laser, drenagem linfática, limpeza de pele e terapias faciais, com avaliação sem custo e atendimento direto com Grazielle Diniz.',
     diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 57 avaliações'],
     sobreTitulo: 'Mais de 8 anos cuidando de pele na Enseada',
     sessaoIntro:
@@ -659,7 +659,7 @@ export const clinicas: Clinica[] = [
     ],
     sobre: [
       'A Joanna Estética & Saúde é uma clínica de estética no bairro Jardim Helena Maria, no Guarujá. Os atendimentos incluem depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, com horário agendado.',
-      'Na depilação a laser, a avaliação da pele é necessária antes da sessão para determinar os parâmetros adequados para cada área e tipo de pele.',
+      'Esteticista, com Fisioterapia em formação. O atendimento é com horário agendado.',
     ],
     proximaData: 'quarta-feira, 30 de dezembro de 2026',
     proximaDataISO: '2026-12-30',
