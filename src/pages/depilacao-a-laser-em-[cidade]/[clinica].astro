@@ -582,10 +582,6 @@ const schema = {
                 ? 'O Laser Day é um dia dedicado aos atendimentos de depilação a laser. Aqui ele é semanal, com data e horário agendados previamente.'
                 : `O Laser Day é um dia dedicado aos atendimentos de depilação a laser, em data divulgada previamente. Geralmente acontece uma vez por mês${c.proximaData ? `. Próxima data: ${c.proximaData}` : ''}.`}
             </p>
-            <p class="lp-texto">O atendimento é com horário agendado. Antes da sessão, a pele e a área são avaliadas para definir os parâmetros do aparelho.</p>
-            <ol class="op-passos-simples">
-              {c.sessaoPassos.map((passo) => <li>{passo.titulo}</li>)}
-            </ol>
           </div>
           <div>
             <h3>A máquina</h3>
@@ -597,8 +593,14 @@ const schema = {
             <p class="lp-texto">A ponteira é resfriada e os parâmetros podem ser ajustados conforme o fototipo, a área tratada e as características da pele. Com a avaliação e os ajustes corretos, a tecnologia é segura para todos os fototipos de pele.</p>
             <h3>Como funciona e resultados esperados</h3>
             <p class="lp-texto">O laser age na raiz do pelo, enfraquecendo sua estrutura para que ele pare de crescer na área tratada. Os primeiros resultados podem ser percebidos cerca de 15 dias depois da primeira sessão, quando os pelos começam a cair.</p>
-            <p class="lp-texto">Como os pelos têm ciclos de crescimento diferentes, as sessões precisam ser regulares para atingir os fios nas fases adequadas. A quantidade varia conforme o fototipo, a área e o organismo de cada pessoa, podendo ficar abaixo ou acima de 10 sessões.</p>
-            <p class="lp-texto">Depois do tratamento, sessões de manutenção com intervalos mais espaçados podem ser necessárias para tratar novos pelos que surgirem por fatores hormonais, uso de determinados medicamentos, entre outros. O resultado varia de pessoa para pessoa, sem promessa de eliminação definitiva.</p>
+            <p class="lp-texto">Como os pelos têm ciclos de crescimento diferentes, as sessões precisam ser regulares para atingir os fios nas fases adequadas. O tempo de tratamento varia conforme o fototipo, a área e o organismo de cada pessoa, podendo ser necessárias menos ou mais de 10 sessões para atingir o resultado esperado.</p>
+            <p class="lp-texto">Depois do tratamento, sessões de manutenção com intervalos mais espaçados podem ser necessárias para tratar novos pelos que surgirem por fatores hormonais, uso de determinados medicamentos, entre outros.</p>
+            <h3>Lâmina, cera ou laser</h3>
+            <ul class="lp-metodos">
+              <li><strong>Lâmina:</strong> corta o pelo na superfície. Irrita a pele, dá coceira e foliculite, e o pelo cresce rápido: precisa fazer praticamente todo dia.</li>
+              <li><strong>Cera:</strong> arranca o pelo, mas pode ser dolorida. É preciso deixar os pelos crescerem para a cera conseguir puxar, então você passa dias com pelos antes de cada sessão. E é todo mês, sem fim.</li>
+              <li><strong>Laser:</strong> age na raiz do pelo, com sessões espaçadas e resultado que se mantém com manutenção pontual.</li>
+            </ul>
             {c.areas && <p class="lp-texto">Áreas atendidas: {c.areas.join(', ').toLowerCase()}.</p>}
           </div>
         </div>

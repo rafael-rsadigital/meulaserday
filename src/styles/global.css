@@ -3243,6 +3243,9 @@ body.chrome-guia section.page-hero--clinicas {
 .onepage .op-laser h3 { font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 22px; margin: 26px 0 8px; color: var(--lp-escura); }
 .onepage .op-laser h3:first-child { margin-top: 0; }
 .onepage .op-passos-simples { margin: 16px 0 0; padding-left: 20px; line-height: 1.9; font-weight: 600; }
+.onepage .lp-metodos { margin: 0 0 14px; padding: 0; list-style: none; }
+.onepage .lp-metodos li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--lp-cor, #033026) 18%, transparent); line-height: 1.55; }
+.onepage .lp-metodos li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--lp-cor, #033026) 18%, transparent); }
 /* Diferenciacao discreta por clinica, alem da paleta */
 .onepage.op-graziellediniz .op-laser { background: linear-gradient(160deg, var(--lp-fundo-alt), #fffdf9 70%); }
 .onepage.op-nataliadias .op-servicos a { border-bottom-style: dashed; }
