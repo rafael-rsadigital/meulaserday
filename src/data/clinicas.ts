@@ -306,7 +306,7 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'A Natalia Dias Estética e Saúde é uma clínica de estética no bairro Campo Grande, em Santos. Os atendimentos incluem depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
+      'Natalia Dias é esteticista. Sua clínica, a Natalia Dias Estética e Saúde, fica localizada no bairro Campo Grande, em Santos. Os atendimentos incluem depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
       'Na depilação a laser, a clínica utiliza o Ácrus, da HTM, equipamento moderno e seguro para todos os fototipos de pele. A tecnologia Triple Wave combina três comprimentos de onda: Alexandrite (755 nm), Diodo (810 nm) e Nd:YAG (1064 nm). Antes da sessão, a avaliação da pele é necessária para determinar os parâmetros adequados para cada área e tipo de pele.',
     ],
     proximaData: 'sexta-feira, 15 de janeiro de 2027',
