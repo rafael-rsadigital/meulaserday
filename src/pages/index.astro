@@ -272,7 +272,7 @@ const schema = {
         ticking = false;
         const altura = heroEl.offsetHeight || window.innerHeight;
         const progresso = Math.min(Math.max(window.scrollY / altura, 0), 1);
-        fundoHero.style.opacity = String(1 - progresso * 0.85);
+        fundoHero.style.opacity = String(1 - progresso);
       };
       window.addEventListener('scroll', () => {
         if (!ticking) { ticking = true; requestAnimationFrame(atualizarFade); }

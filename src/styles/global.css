@@ -1860,17 +1860,16 @@ html:has(.onepage) { scroll-padding-top: 16px; }
   .main-nav a { line-height: 1.35; }
 }
 
-/* Hero da home: foto fixa atrás, dobra seguinte sobe por cima.
-   A foto não rola junto; o conteúdo da hero rola e a seção seguinte,
-   opaca, cobre a imagem. O fade da foto é feito no script da home. */
+/* Hero da home: só a foto de fundo é fixa; o conteúdo rola normalmente.
+   A foto fica parada atrás, a dobra seguinte, opaca, sobe por cima e a
+   imagem vai sumindo (fade no script da home). */
 .hero {
-  position: sticky;
-  top: var(--header-h);
+  position: relative;
   z-index: 0;
-  overflow: hidden;
+  background: transparent;
 }
 .hero-fundo {
-  position: absolute; inset: 0; z-index: 0;
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
     linear-gradient(94deg, rgba(10,14,13,.90) 0%, rgba(10,14,13,.74) 38%, rgba(10,14,13,.30) 62%, rgba(10,14,13,.06) 100%),
     url("/assets/images/hero-meulaserday-maquinas.jpg") right center / cover no-repeat;
@@ -1887,8 +1886,7 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero { position: relative; top: auto; }
-  .hero-fundo { will-change: auto; }
+  .hero-fundo { position: absolute; will-change: auto; }
 }
 
 /* Tipos de laser na home, no lugar dos cards 1-2-3 */
