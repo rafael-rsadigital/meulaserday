@@ -967,13 +967,13 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); }
 .lp-coluna-texto > div { max-width: 760px; }
 .lp-gallery-item img { display: block; }
 
-/* ===== Backgrounds: home com ponteira do Ácrus, LP com seda tingida ===== */
-/* Home: hero escuro premium sobre a ponteira, texto claro à esquerda */
+/* ===== Backgrounds: home com máquinas de laser, LP com seda tingida ===== */
+/* Home: hero escuro premium sobre as máquinas à direita, texto claro à esquerda */
 .hero {
   color: #fdf6ec;
   background:
-    linear-gradient(94deg, rgba(22,9,20,.92) 0%, rgba(34,15,32,.80) 42%, rgba(46,24,48,.42) 68%, rgba(46,24,48,.16) 100%),
-    url("/assets/images/hero-laser-day-handpiece-reference-optimized.jpg") right center / cover no-repeat;
+    linear-gradient(94deg, rgba(10,14,13,.90) 0%, rgba(10,14,13,.74) 38%, rgba(10,14,13,.30) 62%, rgba(10,14,13,.06) 100%),
+    url("/assets/images/hero-meulaserday-maquinas.jpg") right center / cover no-repeat;
 }
 .hero::before {
   background: linear-gradient(180deg, rgba(22,9,20,.30), transparent 24%, transparent 72%, rgba(22,9,20,.45));
@@ -1016,8 +1016,8 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); }
 @media (max-width: 900px) {
   .hero {
     background:
-      linear-gradient(180deg, rgba(22,9,20,.90) 0%, rgba(34,15,32,.82) 52%, rgba(34,15,32,.88) 100%),
-      url("/assets/images/hero-laser-day-handpiece-reference-optimized.jpg") 76% center / cover no-repeat;
+      linear-gradient(180deg, rgba(10,14,13,.90) 0%, rgba(10,14,13,.72) 42%, rgba(10,14,13,.44) 72%, rgba(10,14,13,.68) 100%),
+      url("/assets/images/hero-meulaserday-maquinas.jpg") 66% center / cover no-repeat;
   }
 }
 
