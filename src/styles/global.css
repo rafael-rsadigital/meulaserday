@@ -2783,3 +2783,116 @@ body.chrome-guia section.page-hero--clinicas {
 .op-desenvolvido a { color: #fff; text-decoration: none; }
 .op-desenvolvido a span:first-child { color: #ffd97a; }
 .op-desenvolvido a:hover { color: #fff; text-decoration: none; }
+
+
+/* ===== Direção editorial 20/12: guia com cara de site =====
+   Menos caixa, filete dourado fino, serifada nos títulos, foto grande
+   e pouca, assimetria de propósito, um acento por tela.
+   Escopo só do chrome-guia: clínicas mantêm identidade própria. */
+.chrome-guia {
+  --editorial: "Fraunces", Georgia, "Times New Roman", serif;
+  --filete: rgba(169, 124, 36, .45);
+  --filete-suave: rgba(3, 48, 38, .14);
+}
+/* Tipografia em duas vozes */
+.chrome-guia h1, .chrome-guia h2, .chrome-guia h3 {
+  font-family: var(--editorial); font-weight: 500;
+  letter-spacing: -0.01em; line-height: 1.08; text-wrap: balance;
+}
+.chrome-guia h1 { font-size: clamp(40px, 5.4vw, 68px); }
+.chrome-guia h2 { font-size: clamp(30px, 3.6vw, 44px); }
+.chrome-guia h3 { font-size: clamp(20px, 2.2vw, 26px); }
+.chrome-guia h1 em, .chrome-guia h2 em { font-family: var(--editorial); font-style: italic; font-weight: 400; }
+.chrome-guia .eyebrow {
+  font-size: 11px; letter-spacing: .22em; font-weight: 700; color: #8a5f14;
+}
+.chrome-guia .eyebrow::before { width: 36px; background: var(--filete); }
+.chrome-guia .lead { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.65; max-width: 600px; }
+.chrome-guia p { text-wrap: pretty; }
+/* Ritmo: respiro generoso, título à esquerda com filete fino */
+.chrome-guia .section { padding: clamp(64px, 9vw, 104px) 0; }
+.chrome-guia .section-head {
+  max-width: 680px; margin-bottom: clamp(36px, 5vw, 56px);
+  border-top: 1px solid var(--filete); padding-top: 22px;
+}
+.chrome-guia .section-head p { font-size: 16.5px; line-height: 1.7; max-width: 580px; }
+/* Botões: canto quase reto, sem sombra, um acento */
+.chrome-guia .button { border-radius: 2px; box-shadow: none; letter-spacing: .01em; }
+.chrome-guia .button:hover { transform: none; }
+/* Agenda editorial: sem frame de card, linhas com filete */
+.chrome-guia .agenda {
+  background: transparent; border: 0; border-top: 1px solid var(--filete);
+  border-radius: 0; box-shadow: none; backdrop-filter: none;
+  padding: 6px 0 0; max-width: 760px;
+}
+.chrome-guia .agenda-linha { border-bottom: 1px solid var(--filete-suave); }
+.chrome-guia .agenda-data, .chrome-guia .agenda-when strong {
+  font-family: var(--editorial); font-weight: 500; font-size: 19px;
+}
+/* Tipos de laser: índice de revista, sem caixa */
+.chrome-guia .tipos-laser-home {
+  display: block; max-width: 760px; border-top: 1px solid var(--filete);
+}
+.chrome-guia .tipos-laser-home li { display: block; border-bottom: 1px solid var(--filete-suave); }
+.chrome-guia .tipos-laser-home a {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 16px 2px; background: transparent; border: 0; border-radius: 0;
+  font-family: var(--editorial); font-weight: 500;
+  font-size: clamp(20px, 2.4vw, 27px); color: var(--marca-verde, #033026);
+}
+.chrome-guia .tipos-laser-home a:hover { background: transparent; color: #8a5f14; }
+.chrome-guia .tipos-laser-home a::after { content: "→"; color: #a97c24; font-size: 18px; }
+/* Cards viram lista com filete */
+.chrome-guia .step, .chrome-guia .guide-card, .chrome-guia .result-card,
+.chrome-guia .blog-tema, .chrome-guia .info-panel {
+  background: transparent; border: 0; border-top: 1px solid var(--filete);
+  border-radius: 0; box-shadow: none; padding: 24px 2px 8px;
+}
+.chrome-guia .step:hover, .chrome-guia .guide-card:hover,
+.chrome-guia .blog-tema:hover { transform: none; box-shadow: none; }
+.chrome-guia .step-number { font-family: var(--editorial); font-style: italic; color: #a97c24; }
+.chrome-guia .blog-temas { gap: 8px 48px; }
+.chrome-guia .blog-tema h2 { font-size: clamp(24px, 2.6vw, 30px); }
+.chrome-guia .blog-artigo, .chrome-guia .cidade-texto,
+.chrome-guia .tecnologias-pagina { max-width: 720px; }
+.chrome-guia .blog-artigo p, .chrome-guia .cidade-texto p,
+.chrome-guia .tecnologias-pagina p { font-size: 17px; line-height: 1.78; }
+/* Cidade: lista assimétrica, primeira clínica maior */
+.chrome-guia .cidade-lista { border-top: 1px solid var(--filete); max-width: 900px; }
+.chrome-guia .cidade-linha { border-bottom: 1px solid var(--filete-suave); padding: 20px 2px; }
+.chrome-guia .cidade-linha:hover { background: transparent; }
+.chrome-guia .cidade-linha-nome { font-family: var(--editorial); font-weight: 500; font-size: 21px; }
+.chrome-guia .cidade-lista > :first-child .cidade-linha-nome { font-size: clamp(26px, 3vw, 34px); }
+.chrome-guia .cidade-linha-local, .chrome-guia .cidade-linha-meta {
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+}
+/* Tecnologias: biblioteca, índice com filetes */
+.chrome-guia .tecnologias-indice-grupo { border-top: 1px solid var(--filete); padding: 36px 0; }
+.chrome-guia .tecnologias-indice-cabeca h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.chrome-guia .tecnologias-indice-lista a {
+  border-bottom: 1px solid var(--filete-suave); padding: 14px 2px; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.chrome-guia .tecnologias-indice-lista span {
+  font-family: var(--editorial); font-weight: 500; font-size: 19px;
+}
+.chrome-guia .tecnologias-pagina-img,
+.chrome-guia .tecnologias-categoria-img { border-radius: 0; box-shadow: none; }
+/* Faixas: canto reto, tipografia grande */
+.chrome-guia .partner-band, .chrome-guia .final-cta, .chrome-guia .city-card {
+  border-radius: 0; box-shadow: none;
+}
+.chrome-guia .partner-band h2, .chrome-guia .final-cta h2 { font-size: clamp(32px, 4vw, 50px); }
+.chrome-guia .city-card strong { font-family: var(--editorial); font-weight: 500; }
+/* FAQ e rodapé no mesmo espírito */
+.chrome-guia .faq-list { border-top: 1px solid var(--filete); max-width: 760px; }
+.chrome-guia .faq-list details { border-bottom: 1px solid var(--filete-suave); border-left: 0; padding: 18px 2px; }
+.chrome-guia .faq-list summary { font-family: var(--editorial); font-weight: 500; font-size: 19px; }
+.chrome-guia .footer-titulo { letter-spacing: .2em; font-size: 11px; }
+/* Hero da home: título serifado maior, menos competição */
+.chrome-guia .hero h1 { font-size: clamp(44px, 6vw, 72px); font-weight: 500; }
+@media (max-width: 900px) {
+  .chrome-guia .hero h1 { font-size: clamp(38px, 11vw, 48px); }
+  .chrome-guia .section { padding: 56px 0; }
+  .chrome-guia .cidade-linha { padding: 16px 2px; }
+}
