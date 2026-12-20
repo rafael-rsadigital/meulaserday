@@ -42,9 +42,13 @@ const storyItems = c.galeria.length
       legenda: video.titulo,
     }));
 const urlPagina = new URL(urlClinica(c), Astro.site).href;
-const mapsBusca = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${c.nome}, ${c.endereco}, ${c.bairro}, ${c.cidade} - ${c.estado}, ${c.cep}`,
-)}`;
+// Sem Perfil da Empresa (ex.: Joanna), buscar pelo nome leva a lugar
+// nenhum no Maps: a consulta vai só com o endereço completo.
+const mapsConsulta =
+  c.slug === 'joannaestetica'
+    ? `${c.endereco}, ${c.bairro}, ${c.cidade} - ${c.estado}, ${c.cep}`
+    : `${c.nome}, ${c.endereco}, ${c.bairro}, ${c.cidade} - ${c.estado}, ${c.cep}`;
+const mapsBusca = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsConsulta)}`;
 
 const enderecoSchema = {
   '@type': 'PostalAddress',
