@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import {
   clinicas,
-  cidades,
   urlCidade,
   urlClinica,
   whatsappClinica,
@@ -127,7 +126,6 @@ const schema = {
     <div class="hero-fundo" aria-hidden="true"></div>
     <div class="wrap hero-grid hero-grid-limpa">
       <div>
-        <p class="eyebrow">Meu Laser Day</p>
         <h1>Laser Day <em>perto de você</em></h1>
         <p class="lead">
           Aqui você encontra clínicas que realizam Laser Day para depilação a laser,
@@ -144,10 +142,6 @@ const schema = {
           />
           <button class="button button-dark" type="submit">Buscar</button>
         </form>
-        <div class="search-hints">
-          <span>Já tem em:</span>
-          {cidades.map((cidade) => <a class="chip" href={urlCidade(cidade.slug)}>{cidade.nome} – {cidade.estado}</a>)}
-        </div>
         <div class="search-result" id="busca-home-resultado" aria-live="polite"></div>
       </div>
     </div>
