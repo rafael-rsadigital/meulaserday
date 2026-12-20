@@ -26,8 +26,6 @@ const agenda = [...clinicas].sort((a, b) => {
 });
 const dataCurta = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
-const diaSemana = (iso: string) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
 // Faixa de próximas datas em linhas: escala sem virar grade de cards.
 const agendaVisivel = agenda;
 const faqHome = [
@@ -124,14 +122,26 @@ const schema = {
 >
   <section class="hero">
     <div class="hero-fundo" aria-hidden="true"></div>
-    <div class="wrap hero-grid hero-grid-limpa">
-      <div>
+    <div class="wrap hero-coluna">
+      <div class="hero-topo">
         <h1>Laser Day <em>perto de você</em></h1>
         <p class="lead">
-          Aqui você encontra clínicas que realizam Laser Day para depilação a laser,
-          rejuvenescimento, remoção de tatuagem, vascular, íntimo, capilar e
-          multiplataformas. Busque sua cidade ou bairro e fale direto com a clínica.
+          Aqui você encontra clínicas que realizam <strong class="lead-destaque">Laser Day</strong> na sua cidade.
         </p>
+      </div>
+      <ul class="hero-tipos" aria-label="Tipos de Laser Day no guia">
+        <li>Depilação a Laser</li>
+        <li>Laser Lavieen</li>
+        <li>Rejuvenescimento</li>
+        <li>CO2 fracionado</li>
+        <li>Remoção de tatuagem</li>
+        <li>Vascular</li>
+        <li>Íntimo</li>
+        <li>Capilar</li>
+        <li>Multiplataformas</li>
+      </ul>
+      <div class="hero-busca">
+        <p class="hero-busca-rotulo">Pesquise pelo nome do bairro ou cidade</p>
         <form class="search-box" id="busca-home" role="search">
           <input
             type="search"
@@ -157,37 +167,23 @@ const schema = {
           programada. Horário, áreas e valores você confirma com a clínica.
         </p>
       </div>
-      <div class="agenda agenda-faixa">
-        <ul class="agenda-list">
-          {
-            agendaVisivel.map((c) => (
-              <li>
-                <div class="agenda-when">
-                  {c.proximaDataISO ? (
-                    <>
-                      <strong>{dataCurta(c.proximaDataISO)}</strong>
-                      <span>{diaSemana(c.proximaDataISO)}</span>
-                    </>
-                  ) : (
-                    <>
-                      <strong>Toda semana</strong>
-                      <span>horário a combinar</span>
-                    </>
-                  )}
-                </div>
-                <div class="agenda-who">
-                  <a href={urlClinica(c)}>{c.nome}</a>
-                  <span>
-                    {c.bairro}, {c.cidade} – {c.estado}
-                  </span>
-                </div>
-                <a class="agenda-link" href={urlClinica(c)}>
-                  Ver clínica →
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+      <div class="agenda agenda-rolante" id="agenda-rolante">
+        <div class="agenda-trilha">
+          {[0, 1, 2, 3].map((volta) => (
+            <ul class="agenda-list" aria-hidden={volta > 0 ? 'true' : undefined}>
+              {agendaVisivel.map((c) => (
+                <li>
+                  <a class="agenda-linha" href={urlClinica(c)} tabindex={volta > 0 ? -1 : undefined}>
+                    <strong>{c.proximaDataISO ? dataCurta(c.proximaDataISO) : 'Toda semana'}</strong>
+                    <span class="agenda-tipo">Depilação</span>
+                    <span class="agenda-local">{c.bairro} – {c.cidade}</span>
+                    <span class="agenda-seta" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -244,7 +240,7 @@ const schema = {
     <div class="wrap">
       <div class="partner-band">
         <p class="eyebrow">Para clínicas</p>
-        <h2>Tem clínica? <em style="color:#e3c3d3">Entre para o guia.</em></h2>
+        <h2>Tem clínica? <em style="color:#f0cd8a">Entre para o guia.</em></h2>
         <p>
           Sua clínica entra no guia com página própria para divulgar seu Laser Day.
           Condições de participação pelo WhatsApp.
@@ -304,5 +300,10 @@ const schema = {
         </div>`;
       }
     });
+  </script>
+  <script>
+    const agendaRolante = document.getElementById('agenda-rolante');
+    agendaRolante?.addEventListener('touchstart', () => agendaRolante.classList.add('pausada'), { passive: true });
+    agendaRolante?.addEventListener('touchend', () => agendaRolante.classList.remove('pausada'), { passive: true });
   </script>
 </Base>
