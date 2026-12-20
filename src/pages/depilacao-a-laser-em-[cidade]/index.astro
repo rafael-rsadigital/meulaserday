@@ -1,0 +1,222 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cidades, clinicasDaCidade, urlCidade, urlClinica } from '../../data/clinicas';
+
+export function getStaticPaths() {
+  return cidades.map((cidade) => ({ params: { cidade: cidade.slug }, props: { cidade } }));
+}
+
+const { cidade } = Astro.props;
+const clinicas = clinicasDaCidade(cidade.slug);
+const bairros = cidade.bairros.join(', ');
+// A página da cidade fica com a busca genérica "depilação a laser em [cidade]";
+// as páginas das clínicas são de marca e não competem por esse H1.
+const prep = cidade.slug === 'guaruja' ? 'no' : 'em';
+const tituloCidade = `Depilação a laser ${prep} ${cidade.nome}`;
+
+const dataCurta = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
+
+const faq = [
+  {
+    pergunta: `Onde fazer depilação a laser ${prep} ${cidade.nome}?`,
+    resposta: `No guia, ${cidade.nome} tem clínica de depilação a laser em ${bairros}. Na lista acima você abre a página de cada uma, com endereço, mapa e WhatsApp.`,
+  },
+  {
+    pergunta: 'Como funciona a depilação a laser?',
+    resposta:
+      'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. É tratamento progressivo: o pelo que está em outra fase do ciclo aparece depois, por isso o resultado vem com a sequência de sessões, não de uma vez só.',
+  },
+  {
+    pergunta: 'Depilação a laser dói? Quantas sessões são necessárias?',
+    resposta:
+      'Depende da área e da sua sensibilidade; o comum é sentir o calor e uns beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a espessura do pelo, o tom de pele e como seu corpo responde. Quem define é a avaliação.',
+  },
+  {
+    pergunta: 'Como me preparar para a sessão?',
+    resposta:
+      'As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento ou produto na região.',
+  },
+  {
+    pergunta: `Como agendar depilação a laser ${prep} ${cidade.nome}?`,
+    resposta:
+      'Abra a página da clínica aqui do guia e chame no WhatsApp. A mensagem já avisa que você veio pelo Meu Laser Day, e é a clínica quem confirma data ou horário, áreas e valores.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${new URL(urlCidade(cidade.slug), Astro.site).href}#webpage`,
+      url: new URL(urlCidade(cidade.slug), Astro.site).href,
+      name: tituloCidade,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': 'https://www.meulaserday.com.br/#website' },
+    },
+    {
+      '@type': 'ItemList',
+      name: `${tituloCidade}: clínicas no guia`,
+      numberOfItems: clinicas.length,
+      itemListElement: clinicas.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.nome,
+        url: new URL(urlClinica(c), Astro.site).href,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.pergunta,
+        acceptedAnswer: { '@type': 'Answer', text: f.resposta },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://www.meulaserday.com.br/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: tituloCidade,
+          item: new URL(urlCidade(cidade.slug), Astro.site).href,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Base
+  title={`${tituloCidade} | Meu Laser Day`}
+  description={`${tituloCidade} – ${cidade.estado}: como funciona, preparo, sessões e clínicas do guia em ${bairros}, com endereço e WhatsApp direto de cada uma.`}
+  canonicalPath={urlCidade(cidade.slug)}
+  schema={schema}
+>
+  <section class="page-hero page-hero--cidade">
+    <div class="wrap">
+      <p class="breadcrumb">
+        <a href="/">Início</a> · {cidade.nome}
+      </p>
+      <h1>Depilação a laser {prep} <em>{cidade.nome}</em></h1>
+      <p class="lead">
+        Quem procura depilação a laser {prep} {cidade.nome} costuma querer três coisas:
+        saber se funciona para o seu tipo de pele e de pelo, quantas sessões vai precisar
+        e onde fazer com segurança. Esta página reúne o essencial e as clínicas do guia
+        na cidade.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-ivory" id="clinicas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">No guia</p>
+        <h2>Clínicas de depilação a laser {prep} {cidade.nome}</h2>
+      </div>
+      <ul class="cidade-lista">
+        {
+          clinicas.map((c) => (
+            <li>
+              <a class="cidade-linha" href={urlClinica(c)}>
+                <span class="cidade-linha-nome">{c.nome}</span>
+                <span class="cidade-linha-local">{c.bairro} – {cidade.nome}</span>
+                <span class="cidade-linha-meta">
+                  {c.tecnologia} · {c.proximaDataISO ? `Laser Day ${dataCurta(c.proximaDataISO)}` : 'Toda semana'}
+                </span>
+                <span class="agenda-seta" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona">
+    <div class="wrap cidade-texto">
+      <h2>Como funciona a depilação a laser</h2>
+      <p>
+        O laser emite uma luz que é absorvida pelo pigmento do pelo e chega até a raiz,
+        enfraquecendo o crescimento. Como nem todo pelo está na mesma fase ao mesmo tempo,
+        o tratamento é feito em sessões espaçadas: a cada retorno, novos pelos entram na
+        fase em que o laser age melhor. Por isso quem promete resultado definitivo em uma
+        sessão só está vendendo ilusão.
+      </p>
+      <p>
+        A tecnologia do equipamento muda o comportamento do tratamento. Os lasers mais
+        usados em depilação trabalham com comprimentos de onda como Alexandrite, Diodo e
+        Nd:YAG, e alguns aparelhos combinam mais de um na mesma ponteira. A escolha depende
+        do tom de pele, da espessura do pelo e da área. Na página de cada clínica do guia
+        está a tecnologia que ela usa, e em
+        <a href="/tecnologias/">conheça os tipos de laser</a> você entende o que cada uma faz.
+      </p>
+
+      <h2>Áreas mais procuradas</h2>
+      <p>
+        Axilas, virilha, pernas, buço, barba e costas estão entre as áreas mais pedidas,
+        mas quase toda região com pelo pode ser tratada, desde que a avaliação aprove.
+        Áreas e valores mudam de clínica para clínica e são confirmados direto com ela,
+        no WhatsApp da página dela aqui do guia.
+      </p>
+
+      <h2>Preparo e cuidados</h2>
+      <p>
+        Antes da sessão, a orientação mais comum é não arrancar o pelo pela raiz nos dias
+        anteriores, porque o laser precisa do pelo para agir. Também vale proteger a pele
+        do sol e avisar sobre medicamentos e produtos em uso, que podem mudar a indicação.
+        Depois da sessão, a pele pode ficar sensível por algumas horas: hidratação,
+        protetor solar e nada de esfoliar a região nos primeiros dias costumam ser o
+        cuidado indicado. O preparo completo está em
+        <a href="/tecnologias/#preparo">preparo, sessões, dor e cuidados</a>.
+      </p>
+
+      <h2>Laser Day ou atendimento toda semana?</h2>
+      <p>
+        Em muita clínica, o aparelho de depilação a laser não fica o mês todo: ela aluga o
+        equipamento por 1 ou 2 dias e concentra os atendimentos no Laser Day, com horário
+        agendado. Outras têm o aparelho na clínica e atendem toda semana. Para você, a
+        diferença prática é a agenda: no Laser Day, vale reservar antes porque os horários
+        do dia fecham; no atendimento semanal, você combina o dia que cabe na rotina.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-rose" id="duvidas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Guia</p>
+        <h2>Perguntas frequentes {prep} {cidade.nome}</h2>
+      </div>
+      <div class="faq-list">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>{f.pergunta}</summary>
+              <p>{f.resposta}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-fit-short">
+    <div class="wrap">
+      <div class="partner-band">
+        <p class="eyebrow">Para clínicas</p>
+        <h2>Tem clínica {prep} {cidade.nome}? <em style="color:#f0cd8a">Entre para o guia.</em></h2>
+        <p>
+          Sua clínica entra no guia com página própria para divulgar seu Laser Day.
+          Condições de participação pelo WhatsApp.
+        </p>
+        <div class="partner-actions">
+          <a class="button button-light" href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

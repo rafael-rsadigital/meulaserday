@@ -68,7 +68,7 @@ export interface Clinica {
   tecnologiaTexto: string[];
   /** Para quem é o atendimento e como os outros serviços entram. */
   atendimentoTexto: string[];
-  /** Slug da landing page: /laser-day-em-<cidadeSlug>/<slug>/ */
+  /** Slug da landing page: /depilacao-a-laser-em-<cidadeSlug>/<slug>/ */
   slug: string;
   nome: string;
   /** Nome anterior da empresa, para continuidade da entidade no schema. */
@@ -744,8 +744,8 @@ export const cidades: Cidade[] = Array.from(
 export const clinicasDaCidade = (cidadeSlug: string) =>
   clinicas.filter((c) => c.cidadeSlug === cidadeSlug);
 
-export const urlCidade = (cidadeSlug: string) => `/laser-day-em-${cidadeSlug}/`;
-export const urlClinica = (c: Clinica) => `/laser-day-em-${c.cidadeSlug}/${c.slug}/`;
+export const urlCidade = (cidadeSlug: string) => `/depilacao-a-laser-em-${cidadeSlug}/`;
+export const urlClinica = (c: Clinica) => `/depilacao-a-laser-em-${c.cidadeSlug}/${c.slug}/`;
 
 export const whatsappLink = (numero: string, mensagem: string) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
