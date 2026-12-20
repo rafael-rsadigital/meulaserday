@@ -3174,16 +3174,27 @@ body.chrome-guia section.page-hero--clinicas {
   padding-top: clamp(28px, 4svh, 40px);
 }
 .op-contato-botao {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  width: min(100%, 360px); box-sizing: border-box;
-  min-height: 48px; padding: 12px 22px;
-  color: #fffaf2; text-decoration: none; font-weight: 700; font-size: 15px;
-  border: 1px solid color-mix(in srgb, var(--lp-sec) 62%, transparent);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .055);
+  display: flex; align-items: center; justify-content: flex-start; gap: 18px;
+  width: min(100%, 520px); box-sizing: border-box;
+  min-height: 64px; padding: 14px 22px;
+  color: #fffaf2; text-decoration: none; font-weight: 700; font-size: 16px;
+  text-align: left;
+  border: 1px solid color-mix(in srgb, var(--lp-sec) 55%, transparent);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .07);
   transition: background var(--dur-ui) ease, border-color var(--dur-ui) ease, transform var(--dur-ui) ease;
 }
-.op-contato-botao svg { width: 19px; height: 19px; flex: none; color: color-mix(in srgb, var(--lp-sec) 68%, white); }
+.op-contato-botao svg {
+  width: 26px; height: 26px; flex: none; box-sizing: content-box;
+  padding-right: 18px;
+  border-right: 1px solid rgba(255, 250, 242, .38);
+  color: #fffaf2;
+}
+.op-contato-botao::after {
+  content: "›"; margin-left: auto; flex: none;
+  font-size: 24px; font-weight: 400; line-height: 1;
+  color: color-mix(in srgb, var(--lp-sec) 70%, white);
+}
 .op-contato-botao:hover { background: rgba(255, 255, 255, .11); border-color: color-mix(in srgb, var(--lp-sec) 85%, transparent); }
 .op-contato-botao:active { transform: scale(.98); }
 .op-contato-botao:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-sec) 75%, white); outline-offset: 2px; }
