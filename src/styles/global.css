@@ -1998,3 +1998,24 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 }
 .chrome-guia .button-outline:hover { background: #fbf3df; }
 .site-footer .brand-logo { width: 210px; }
+
+/* Hero da home: H1 e texto de apoio um pouco maiores, com mais respiro
+   entre título, apoio e barra de busca. */
+.hero h1 {
+  font-size: clamp(42px, 5vw, 62px);
+  margin-bottom: 24px;
+}
+.hero .lead {
+  font-size: clamp(21px, 1.8vw, 24px);
+  margin-bottom: 36px;
+}
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 44px);
+    margin-bottom: 18px;
+  }
+  .hero .lead {
+    font-size: 19px;
+    margin-bottom: 28px;
+  }
+}
