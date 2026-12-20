@@ -204,7 +204,7 @@ export const clinicas: Clinica[] = [
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: sexta-feira, 15 de janeiro de 2027',
     resumoCard:
-      'Depilação a laser no Campo Grande, em Santos. Áreas e valores pelo WhatsApp.',
+      'Depilação a laser em Santos, no bairro Campo Grande.',
     avaliacoes: {
       nota: '5,0',
       total: 23,
@@ -443,7 +443,7 @@ export const clinicas: Clinica[] = [
     modelo: 'equipamento-proprio',
     cardMeta: 'Semanal',
     resumoCard:
-      'Depilação a laser na Enseada, em Guarujá. Você agenda no horário que couber.',
+      'Depilação a laser em Guarujá, no bairro Enseada.',
     siteOficial: 'https://www.esteticagraziellediniz.com.br/',
     precosUrl: 'https://www.esteticagraziellediniz.com.br/depilacao-laser-guaruja/depilacao-a-laser-preco/',
     horarios: 'Segunda a sexta, 08h às 21h · Sábado, 08h às 18h',
@@ -635,7 +635,7 @@ export const clinicas: Clinica[] = [
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: quarta-feira, 30 de dezembro de 2026',
     resumoCard:
-      'Depilação a laser no Jardim Helena Maria, em Guarujá. Áreas e valores pelo WhatsApp.',
+      'Depilação a laser em Guarujá, no bairro Jardim Helena Maria.',
     servicos: [
       'Depilação a laser',
       'Estética facial e corporal',
