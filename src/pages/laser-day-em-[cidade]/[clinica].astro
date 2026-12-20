@@ -192,6 +192,13 @@ const schema = {
             description: `Dia de depilação a laser com ${c.profissional}, no bairro ${c.bairro}, em ${c.cidade}. Agendamento pelo WhatsApp.`,
             image: [new URL(c.fotoDestaque.src, Astro.site).href],
             startDate: c.proximaDataISO,
+            endDate: `${c.proximaDataISO}T23:59:59-03:00`,
+            performer: {
+              '@type': 'Organization',
+              '@id': `${urlPagina}#business`,
+              name: c.nome,
+              url: urlPagina,
+            },
             eventStatus: 'https://schema.org/EventScheduled',
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
             location: {
