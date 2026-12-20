@@ -1837,3 +1837,17 @@ html:has(.onepage) { scroll-padding-top: 16px; }
   .lp .h1-complemento { gap: 12px; margin-top: 13px; font-size: 12px; letter-spacing: 0.22em; }
   .lp .h1-complemento::before { width: 32px; }
 }
+
+/* Página matriz da cidade: clínicas agrupadas por bairro */
+.cidade-bairro + .cidade-bairro { margin-top: 40px; }
+.cidade-bairro-titulo {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  font-size: clamp(20px, 2.4vw, 25px); margin-bottom: 18px;
+  padding-bottom: 10px; border-bottom: 2px solid rgba(99,54,79,.22);
+}
+.cidade-bairro-titulo span { font-size: 14px; font-weight: 600; color: var(--muted); }
+.cidade-nota { color: var(--muted); margin-top: 26px; max-width: 760px; }
+.cidade-nota a { text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .cidade-bairro + .cidade-bairro { margin-top: 32px; }
+}

@@ -15,6 +15,44 @@ const bairros = cidade.bairros.join(', ');
 const prep = cidade.slug === 'guaruja' ? 'no' : 'em';
 const laserDayCidade = `Laser Day ${prep} ${cidade.nome}`;
 
+// Clínicas agrupadas por bairro, na ordem em que os bairros aparecem no guia.
+const porBairro = cidade.bairros.map((bairro) => ({
+  bairro,
+  clinicas: clinicas.filter((c) => c.bairro === bairro),
+}));
+
+// Próximas datas: quem atende toda semana primeiro, depois por data.
+const agenda = [...clinicas].sort((a, b) => {
+  if (!a.proximaDataISO && b.proximaDataISO) return -1;
+  if (a.proximaDataISO && !b.proximaDataISO) return 1;
+  return (a.proximaDataISO ?? '').localeCompare(b.proximaDataISO ?? '');
+});
+const dataCurta = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
+const diaSemana = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
+
+// Texto próprio de cada cidade, sem repetir a página de nenhuma clínica.
+const textos: Record<string, { intro: string; funcionamento: string }> = {
+  santos: {
+    intro:
+      'Em Santos, o Laser Day do guia acontece em data programada, no bairro Campo Grande. É o dia reservado para os atendimentos de depilação a laser: você agenda antes, chega no horário marcado e passa pela avaliação da pele antes da sessão.',
+    funcionamento:
+      'Como a data é programada, os horários do dia costumam fechar antes. Áreas, valores e o horário que ainda está livre você confirma direto com a clínica, no WhatsApp da página dela.',
+  },
+  guaruja: {
+    intro:
+      'No Guarujá, o guia tem os dois jeitos de atender: clínica com Laser Day toda semana, na Enseada, e clínica com data programada, no Jardim Helena Maria. Você escolhe pelo bairro e pelo dia que cabe na sua rotina.',
+    funcionamento:
+      'Na clínica que atende toda semana, você combina o horário como em qualquer atendimento. Na de data programada, o Laser Day concentra os atendimentos num dia só, então vale reservar antes. Áreas e valores você confirma com cada uma, no WhatsApp.',
+  },
+};
+const texto = textos[cidade.slug] ?? {
+  intro: `${laserDayCidade}: clínicas de depilação a laser do guia em ${bairros}, com data programada ou atendimento toda semana.`,
+  funcionamento:
+    'Áreas, valores e horários você confirma direto com a clínica, no WhatsApp da página dela.',
+};
+
 const faq = [
   {
     pergunta: `Onde tem Laser Day ${prep} ${cidade.nome}?`,
@@ -22,18 +60,29 @@ const faq = [
   },
   {
     pergunta: `Como funciona o Laser Day ${prep} ${cidade.nome}?`,
+    resposta: texto.funcionamento,
+  },
+  {
+    pergunta: `Quais bairros de ${cidade.nome} estão no guia?`,
     resposta:
-      'Depende da clínica: algumas atendem em data programada e outras toda semana. Data, áreas e valores você confirma com ela no WhatsApp.',
+      cidade.bairros.length === 1
+        ? `Hoje é o bairro ${bairros}. Se você procura outro bairro de ${cidade.nome}, chama no WhatsApp do guia que a gente te avisa quando entrar clínica nova.`
+        : `Hoje são ${bairros}. Se você procura outro bairro de ${cidade.nome}, chama no WhatsApp do guia que a gente te avisa quando entrar clínica nova.`,
   },
   {
     pergunta: 'Preciso de avaliação antes da sessão?',
     resposta:
-      'Sim. Antes da sessão, a profissional avalia sua pele, os pelos e a área. Conte se usa algum medicamento ou produto na pele.',
+      'Sim. Antes da sessão, a profissional avalia sua pele, os pelos e a área. Conte se usa algum medicamento ou produto na pele, porque isso muda a indicação e o ajuste do aparelho.',
   },
   {
-    pergunta: 'Como agendar?',
+    pergunta: 'Depilação a laser dói? Quantas sessões são necessárias?',
     resposta:
-      'Abra a página da clínica aqui do guia e chame no WhatsApp. A mensagem já avisa que você veio pelo Meu Laser Day.',
+      'Depende da área e da sua sensibilidade; o comum é sentir o calor e uns beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a espessura do pelo, o tom de pele e como seu corpo responde. Quem define é a avaliação.',
+  },
+  {
+    pergunta: `Como agendar depilação a laser ${prep} ${cidade.nome}?`,
+    resposta:
+      'Abra a página da clínica aqui do guia e chame no WhatsApp. A mensagem já avisa que você veio pelo Meu Laser Day, e é a clínica quem confirma data ou horário, áreas e valores.',
   },
 ];
 
@@ -41,8 +90,17 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebPage',
+      '@id': `${new URL(urlCidade(cidade.slug), Astro.site).href}#webpage`,
+      url: new URL(urlCidade(cidade.slug), Astro.site).href,
+      name: `${laserDayCidade} | Depilação a laser`,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': 'https://www.meulaserday.com.br/#website' },
+    },
+    {
       '@type': 'ItemList',
       name: `${laserDayCidade}: clínicas de depilação a laser`,
+      numberOfItems: clinicas.length,
       itemListElement: clinicas.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
@@ -87,47 +145,158 @@ const schema = {
       </p>
       <p class="eyebrow">Depilação a laser · {cidade.nome} – {cidade.estado}</p>
       <h1>Laser Day {prep} <em>{cidade.nome}</em></h1>
-      <p class="lead">
-        {clinicas.length === 1
-          ? `Depilação a laser em ${cidade.nome} com data marcada: no guia, a clínica fica no bairro ${bairros}. Áreas e valores você confirma com ela.`
-          : `Depilação a laser em ${cidade.nome}: no guia são ${clinicas.length} clínicas, em ${bairros}, com data marcada ou atendimento toda semana. Áreas e valores você confirma com cada uma.`}
-      </p>
+      <p class="lead">{texto.intro}</p>
       <p class="meta-line">
         {clinicas.map((c) => `${c.bairro}: ${c.cardMeta}`).join(' · ')}
       </p>
     </div>
   </section>
 
-  <section class="section section-ivory section-fit">
+  <section class="section section-ivory" id="clinicas">
     <div class="wrap">
-      <div class="cards-grid">
-        {clinicas.map((clinica) => <ClinicCard clinica={clinica} />)}
+      <div class="section-head">
+        <p class="eyebrow">No guia</p>
+        <h2>Clínicas {prep} {cidade.nome}, por bairro</h2>
+        <p>
+          {clinicas.length === 1
+            ? 'Uma clínica participante por enquanto. Na página dela você vê endereço, avaliações e WhatsApp.'
+            : `${clinicas.length} clínicas participantes. Na página de cada uma você vê endereço, avaliações e WhatsApp.`}
+        </p>
       </div>
-      <p style="color:var(--muted);margin-top:30px;max-width:760px">
-        Tem clínica em {cidade.nome}?{' '}
-        <a href="/para-clinicas/">Entre para o guia.</a>
+      {
+        porBairro.map((grupo) => (
+          <div class="cidade-bairro">
+            <h3 class="cidade-bairro-titulo">
+              {grupo.bairro} <span>· {cidade.nome} – {cidade.estado}</span>
+            </h3>
+            <div class="cards-grid">
+              {grupo.clinicas.map((clinica) => (
+                <ClinicCard clinica={clinica} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-teal" id="proximas-datas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Agenda</p>
+        <h2>Próximas datas {prep} {cidade.nome}</h2>
+        <p>
+          Quem atende toda semana aparece primeiro. Horário, áreas e valores você confirma
+          com a clínica.
+        </p>
+      </div>
+      <div class="agenda agenda-faixa">
+        <ul class="agenda-list">
+          {
+            agenda.map((c) => (
+              <li>
+                <div class="agenda-when">
+                  {c.proximaDataISO ? (
+                    <>
+                      <strong>{dataCurta(c.proximaDataISO)}</strong>
+                      <span>{diaSemana(c.proximaDataISO)}</span>
+                    </>
+                  ) : (
+                    <>
+                      <strong>Toda semana</strong>
+                      <span>horário a combinar</span>
+                    </>
+                  )}
+                </div>
+                <div class="agenda-who">
+                  <a href={urlClinica(c)}>{c.nome}</a>
+                  <span>
+                    {c.bairro} · Tecnologia: {c.tecnologia}
+                  </span>
+                </div>
+                <a class="agenda-link" href={urlClinica(c)}>
+                  Ver clínica →
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Antes de agendar</p>
+        <h2>Depilação a laser, tecnologia e avaliação</h2>
+        <p>{texto.funcionamento}</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3>Como o laser age</h3>
+          <p>
+            A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao
+            longo das sessões. É tratamento progressivo, sem resultado de uma vez só.
+          </p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3>A tecnologia de cada clínica</h3>
+          <p>
+            No card de cada clínica está a tecnologia que ela usa {prep} {cidade.nome}. O que
+            cada equipamento faz, você vê em <a href="/tecnologias/">tecnologias de Laser Day</a>.
+          </p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3>A avaliação vem antes</h3>
+          <p>
+            Pele, pelos, área e medicamentos em uso entram na decisão. É a avaliação que diz
+            se o laser é indicado para você e com quais parâmetros.
+          </p>
+        </article>
+      </div>
+      <p class="cidade-nota">
+        Primeira vez? Veja <a href="/tecnologias/#preparo">preparo, sessões, dor e cuidados</a> antes
+        de agendar.
       </p>
     </div>
   </section>
 
-  <section class="section section-rose section-fit">
+  <section class="section section-rose" id="duvidas">
     <div class="wrap">
       <div class="section-head">
-        <h2>Perguntas frequentes</h2>
+        <p class="eyebrow">Guia</p>
+        <h2>Perguntas frequentes {prep} {cidade.nome}</h2>
       </div>
       <div class="faq-list">
         {
-          faq.map((f, i) => (
-            <details open={i === 0}>
+          faq.map((f) => (
+            <details>
               <summary>{f.pergunta}</summary>
               <p>{f.resposta}</p>
             </details>
           ))
         }
       </div>
-      <p style="color:var(--muted);margin-top:26px">
-        Primeira vez? Veja <a href="/tecnologias/#preparo">preparo, sessões, dor e cuidados</a>.
-      </p>
+    </div>
+  </section>
+
+  <section class="section section-fit-short">
+    <div class="wrap">
+      <div class="partner-band">
+        <p class="eyebrow">Para clínicas</p>
+        <h2>Tem clínica {prep} {cidade.nome}? <em style="color:#e3c3d3">Entre para o guia.</em></h2>
+        <p>
+          Sua clínica entra no guia com página própria para divulgar seu Laser Day, ao lado
+          das clínicas desta página. Condições de participação pelo WhatsApp.
+        </p>
+        <div class="partner-actions">
+          <a class="button button-light" href="/para-clinicas/">Para clínicas</a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
