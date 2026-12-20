@@ -1959,18 +1959,14 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   background: var(--marca-verde);
   border-bottom: 1px solid rgba(217, 164, 65, .35);
   box-shadow: 0 10px 30px rgba(3, 48, 38, .22);
-  padding-block: 6px;
+  padding-block: 9px;
 }
 .site-header::after {
   background: linear-gradient(90deg, var(--marca-dourado), var(--marca-vermelho));
   opacity: .9;
 }
 .brand-logo {
-  width: 190px; height: 48px; object-fit: cover; object-position: center 53%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-  mask-composite: intersect;
+  width: 190px; height: auto; display: block;
 }
 .main-nav a { color: #f3ead8; }
 .main-nav a:hover, .main-nav a[aria-current="page"] {
@@ -1983,7 +1979,7 @@ main > section:not(.hero) { position: relative; z-index: 1; }
 .main-nav .nav-cta:hover { color: #fff; border-bottom-color: var(--marca-dourado); }
 .menu-toggle span { background: #fff; }
 @media (max-width: 720px) {
-  .brand-logo { width: 158px; height: 42px; }
+  .brand-logo { width: 158px; }
   .main-nav {
     background: var(--marca-verde);
     border-bottom: 1px solid rgba(217, 164, 65, .35);
@@ -2004,4 +2000,4 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   background: #fff; color: var(--marca-verde); border-color: #b9822e;
 }
 .chrome-guia .button-outline:hover { background: #fbf3df; }
-.site-footer .brand-logo { width: 210px; height: 54px; }
+.site-footer .brand-logo { width: 210px; }
