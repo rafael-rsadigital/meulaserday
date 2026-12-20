@@ -203,6 +203,8 @@ export const clinicas: Clinica[] = [
     tecnologiaSlug: 'acrus-htm',
     modelo: 'data-marcada',
     cardMeta: 'Próxima data: sexta-feira, 15 de janeiro de 2027',
+    resumoCard:
+      'Depilação a laser no Campo Grande, em Santos. Áreas e valores pelo WhatsApp.',
     avaliacoes: {
       nota: '5,0',
       total: 23,
