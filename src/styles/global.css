@@ -735,7 +735,8 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); }
 /* Snap suave só em desktop, sem prender a rolagem */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   html { scroll-snap-type: y proximity; }
-  .hero, .page-hero, .landing-hero, .section-fit { scroll-snap-align: start; }
+  /* .hero fora do snap: com a foto fixa, o encaixe puxava a página ao sair da hero */
+  .page-hero, .landing-hero, .section-fit { scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1868,7 +1869,10 @@ html:has(.onepage) { scroll-padding-top: 16px; }
   background: transparent;
 }
 .hero-fundo {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  /* Altura estável: 100lvh não muda quando a barra do navegador mobile
+     some/aparece ao rolar, então a foto não reescala nem dá pulinho. */
+  position: fixed; top: 0; left: 0; right: 0; z-index: 0; pointer-events: none;
+  height: 100vh; height: 100lvh;
   background:
     linear-gradient(94deg, rgba(10,14,13,.90) 0%, rgba(10,14,13,.74) 38%, rgba(10,14,13,.30) 62%, rgba(10,14,13,.06) 100%),
     url("/assets/images/hero-meulaserday-maquinas.jpg") right center / cover no-repeat;
@@ -1884,7 +1888,7 @@ main > section:not(.hero) { position: relative; z-index: 1; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-fundo { position: absolute; }
+  .hero-fundo { position: absolute; height: 100%; }
 }
 
 /* Tipos de laser na home, no lugar dos cards 1-2-3 */
