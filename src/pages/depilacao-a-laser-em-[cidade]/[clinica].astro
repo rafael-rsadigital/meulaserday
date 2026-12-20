@@ -579,9 +579,10 @@ const schema = {
             <h3>O evento</h3>
             <p class="lp-texto">
               {c.modelo === 'equipamento-proprio'
-                ? 'O Laser Day é semanal, sem esperar uma data única. O atendimento é com horário agendado, após avaliação da pele.'
-                : `É o dia dedicado à depilação a laser, com horário agendado${c.proximaData ? `. Próxima data: ${c.proximaData}` : ''}. Antes da sessão, a pele e a área são avaliadas.`}
+                ? 'O Laser Day é um dia dedicado aos atendimentos de depilação a laser. Aqui ele é semanal, com data e horário agendados previamente.'
+                : `O Laser Day é um dia dedicado aos atendimentos de depilação a laser, em data divulgada previamente. Geralmente acontece uma vez por mês${c.proximaData ? `. Próxima data: ${c.proximaData}` : ''}.`}
             </p>
+            <p class="lp-texto">O atendimento é com horário agendado. Antes da sessão, a pele e a área são avaliadas para definir os parâmetros do aparelho.</p>
             <ol class="op-passos-simples">
               {c.sessaoPassos.map((passo) => <li>{passo.titulo}</li>)}
             </ol>
@@ -590,17 +591,15 @@ const schema = {
             <h3>A máquina</h3>
             <p class="lp-texto">
               {c.equipamento
-                ? `${c.equipamento}. Os parâmetros são ajustados ao fototipo, à área e às características da pele, definidos na avaliação.`
-                : `Tecnologia ${c.tecnologia}. Os parâmetros são definidos na avaliação, conforme fototipo, área e características da pele.`}
+                ? `O atendimento é feito com o ${c.equipamento}, de tecnologia Triple Wave. Ele combina três comprimentos de onda: Alexandrite (755 nm), Diodo (810 nm) e Nd:YAG (1064 nm).`
+                : `O atendimento é feito com tecnologia ${c.tecnologia}, Triple Wave, que combina Alexandrite (755 nm), Diodo (810 nm) e Nd:YAG (1064 nm).`}
             </p>
-            <h3>Como funciona a epilação</h3>
-            <p class="lp-texto">A luz do laser atinge a estrutura do pelo. Com as sessões, o crescimento diminui. Áreas, valores e preparo são confirmados no agendamento{c.areas ? `: ${c.areas.join(', ').toLowerCase()}` : ''}.</p>
-            <h3>Resultados esperados</h3>
-            <p class="lp-texto">
-              {c.slug === 'graziellediniz'
-                ? 'O tratamento é feito em ciclos de 5 sessões, com reavaliação ao final de cada ciclo. O protocolo costuma levar de 8 a 10 sessões, com intervalos de 30 a 45 dias. O resultado varia conforme área, pelo, pele e resposta do corpo. Sem promessa de resultado.'
-                : 'O resultado é progressivo e varia conforme área, espessura do pelo, tom de pele e resposta do corpo. O número de sessões não é fixo. Sem promessa de resultado.'}
-            </p>
+            <p class="lp-texto">A ponteira é resfriada e os parâmetros podem ser ajustados conforme o fototipo, a área tratada e as características da pele. Com a avaliação e os ajustes corretos, a tecnologia é segura para todos os fototipos de pele.</p>
+            <h3>Como funciona e resultados esperados</h3>
+            <p class="lp-texto">O laser age na raiz do pelo, enfraquecendo sua estrutura para que ele pare de crescer na área tratada. Os primeiros resultados podem ser percebidos cerca de 15 dias depois da primeira sessão, quando os pelos começam a cair.</p>
+            <p class="lp-texto">Como os pelos têm ciclos de crescimento diferentes, as sessões precisam ser regulares para atingir os fios nas fases adequadas. A quantidade varia conforme o fototipo, a área e o organismo de cada pessoa, podendo ficar abaixo ou acima de 10 sessões.</p>
+            <p class="lp-texto">Depois do tratamento, sessões de manutenção com intervalos mais espaçados podem ser necessárias para tratar novos pelos que surgirem por fatores hormonais, uso de determinados medicamentos, entre outros. O resultado varia de pessoa para pessoa, sem promessa de eliminação definitiva.</p>
+            {c.areas && <p class="lp-texto">Áreas atendidas: {c.areas.join(', ').toLowerCase()}.</p>}
           </div>
         </div>
         <div class="result-actions" style="margin-top:26px">

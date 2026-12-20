@@ -306,8 +306,7 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Natalia Dias é esteticista. Sua clínica, a Natalia Dias Estética e Saúde, fica localizada no bairro Campo Grande, em Santos. Os atendimentos incluem depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne.',
-      'Formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. O atendimento é com horário agendado.',
+      'Natalia Dias é formada em Estética e Cosmética desde 2020, pela Faculdade São Judas, Campus Unimonte. Sua clínica, a Natalia Dias Estética e Saúde, fica localizada no bairro Campo Grande, em Santos, e os atendimentos incluem depilação a laser, drenagem linfática, limpeza de pele e cuidados para lipedema, gordura localizada, flacidez e acne. O atendimento é com horário agendado.',
     ],
     proximaData: 'sexta-feira, 15 de janeiro de 2027',
     proximaDataISO: '2027-01-15',
