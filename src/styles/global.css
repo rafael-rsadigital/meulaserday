@@ -3071,3 +3071,10 @@ body.chrome-guia section.page-hero--clinicas {
   .chrome-guia .hero .search-result .result-card p { font-size: 14px; }
   .chrome-guia .hero .search-result .result-actions .button { padding-inline: 8px; font-size: 14px; }
 }
+
+/* Ajustes 20/12 (7): tipos da hero mais rápidos e campo maior */
+.hero-tipos { height: clamp(72px, 11svh, 96px); }
+.hero-tipos-trilha { animation-duration: 20s; }
+@media (max-width: 900px) {
+  .hero-tipos { height: 76px; }
+}
