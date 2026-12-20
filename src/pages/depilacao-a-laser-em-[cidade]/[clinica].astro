@@ -340,7 +340,7 @@ const schema = {
             </p>
             <p class="lp-booking-data">
               {c.proximaData ??
-                (c.modelo === 'equipamento-proprio' ? 'Toda semana' : 'Data a confirmar comigo')}
+                (c.modelo === 'equipamento-proprio' ? 'Semanal' : 'Data a confirmar comigo')}
             </p>
             <p class="lp-booking-local">
               {c.endereco} · {c.bairro}, {c.cidade} – {c.estado}
@@ -385,7 +385,7 @@ const schema = {
       <div class="wrap op-faixa-inner">
         <div>
           <p class="op-faixa-rotulo">{c.modelo === 'equipamento-proprio' ? 'Laser Day' : 'Próximo Laser Day'}</p>
-          <p class="op-faixa-data">{c.proximaData ?? (c.modelo === 'equipamento-proprio' ? 'Toda semana' : 'Data a confirmar')}</p>
+          <p class="op-faixa-data">{c.proximaData ?? (c.modelo === 'equipamento-proprio' ? 'Semanal' : 'Data a confirmar')}</p>
           <p class="op-faixa-local">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}{c.horarios ? ` · ${c.horarios}` : ''}</p>
         </div>
         <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Garantir meu horário</a>

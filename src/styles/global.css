@@ -2542,3 +2542,225 @@ body.chrome-guia section.page-hero--cidade { min-height: 0; padding: clamp(44px,
 
 /* Próximas datas: coluna do tipo em dourado escuro */
 .agenda-tipo { color: #8a5f14; font-weight: 800; }
+
+/* ===== Leva 20/12 (5): busca embaixo, Semanal, backgrounds com foto =====
+   Fotos geradas na paleta verde escuro/bege/dourado, sem marca e sem
+   cara de clínica específica. Páginas de clínica fora do chrome-guia. */
+/* Barra de pesquisa de volta lá embaixo, só com margem da dobra */
+.hero-coluna { padding-bottom: clamp(20px, 3svh, 32px); }
+@media (max-width: 900px) {
+  .hero-coluna { padding-bottom: 20px; }
+}
+
+/* Hero das páginas internas: seda bege com sombra de folha */
+.chrome-guia .page-hero, .chrome-guia .page-hero--rose, .chrome-guia .page-hero--gold,
+.chrome-guia .page-hero--teal {
+  background:
+    linear-gradient(96deg, rgba(250,246,238,.95) 0%, rgba(250,246,238,.82) 52%, rgba(250,246,238,.28) 100%),
+    url("/assets/images/backgrounds/fundo-seda-bege.jpg") right center / cover no-repeat;
+}
+/* Tecnologias: clínica verde desfocada, texto no lado claro */
+.chrome-guia .tecnologias-hero {
+  background:
+    linear-gradient(96deg, rgba(250,246,238,.96) 0%, rgba(250,246,238,.86) 50%, rgba(250,246,238,.22) 100%),
+    url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+}
+/* Cidade: ponteira de laser no verde escuro, texto claro */
+body.chrome-guia section.page-hero--cidade {
+  background:
+    linear-gradient(96deg, rgba(3,48,38,.94) 0%, rgba(3,48,38,.78) 52%, rgba(3,48,38,.30) 100%),
+    url("/assets/images/backgrounds/fundo-verde-laser.jpg") right center / cover no-repeat;
+}
+/* Para clínicas: ondas verdes escuras com filete dourado e feixe */
+.chrome-guia .page-hero--clinicas {
+  background:
+    linear-gradient(96deg, rgba(3,48,38,.92) 0%, rgba(3,48,38,.72) 55%, rgba(3,48,38,.35) 100%),
+    url("/assets/images/backgrounds/fundo-ondas-verdes.jpg") right center / cover no-repeat;
+  color: #f3ead8;
+}
+.page-hero--clinicas .breadcrumb, .page-hero--clinicas .breadcrumb a { color: #cfc3a6; }
+.page-hero--clinicas .eyebrow { color: var(--marca-dourado-claro); }
+.page-hero--clinicas h1 { color: #fff; }
+.page-hero--clinicas h1 em { color: var(--marca-dourado-claro); }
+.page-hero--clinicas .lead { color: #e6dcc4; }
+.chrome-guia .page-hero--clinicas .button-outline {
+  background: rgba(250,246,238,.12); color: #fff; border-color: rgba(240,205,138,.7);
+}
+.chrome-guia .page-hero--clinicas .button-outline:hover { background: rgba(250,246,238,.24); }
+
+/* Seções diferenciadas por foto, com véu claro para leitura */
+.chrome-guia .section-ivory {
+  background:
+    linear-gradient(100deg, rgba(248,242,228,.96) 0%, rgba(248,242,228,.90) 58%, rgba(248,242,228,.72) 100%),
+    url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+}
+.chrome-guia .section-teal {
+  background:
+    linear-gradient(100deg, rgba(230,239,231,.96) 0%, rgba(230,239,231,.88) 55%, rgba(230,239,231,.62) 100%),
+    url("/assets/images/backgrounds/fundo-seda-bege.jpg") left center / cover no-repeat;
+}
+.chrome-guia .section-rose {
+  background:
+    linear-gradient(100deg, rgba(246,239,224,.96) 0%, rgba(246,239,224,.90) 55%, rgba(246,239,224,.68) 100%),
+    url("/assets/images/backgrounds/fundo-seda-bege.jpg") right bottom / cover no-repeat;
+}
+.chrome-guia .section-dark {
+  background:
+    linear-gradient(120deg, rgba(3,48,38,.93) 0%, rgba(3,48,38,.82) 60%, rgba(3,48,38,.62) 100%),
+    url("/assets/images/backgrounds/fundo-verde-laser.jpg") right center / cover no-repeat;
+}
+/* Seção sem classe de cor: seda bem leve, sem competir com as outras */
+.chrome-guia main > section.section:not(.section-ivory):not(.section-teal):not(.section-rose):not(.section-dark) {
+  background:
+    linear-gradient(180deg, rgba(255,253,248,.97), rgba(255,253,248,.93)),
+    url("/assets/images/backgrounds/fundo-seda-bege.jpg") center / cover no-repeat;
+}
+/* Faixa para clínicas, CTA final e rodapé nas ondas verdes */
+.chrome-guia .partner-band, .chrome-guia .final-cta {
+  background:
+    linear-gradient(120deg, rgba(3,48,38,.90) 0%, rgba(3,48,38,.74) 62%, rgba(3,48,38,.55) 100%),
+    url("/assets/images/backgrounds/fundo-ondas-verdes.jpg") right center / cover no-repeat;
+}
+.chrome-guia .site-footer {
+  background:
+    linear-gradient(150deg, rgba(2,36,27,.94) 0%, rgba(3,48,38,.88) 62%, rgba(3,48,38,.76) 100%),
+    url("/assets/images/backgrounds/fundo-ondas-verdes.jpg") right center / cover no-repeat;
+}
+/* Onda da dobra em tom sólido combinando com a foto da seção */
+.chrome-guia main > section.section-ivory::before { background: #f8f2e4; }
+.chrome-guia main > section.section-teal::before { background: #e6efe7; }
+.chrome-guia main > section.section-rose::before { background: #f6efe0; }
+.chrome-guia main > section.section-dark::before { background: #033026; }
+.chrome-guia main > section.section:not(.section-ivory):not(.section-teal):not(.section-rose):not(.section-dark)::before { background: #fffdf8; }
+.chrome-guia .site-footer::before { background: #02241b; }
+
+@media (max-width: 900px) {
+  /* No mobile o véu fica mais forte e vertical, foto como textura */
+  .chrome-guia .page-hero, .chrome-guia .page-hero--rose, .chrome-guia .page-hero--gold,
+  .chrome-guia .page-hero--teal, .chrome-guia .tecnologias-hero {
+    background:
+      linear-gradient(180deg, rgba(250,246,238,.96) 0%, rgba(250,246,238,.88) 62%, rgba(250,246,238,.66) 100%),
+      url("/assets/images/backgrounds/fundo-seda-bege.jpg") right center / cover no-repeat;
+  }
+  .chrome-guia .tecnologias-hero {
+    background:
+      linear-gradient(180deg, rgba(250,246,238,.96) 0%, rgba(250,246,238,.90) 62%, rgba(250,246,238,.72) 100%),
+      url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+  }
+  body.chrome-guia section.page-hero--cidade {
+    background:
+      linear-gradient(180deg, rgba(3,48,38,.95) 0%, rgba(3,48,38,.86) 62%, rgba(3,48,38,.68) 100%),
+      url("/assets/images/backgrounds/fundo-verde-laser.jpg") 72% center / cover no-repeat;
+  }
+  .chrome-guia .page-hero--clinicas {
+    background:
+      linear-gradient(180deg, rgba(3,48,38,.94) 0%, rgba(3,48,38,.84) 62%, rgba(3,48,38,.66) 100%),
+      url("/assets/images/backgrounds/fundo-ondas-verdes.jpg") right center / cover no-repeat;
+  }
+  .chrome-guia .section-ivory {
+    background:
+      linear-gradient(180deg, rgba(248,242,228,.97) 0%, rgba(248,242,228,.93) 60%, rgba(248,242,228,.86) 100%),
+      url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+  }
+  .chrome-guia .section-teal {
+    background:
+      linear-gradient(180deg, rgba(230,239,231,.97) 0%, rgba(230,239,231,.92) 60%, rgba(230,239,231,.84) 100%),
+      url("/assets/images/backgrounds/fundo-seda-bege.jpg") left center / cover no-repeat;
+  }
+  .chrome-guia .section-rose {
+    background:
+      linear-gradient(180deg, rgba(246,239,224,.97) 0%, rgba(246,239,224,.93) 60%, rgba(246,239,224,.86) 100%),
+      url("/assets/images/backgrounds/fundo-seda-bege.jpg") right bottom / cover no-repeat;
+  }
+}
+
+/* Busca colada embaixo: tipos no meio absorvem o espaço livre */
+.hero-tipos { margin-block: auto; }
+.hero-busca { margin-top: clamp(18px, 3svh, 30px); }
+/* Fotos de background mais presentes, véu só onde o texto está */
+.chrome-guia .page-hero, .chrome-guia .page-hero--rose, .chrome-guia .page-hero--gold,
+.chrome-guia .page-hero--teal {
+  background:
+    linear-gradient(96deg, rgba(250,246,238,.93) 0%, rgba(250,246,238,.72) 52%, rgba(250,246,238,.16) 100%),
+    url("/assets/images/backgrounds/fundo-seda-bege.jpg") right center / cover no-repeat;
+}
+.chrome-guia .tecnologias-hero {
+  background:
+    linear-gradient(96deg, rgba(250,246,238,.94) 0%, rgba(250,246,238,.76) 50%, rgba(250,246,238,.14) 100%),
+    url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+}
+body.chrome-guia section.page-hero--cidade {
+  background:
+    linear-gradient(96deg, rgba(3,48,38,.90) 0%, rgba(3,48,38,.66) 52%, rgba(3,48,38,.20) 100%),
+    url("/assets/images/backgrounds/fundo-verde-laser.jpg") right center / cover no-repeat;
+}
+.chrome-guia .section-ivory {
+  background:
+    linear-gradient(100deg, rgba(248,242,228,.94) 0%, rgba(248,242,228,.86) 58%, rgba(248,242,228,.58) 100%),
+    url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+}
+.chrome-guia .section-teal {
+  background:
+    linear-gradient(100deg, rgba(230,239,231,.94) 0%, rgba(230,239,231,.84) 55%, rgba(230,239,231,.50) 100%),
+    url("/assets/images/backgrounds/fundo-seda-bege.jpg") left center / cover no-repeat;
+}
+.chrome-guia .section-rose {
+  background:
+    linear-gradient(100deg, rgba(246,239,224,.94) 0%, rgba(246,239,224,.86) 55%, rgba(246,239,224,.54) 100%),
+    url("/assets/images/backgrounds/fundo-seda-bege.jpg") right bottom / cover no-repeat;
+}
+@media (max-width: 900px) {
+  .chrome-guia .page-hero, .chrome-guia .page-hero--rose, .chrome-guia .page-hero--gold,
+  .chrome-guia .page-hero--teal {
+    background:
+      linear-gradient(180deg, rgba(250,246,238,.94) 0%, rgba(250,246,238,.84) 62%, rgba(250,246,238,.52) 100%),
+      url("/assets/images/backgrounds/fundo-seda-bege.jpg") right center / cover no-repeat;
+  }
+  .chrome-guia .tecnologias-hero {
+    background:
+      linear-gradient(180deg, rgba(250,246,238,.94) 0%, rgba(250,246,238,.85) 62%, rgba(250,246,238,.56) 100%),
+      url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+  }
+  body.chrome-guia section.page-hero--cidade {
+    background:
+      linear-gradient(180deg, rgba(3,48,38,.92) 0%, rgba(3,48,38,.80) 62%, rgba(3,48,38,.52) 100%),
+      url("/assets/images/backgrounds/fundo-verde-laser.jpg") 78% center / cover no-repeat;
+  }
+  .chrome-guia .section-ivory {
+    background:
+      linear-gradient(180deg, rgba(248,242,228,.95) 0%, rgba(248,242,228,.90) 60%, rgba(248,242,228,.76) 100%),
+      url("/assets/images/backgrounds/fundo-clinica-verde.jpg") right center / cover no-repeat;
+  }
+  .chrome-guia .section-teal {
+    background:
+      linear-gradient(180deg, rgba(230,239,231,.95) 0%, rgba(230,239,231,.89) 60%, rgba(230,239,231,.72) 100%),
+      url("/assets/images/backgrounds/fundo-seda-bege.jpg") left center / cover no-repeat;
+  }
+  .chrome-guia .section-rose {
+    background:
+      linear-gradient(180deg, rgba(246,239,224,.95) 0%, rgba(246,239,224,.90) 60%, rgba(246,239,224,.74) 100%),
+      url("/assets/images/backgrounds/fundo-seda-bege.jpg") right bottom / cover no-repeat;
+  }
+}
+
+/* Para clínicas escuro vence o véu claro genérico do page-hero */
+body.chrome-guia section.page-hero--clinicas {
+  background:
+    linear-gradient(96deg, rgba(3,48,38,.92) 0%, rgba(3,48,38,.72) 55%, rgba(3,48,38,.35) 100%),
+    url("/assets/images/backgrounds/fundo-ondas-verdes.jpg") right center / cover no-repeat;
+  color: #f3ead8;
+}
+@media (max-width: 900px) {
+  body.chrome-guia section.page-hero--clinicas {
+    background:
+      linear-gradient(180deg, rgba(3,48,38,.94) 0%, rgba(3,48,38,.84) 62%, rgba(3,48,38,.62) 100%),
+      url("/assets/images/backgrounds/fundo-ondas-verdes.jpg") right center / cover no-repeat;
+  }
+}
+
+/* Hero sem padding extra: busca termina com margem da dobra, sem cortar */
+.hero { padding-block: 0; }
+.hero-coluna { padding-bottom: 28px; }
+@media (max-width: 900px) {
+  .hero-coluna { padding-bottom: 24px; }
+}

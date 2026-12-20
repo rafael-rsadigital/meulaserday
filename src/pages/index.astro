@@ -169,7 +169,7 @@ const schema = {
         <p class="eyebrow">No guia</p>
         <h2>Próximas datas</h2>
         <p>
-          Algumas clínicas atendem toda semana. As demais atendem no Laser Day, em data
+          Algumas clínicas têm atendimento semanal. As demais atendem no Laser Day, em data
           programada. Horário, áreas e valores você confirma com a clínica.
         </p>
       </div>
@@ -180,7 +180,7 @@ const schema = {
               {agendaVisivel.map((c) => (
                 <li>
                   <a class="agenda-linha" href={urlClinica(c)} tabindex={volta > 0 ? -1 : undefined}>
-                    <strong>{c.proximaDataISO ? dataCurta(c.proximaDataISO) : 'Toda semana'}</strong>
+                    <strong>{c.proximaDataISO ? dataCurta(c.proximaDataISO) : 'Semanal'}</strong>
                     <span class="agenda-tipo">Depilação</span>
                     <span class="agenda-local">{c.bairro} – {c.cidade}</span>
                     <span class="agenda-seta" aria-hidden="true">→</span>

@@ -439,7 +439,7 @@ export const clinicas: Clinica[] = [
     tecnologia: 'Ácrus (HTM)',
     tecnologiaSlug: 'acrus-htm',
     modelo: 'equipamento-proprio',
-    cardMeta: 'Toda semana',
+    cardMeta: 'Semanal',
     resumoCard:
       'Depilação a laser na Enseada, em Guarujá. Você agenda no horário que couber.',
     siteOficial: 'https://www.esteticagraziellediniz.com.br/',
