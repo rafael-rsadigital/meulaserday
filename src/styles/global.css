@@ -2764,3 +2764,22 @@ body.chrome-guia section.page-hero--clinicas {
 @media (max-width: 900px) {
   .hero-coluna { padding-bottom: 24px; }
 }
+
+/* ===== Ajustes 20/12 (6): busca mais acima, dobra com 2 ondas, crédito ===== */
+/* Barra de busca uns 2 parágrafos acima da dobra */
+.hero-coluna { padding-bottom: clamp(76px, 10svh, 96px); }
+@media (max-width: 900px) {
+  .hero-coluna { padding-bottom: 72px; }
+}
+/* Dobra ondulada: 2 ondulações longas e lisas */
+.chrome-guia main > section:not(.hero):not(.page-hero)::before,
+.chrome-guia .site-footer::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30 L0 16 C 240 2, 480 30, 720 16 C 960 2, 1200 30, 1440 16 L1440 30 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30 L0 16 C 240 2, 480 30, 720 16 C 960 2, 1200 30, 1440 16 L1440 30 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+/* Tipos da hero subindo um pouquinho mais rápido */
+.hero-tipos-trilha { animation-duration: 24s; }
+/* Crédito das clínicas: sem sublinhado, texto branco, domínio na cor atual */
+.op-desenvolvido a { color: #fff; text-decoration: none; }
+.op-desenvolvido a span:first-child { color: #ffd97a; }
+.op-desenvolvido a:hover { color: #fff; text-decoration: none; }
