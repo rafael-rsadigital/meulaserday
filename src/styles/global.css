@@ -3083,25 +3083,25 @@ body.chrome-guia section.page-hero--clinicas {
    Estrutura fixa nas três clínicas, paleta própria de cada uma. */
 .op-letreiro {
   display: block; overflow: hidden; text-decoration: none;
-  background: linear-gradient(90deg, var(--lp-escura), color-mix(in srgb, var(--lp-escura) 78%, black));
-  color: #fff; border-block: 1px solid color-mix(in srgb, var(--lp-sec) 65%, transparent);
-  padding-block: 10px;
+  background: linear-gradient(90deg, #c9971c, #e0aa22 55%, #c9971c);
+  color: #2a1e03; border-block: 1px solid rgba(42, 30, 3, .28);
+  padding-block: 6px;
   -webkit-mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
   mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
 }
 .op-letreiro-trilha {
   display: flex; width: max-content; white-space: nowrap;
-  animation: op-letreiro-rola 26s linear infinite;
+  animation: op-letreiro-rola 34s linear infinite;
   will-change: transform;
 }
 .op-letreiro:hover .op-letreiro-trilha,
 .op-letreiro:focus-visible .op-letreiro-trilha { animation-play-state: paused; }
 .op-letreiro-item {
   display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
-  font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 500;
+  font-family: "Fraunces", Georgia, serif; font-size: 15.5px; font-weight: 600;
   letter-spacing: .01em;
 }
-.op-letreiro-ponto { color: var(--lp-sec); font-size: 12px; }
+.op-letreiro-ponto { color: rgba(42, 30, 3, .72); font-size: 11px; }
 @keyframes op-letreiro-rola {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -3169,7 +3169,7 @@ body.chrome-guia section.page-hero--clinicas {
 .op-guia-barra span { font-size: 15px; letter-spacing: .02em; }
 .op-guia-barra:focus-visible { outline: 3px solid #f0cd8a; outline-offset: -3px; }
 @media (max-width: 640px) {
-  .op-letreiro-item { font-size: 15.5px; }
+  .op-letreiro-item { font-size: 14.5px; }
   .op-guia-barra { padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
   .op-guia-barra img { width: 170px; }
 }
