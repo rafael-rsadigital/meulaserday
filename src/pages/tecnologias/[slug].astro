@@ -1,0 +1,283 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clinicas, urlClinica } from '../../data/clinicas';
+import { categorias } from '../../data/tecnologias';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const categoria of categorias) {
+    paths.push({
+      params: { slug: categoria.slugPagina },
+      props: { tipo: 'categoria', categoria },
+    });
+    for (const tecnologia of categoria.tecnologias) {
+      paths.push({
+        params: { slug: tecnologia.slug },
+        props: { tipo: 'tecnologia', categoria, tecnologia },
+      });
+    }
+  }
+  paths.push({ params: { slug: 'preparo-sessoes-e-cuidados' }, props: { tipo: 'preparo' } });
+  return paths;
+}
+
+const { tipo, categoria, tecnologia } = Astro.props;
+const slug = Astro.params.slug;
+const caminho = `/tecnologias/${slug}/`;
+const urlPagina = `https://www.meulaserday.com.br${caminho}`;
+const nomePagina =
+  tipo === 'preparo'
+    ? 'Preparo, sessões e cuidados'
+    : tipo === 'categoria'
+      ? categoria.titulo
+      : `${tecnologia.nome}${tecnologia.fabricante ? ` (${tecnologia.fabricante})` : ''}`;
+const descricaoPagina =
+  tipo === 'preparo'
+    ? 'Como se preparar para o Laser Day, o que esperar da sessão, dor, número de sessões e cuidados depois do atendimento.'
+    : tipo === 'categoria'
+      ? categoria.descricao
+      : tecnologia.uso;
+const tituloSeo =
+  tipo === 'preparo'
+    ? 'Preparo, sessões e cuidados no Laser Day | Meu Laser Day'
+    : tipo === 'categoria'
+      ? `${categoria.titulo} no Laser Day | Meu Laser Day`
+      : `${nomePagina} no Laser Day | Meu Laser Day`;
+const clinicasRelacionadas =
+  tipo === 'tecnologia' ? clinicas.filter((clinica) => clinica.tecnologiaSlug === tecnologia.slug) : [];
+const outrasCategorias = categorias.filter((item) => item.slugPagina !== categoria?.slugPagina);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${urlPagina}#pagina`,
+      name: nomePagina,
+      url: urlPagina,
+      inLanguage: 'pt-BR',
+      description: descricaoPagina,
+      isPartOf: { '@id': 'https://www.meulaserday.com.br/tecnologias/#pagina' },
+      ...(tipo === 'categoria'
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: categoria.tecnologias.length,
+              itemListElement: categoria.tecnologias.map((item, indice) => ({
+                '@type': 'ListItem',
+                position: indice + 1,
+                name: item.nome,
+                url: `https://www.meulaserday.com.br/tecnologias/${item.slug}/`,
+              })),
+            },
+          }
+        : {}),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://www.meulaserday.com.br/' },
+        { '@type': 'ListItem', position: 2, name: 'Tecnologias de Laser Day', item: 'https://www.meulaserday.com.br/tecnologias/' },
+        ...(tipo === 'tecnologia'
+          ? [
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: categoria.titulo,
+                item: `https://www.meulaserday.com.br/tecnologias/${categoria.slugPagina}/`,
+              },
+              { '@type': 'ListItem', position: 4, name: nomePagina, item: urlPagina },
+            ]
+          : [{ '@type': 'ListItem', position: 3, name: nomePagina, item: urlPagina }]),
+      ],
+    },
+  ],
+};
+---
+
+<Base
+  title={tituloSeo}
+  description={descricaoPagina}
+  canonicalPath={caminho}
+  paginaAtual="tecnologias"
+  ogImage={categoria?.imagem}
+  ogImageAlt={categoria?.imagemAlt}
+  schema={schema}
+>
+  <section class="page-hero page-hero--gold tecnologias-hero">
+    <div class="wrap">
+      <p class="breadcrumb">
+        <a href="/">Início</a> · <a href="/tecnologias/">Tecnologias</a>
+        {tipo === 'tecnologia' && <> · <a href={`/tecnologias/${categoria.slugPagina}/`}>{categoria.titulo}</a></>}
+      </p>
+      <p class="eyebrow">
+        {tipo === 'preparo' ? 'Antes de agendar' : tipo === 'categoria' ? 'Laser Day por objetivo' : categoria.titulo}
+      </p>
+      <h1>{nomePagina}</h1>
+      <p class="lead">{descricaoPagina}</p>
+      {tipo === 'tecnologia' && <p class="tecnologia-pagina-spec">{tecnologia.especificacao}</p>}
+    </div>
+  </section>
+
+  {
+    tipo === 'categoria' && (
+      <section class="section section-ivory">
+        <div class="wrap tecnologias-pagina">
+          <img
+            class="tecnologias-categoria-img tecnologias-pagina-img"
+            src={categoria.imagem}
+            alt={categoria.imagemAlt}
+            width="900"
+            height="675"
+            loading="lazy"
+            decoding="async"
+          />
+          <h2>Tecnologias de {categoria.titulo.toLowerCase()}</h2>
+          <ul class="tecnologias-indice-lista tecnologias-pagina-lista">
+            {categoria.tecnologias.map((item) => (
+              <li>
+                <a href={`/tecnologias/${item.slug}/`}>
+                  <span>{item.nome}{item.fabricante ? ` (${item.fabricante})` : ''}</span>
+                  <small>{item.especificacao} · {item.uso}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            O nome do equipamento ajuda a comparar, mas a indicação depende da avaliação.
+            Antes de fechar, confirme quem atende, qual tecnologia será usada e quais
+            cuidados entram no seu caso. Veja também{' '}
+            <a href="/tecnologias/preparo-sessoes-e-cuidados/">preparo, sessões e cuidados</a>.
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    tipo === 'tecnologia' && (
+      <section class="section section-ivory">
+        <div class="wrap tecnologias-pagina">
+          <img
+            class="tecnologias-categoria-img tecnologias-pagina-img"
+            src={categoria.imagem}
+            alt={categoria.imagemAlt}
+            width="900"
+            height="675"
+            loading="lazy"
+            decoding="async"
+          />
+          <h2>Para que serve</h2>
+          <p>{tecnologia.uso}</p>
+          <p>{categoria.descricao}</p>
+          <h2>Antes de agendar</h2>
+          <p>
+            Indicação, parâmetros, número de sessões e cuidados mudam conforme a pele, a
+            área tratada e o objetivo. É a avaliação na clínica que define se {tecnologia.nome}
+            {' '}é a tecnologia indicada para você. Leia{' '}
+            <a href="/tecnologias/preparo-sessoes-e-cuidados/">preparo, sessões e cuidados</a>{' '}
+            e compare com as outras tecnologias de{' '}
+            <a href={`/tecnologias/${categoria.slugPagina}/`}>{categoria.titulo.toLowerCase()}</a>.
+          </p>
+          {clinicasRelacionadas.length > 0 && (
+            <>
+              <h2>No guia</h2>
+              <ul class="cidade-lista">
+                {clinicasRelacionadas.map((clinica) => (
+                  <li>
+                    <a class="cidade-linha" href={urlClinica(clinica)}>
+                      <span class="cidade-linha-nome">{clinica.nome}</span>
+                      <span class="cidade-linha-local">{clinica.bairro}, {clinica.cidade} – {clinica.estado}</span>
+                      <span class="cidade-linha-meta">{clinica.tecnologia}</span>
+                      <span class="agenda-seta" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <h2>Outras tecnologias do mesmo objetivo</h2>
+          <ul class="tecnologias-indice-lista">
+            {categoria.tecnologias
+              .filter((item) => item.slug !== tecnologia.slug)
+              .map((item) => (
+                <li>
+                  <a href={`/tecnologias/${item.slug}/`}>
+                    <span>{item.nome}{item.fabricante ? ` (${item.fabricante})` : ''}</span>
+                    <small>{item.especificacao}</small>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    tipo === 'preparo' && (
+      <section class="section section-ivory">
+        <div class="wrap tecnologias-pagina">
+          <h2>Como se preparar</h2>
+          <p>
+            As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o
+            pelo pela raiz nos dias antes (nada de cera ou pinça), proteja a pele do sol e
+            conte se usa algum medicamento ou produto na região. Fez algum procedimento na
+            pele há pouco tempo? Fale antes de agendar, é a avaliação que diz se agora é o
+            momento certo.
+          </p>
+          <h2>Dói? Quantas sessões?</h2>
+          <p>
+            Depende da área e da sua sensibilidade; o mais comum é sentir o calor e uns
+            beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a
+            região, a espessura do pelo, o tom de pele e como seu corpo responde.
+          </p>
+          <h2>Depois da sessão</h2>
+          <p>
+            Siga o que a profissional te passar. O básico costuma ser proteger a pele do sol e
+            observar como a região reage. Notou algo fora do esperado? Fale com a clínica que
+            te atendeu.
+          </p>
+          <h2>Como escolher onde fazer</h2>
+          <p>
+            Confirme quem atende, onde fica, qual a próxima data, quais áreas entram e quanto
+            custa. Promessa de resultado garantido ou de acabar com os pelos em poucas sessões
+            é sinal para desconfiar. Para entender os equipamentos, volte ao{' '}
+            <a href="/tecnologias/">índice de tecnologias</a>.
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section-teal">
+    <div class="wrap tecnologias-pagina">
+      <div class="section-head tecnologias-head">
+        <p class="eyebrow">Continue no guia</p>
+        <h2>Outros tipos de Laser Day</h2>
+      </div>
+      <ul class="tipos-laser-home">
+        {outrasCategorias.map((item) => (
+          <li><a href={`/tecnologias/${item.slugPagina}/`}>{item.titulo}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-fit-short">
+    <div class="wrap">
+      <div class="partner-band">
+        <p class="eyebrow">Antes de agendar</p>
+        <h2>Equipamento não substitui <em style="color:#f0cd8a">avaliação.</em></h2>
+        <p>
+          O nome da tecnologia ajuda a entender o tratamento, mas quem define indicação,
+          parâmetros, sessões e cuidados é a clínica, depois de avaliar você.
+        </p>
+        <div class="partner-actions">
+          <a class="button button-light" href="/#proximos">Ver próximas datas</a>
+          <a class="button button-outline" href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -40,14 +40,14 @@ const faqHome = [
     pergunta: 'Como me preparar para a sessão de depilação a laser?',
     resposta:
       'As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol e conte se usa algum medicamento ou produto na região.',
-    link: '/tecnologias/#preparo',
+    link: '/tecnologias/preparo-sessoes-e-cuidados/',
     linkRotulo: 'Preparo completo',
   },
   {
     pergunta: 'Depilação a laser dói? Quantas sessões são necessárias?',
     resposta:
       'Depende da área e da sua sensibilidade; o mais comum é sentir o calor e uns beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a espessura do pelo, o tom de pele e como seu corpo responde.',
-    link: '/tecnologias/#sessoes',
+    link: '/tecnologias/preparo-sessoes-e-cuidados/',
     linkRotulo: 'Dor e sessões',
   },
   {
@@ -68,7 +68,7 @@ const faqHome = [
     pergunta: 'O que é um Laser Day de multiplataformas?',
     resposta:
       'É quando a clínica trabalha com uma plataforma que tem várias ponteiras intercambiáveis, como Etherea-MX, Harmony XL ou Fotona. No mesmo dia, ela consegue atender protocolos diferentes, por exemplo vasinhos, manchas, flacidez, cicatrizes e rejuvenescimento, sempre conforme a avaliação.',
-    link: '/tecnologias/#multiplataformas',
+    link: '/tecnologias/multiplataformas/',
     linkRotulo: 'Multiplataformas',
   },
   {
@@ -129,17 +129,23 @@ const schema = {
           Aqui você encontra clínicas que realizam <strong class="lead-destaque">Laser Day</strong> na sua cidade.
         </p>
       </div>
-      <ul class="hero-tipos" aria-label="Tipos de Laser Day no guia">
-        <li>Depilação a Laser</li>
-        <li>Laser Lavieen</li>
-        <li>Rejuvenescimento</li>
-        <li>CO2 fracionado</li>
-        <li>Remoção de tatuagem</li>
-        <li>Vascular</li>
-        <li>Íntimo</li>
-        <li>Capilar</li>
-        <li>Multiplataformas</li>
-      </ul>
+      <div class="hero-tipos" aria-label="Tipos de Laser Day no guia">
+        <div class="hero-tipos-trilha">
+          {[0, 1].map((volta) => (
+            <ul class="hero-tipos-lista" aria-hidden={volta > 0 ? 'true' : undefined}>
+              <li>Depilação a Laser</li>
+              <li>Laser Lavieen</li>
+              <li>Rejuvenescimento</li>
+              <li>CO2 fracionado</li>
+              <li>Remoção de tatuagem</li>
+              <li>Vascular</li>
+              <li>Íntimo</li>
+              <li>Capilar</li>
+              <li>Multiplataformas</li>
+            </ul>
+          ))}
+        </div>
+      </div>
       <div class="hero-busca">
         <p class="hero-busca-rotulo">Pesquise pelo nome do bairro ou cidade</p>
         <form class="search-box" id="busca-home" role="search">
@@ -202,12 +208,12 @@ const schema = {
       </div>
       <ul class="tipos-laser-home">
         <li><a href="/blog/depilacao-a-laser/">Depilação a laser</a></li>
-        <li><a href="/tecnologias/#rejuvenescimento">Rejuvenescimento</a></li>
-        <li><a href="/tecnologias/#manchas-tatuagem">Manchas e remoção de tatuagem</a></li>
-        <li><a href="/tecnologias/#vascular">Vascular</a></li>
-        <li><a href="/tecnologias/#intimo">Íntimo</a></li>
-        <li><a href="/tecnologias/#capilar">Capilar</a></li>
-        <li><a href="/tecnologias/#multiplataformas">Multiplataformas</a></li>
+        <li><a href="/tecnologias/rejuvenescimento/">Rejuvenescimento</a></li>
+        <li><a href="/tecnologias/manchas-e-remocao-de-tatuagem/">Manchas e remoção de tatuagem</a></li>
+        <li><a href="/tecnologias/vascular/">Vascular</a></li>
+        <li><a href="/tecnologias/estetica-intima/">Íntimo</a></li>
+        <li><a href="/tecnologias/terapia-capilar/">Capilar</a></li>
+        <li><a href="/tecnologias/multiplataformas/">Multiplataformas</a></li>
       </ul>
     </div>
   </section>
@@ -303,7 +309,35 @@ const schema = {
   </script>
   <script>
     const agendaRolante = document.getElementById('agenda-rolante');
-    agendaRolante?.addEventListener('touchstart', () => agendaRolante.classList.add('pausada'), { passive: true });
-    agendaRolante?.addEventListener('touchend', () => agendaRolante.classList.remove('pausada'), { passive: true });
+    if (agendaRolante) {
+      const reduzMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pausadaAte = 0;
+      let ultimoTempo = performance.now();
+      const alturaDaVolta = () => agendaRolante.scrollHeight / 4;
+      const pausar = () => { pausadaAte = performance.now() + 2600; };
+      // Toque, roda do mouse e foco pausam o automático, mas a rolagem manual continua livre.
+      ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((evento) =>
+        agendaRolante.addEventListener(evento, pausar, { passive: true }),
+      );
+      agendaRolante.addEventListener('mouseenter', pausar);
+      agendaRolante.addEventListener('scroll', () => {
+        const volta = alturaDaVolta();
+        if (!volta) return;
+        if (agendaRolante.scrollTop >= volta * 2) agendaRolante.scrollTop -= volta;
+        else if (agendaRolante.scrollTop <= 0) agendaRolante.scrollTop += volta;
+      }, { passive: true });
+      agendaRolante.scrollTop = alturaDaVolta();
+      if (!reduzMotion) {
+        const rolar = (agora) => {
+          const delta = Math.min(agora - ultimoTempo, 50);
+          ultimoTempo = agora;
+          if (agora >= pausadaAte && !agendaRolante.matches(':hover')) {
+            agendaRolante.scrollTop += delta * 0.022;
+          }
+          requestAnimationFrame(rolar);
+        };
+        requestAnimationFrame(rolar);
+      }
+    }
   </script>
 </Base>
