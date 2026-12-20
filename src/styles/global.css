@@ -3170,11 +3170,12 @@ body.chrome-guia section.page-hero--clinicas {
 }
 .op-data-cta { font-size: 14px; font-weight: 700; color: rgba(255, 250, 242, .86); }
 .op-contatos-botoes {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
   padding-top: clamp(28px, 4svh, 40px);
 }
 .op-contato-botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: min(100%, 360px); box-sizing: border-box;
   min-height: 48px; padding: 12px 22px;
   color: #fffaf2; text-decoration: none; font-weight: 700; font-size: 15px;
   border: 1px solid color-mix(in srgb, var(--lp-sec) 62%, transparent);
