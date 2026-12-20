@@ -422,7 +422,7 @@ const schema = {
         <img src={c.foto} alt={c.fotoAlt} width={c.fotoLargura} height={c.fotoAltura} loading="lazy" />
       </figure>
       <div>
-        <p class="eyebrow lp-eyebrow">{onepage ? 'Sobre' : `Eu sou ${c.profissional}`}</p>
+        {!onepage && <p class="eyebrow lp-eyebrow">{`Eu sou ${c.profissional}`}</p>}
         <h2>{c.sobreTitulo}</h2>
         {c.sobre.map((paragrafo) => <p class="lp-texto">{paragrafo}</p>)}
         {onepage ? (
@@ -443,7 +443,6 @@ const schema = {
     <section class="section lp-section lp-section-tinta" id="servicos">
       <div class="wrap">
         <div class="section-head lp-head">
-          <p class="eyebrow lp-eyebrow">Serviços</p>
           <h2>Serviços</h2>
           <p>Toque em um serviço para perguntar valores e horários no WhatsApp.</p>
         </div>
@@ -504,7 +503,6 @@ const schema = {
     <section class="section lp-section lp-section-clara op-laser" id="laser-day">
       <div class="wrap">
         <div class="section-head lp-head">
-          <p class="eyebrow lp-eyebrow">Laser Day</p>
           <h2>Laser Day: como funciona</h2>
         </div>
         <div class="op-laser-grid">
@@ -614,7 +612,7 @@ const schema = {
         {c.galeria.length > 0 && (
           <>
             <div class="section-head lp-head">
-              <p class="eyebrow lp-eyebrow">{onepage ? 'Galeria' : 'Fotos'}</p>
+              {!onepage && <p class="eyebrow lp-eyebrow">Fotos</p>}
               <h2>{onepage ? 'Galeria' : 'Meu espaço e meu atendimento'}</h2>
               {!onepage && <p>{c.galeriaDescricao ?? 'Um pouco do meu atendimento.'}</p>}
             </div>
@@ -651,7 +649,6 @@ const schema = {
         {onepage && c.galeria.length === 0 && storyItems.length > 0 && (
           <>
             <div class="section-head lp-head">
-              <p class="eyebrow lp-eyebrow">Galeria</p>
               <h2>Galeria</h2>
             </div>
             <div class="story-embed" data-story-embed role="region" aria-label={`Galeria de fotos de ${c.nome}`}>
@@ -704,7 +701,7 @@ const schema = {
     <section class="section lp-section lp-section-tinta" id="avaliacoes">
       <div class="wrap">
         <div class="section-head lp-head">
-          <p class="eyebrow lp-eyebrow">{onepage ? 'Avaliações' : 'Avaliações no Google'}</p>
+          {!onepage && <p class="eyebrow lp-eyebrow">Avaliações no Google</p>}
           <h2>O que dizem as clientes</h2>
           <details class="reviews-badge">
             <summary>
@@ -785,7 +782,7 @@ const schema = {
   <section class="section lp-section lp-section-tinta" id="duvidas">
     <div class="wrap">
       <div class="section-head lp-head">
-        <p class="eyebrow lp-eyebrow">{onepage ? 'Dúvidas' : 'Dúvidas'}</p>
+        {!onepage && <p class="eyebrow lp-eyebrow">Dúvidas</p>}
         <h2>Dúvidas frequentes</h2>
       </div>
       <div class="faq-list lp-faq">
@@ -803,7 +800,7 @@ const schema = {
   <section class="section lp-section lp-section-clara" id={onepage ? 'contato' : undefined}>
     <div class="wrap">
       <div class="final-cta lp-final">
-        <p class="eyebrow lp-eyebrow-claro">{c.bairro} · {c.cidade}</p>
+        {!onepage && <p class="eyebrow lp-eyebrow-claro">{c.bairro} · {c.cidade}</p>}
         <h2>
           {c.modelo === 'equipamento-proprio'
             ? 'Quer agendar seu horário?'
