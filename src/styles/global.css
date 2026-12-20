@@ -3140,55 +3140,61 @@ body.chrome-guia section.page-hero--clinicas {
   .op-guia-barra img { width: 170px; }
 }
 
-/* Contatos como segunda seção da onepage: faixa premium na cor escura
-   da clínica, itens em lista com filete, sem card genérico. */
+/* Onepage: data do Laser Day em faixa própria e contatos em botões
+   centralizados só com o título, sem título de seção. */
 .onepage .op-contatos {
   background:
-    radial-gradient(640px 300px at 96% -90px, color-mix(in srgb, var(--lp-sec) 34%, transparent), transparent 65%),
+    radial-gradient(640px 300px at 96% -90px, color-mix(in srgb, var(--lp-sec) 30%, transparent), transparent 65%),
     linear-gradient(150deg, var(--lp-escura), color-mix(in srgb, var(--lp-escura) 76%, black));
   color: #fffaf2;
-  padding-block: clamp(44px, 7svh, 68px);
+  padding-bottom: clamp(34px, 5svh, 48px);
 }
-.op-contatos-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  column-gap: clamp(28px, 4vw, 56px);
-  border-top: 1px solid rgba(255, 250, 242, .22);
+.op-data-faixa {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center;
+  gap: 6px 22px; text-align: center;
+  padding: 22px clamp(20px, 5vw, 56px);
+  color: inherit; text-decoration: none;
+  background: color-mix(in srgb, var(--lp-sec) 24%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--lp-sec) 58%, transparent);
+  transition: background var(--dur-ui) ease;
 }
-.op-contato-item {
-  display: flex; align-items: center; gap: 16px; min-height: 88px;
-  padding: 18px 2px; color: inherit; text-decoration: none;
-  border-bottom: 1px solid rgba(255, 250, 242, .22);
-  transition: background var(--dur-ui) ease, padding-left var(--dur-ui) ease;
-}
-.op-contato-item:hover { background: rgba(255, 255, 255, .055); padding-left: 10px; }
-.op-contato-item:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-sec) 75%, white); outline-offset: -3px; }
-.op-contato-icone {
-  flex: none; width: 46px; height: 46px; display: grid; place-items: center;
-  border: 1px solid color-mix(in srgb, var(--lp-sec) 72%, transparent); border-radius: 50%;
-  color: color-mix(in srgb, var(--lp-sec) 68%, white);
-}
-.op-contato-icone svg { width: 21px; height: 21px; }
-.op-contato-texto { display: grid; gap: 2px; min-width: 0; }
-.op-contato-rotulo {
+.op-data-faixa:hover { background: color-mix(in srgb, var(--lp-sec) 34%, transparent); }
+.op-data-faixa:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-sec) 75%, white); outline-offset: -3px; }
+.op-data-rotulo {
   font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
   color: color-mix(in srgb, var(--lp-sec) 66%, white);
 }
-.op-contato-texto strong {
-  font-family: "Lora", Georgia, serif; font-size: clamp(19px, 2vw, 22px);
-  font-weight: 500; line-height: 1.2; overflow-wrap: anywhere;
+.op-data-faixa strong {
+  font-family: "Lora", Georgia, serif; font-size: clamp(23px, 3vw, 30px);
+  font-weight: 500; line-height: 1.15;
 }
-.op-contato-texto small { color: rgba(255, 250, 242, .74); font-size: 14px; line-height: 1.4; }
-.op-contato-seta { margin-left: auto; color: color-mix(in srgb, var(--lp-sec) 72%, white); font-size: 20px; }
+.op-data-cta { font-size: 14px; font-weight: 700; color: rgba(255, 250, 242, .86); }
+.op-contatos-botoes {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  padding-top: clamp(28px, 4svh, 40px);
+}
+.op-contato-botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 12px 22px;
+  color: #fffaf2; text-decoration: none; font-weight: 700; font-size: 15px;
+  border: 1px solid color-mix(in srgb, var(--lp-sec) 62%, transparent);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .055);
+  transition: background var(--dur-ui) ease, border-color var(--dur-ui) ease, transform var(--dur-ui) ease;
+}
+.op-contato-botao svg { width: 19px; height: 19px; flex: none; color: color-mix(in srgb, var(--lp-sec) 68%, white); }
+.op-contato-botao:hover { background: rgba(255, 255, 255, .11); border-color: color-mix(in srgb, var(--lp-sec) 85%, transparent); }
+.op-contato-botao:active { transform: scale(.98); }
+.op-contato-botao:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-sec) 75%, white); outline-offset: 2px; }
 @media (max-width: 640px) {
-  .onepage .op-contatos { padding-block: 42px; }
-  .op-contato-item { min-height: 82px; gap: 14px; padding-block: 16px; }
-  .op-contato-icone { width: 42px; height: 42px; }
-  .op-contato-texto strong { font-size: 19px; }
+  .onepage .op-contatos { padding-bottom: 32px; }
+  .op-data-faixa { flex-direction: column; align-items: center; gap: 4px; padding-block: 20px; }
+  .op-contatos-botoes { padding-top: 26px; }
+  .op-contato-botao { padding-inline: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .op-contato-item { transition-duration: 1ms; }
+  .op-data-faixa, .op-contato-botao { transition-duration: 1ms; }
 }
-.onepage .op-contatos .eyebrow.lp-eyebrow-claro { color: color-mix(in srgb, var(--lp-sec) 45%, white); }
 
 /* Onepage enxuta 20/12: info pratica, servicos em topicos, Laser Day unico */
 .onepage .op-info { margin: 26px 0 0; border-top: 1px solid color-mix(in srgb, var(--lp-sec) 45%, transparent); }

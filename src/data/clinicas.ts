@@ -761,6 +761,13 @@ export const whatsappClinica = (c: Clinica) =>
         : `Olá, ${c.profissional.split(' ')[0]}! Vim pelo MeuLaserDay e quero saber a sua próxima data, as áreas e os valores da depilação a laser em ${c.cidade}.`,
   );
 
+/** WhatsApp a partir de um serviço da onepage: pede informação do procedimento clicado. */
+export const whatsappServico = (c: Clinica, servico: string) =>
+  whatsappLink(
+    c.whatsapp,
+    `Olá! Vim pelo seu link do MeuLaserDay e gostaria de informações sobre ${servico}.`,
+  );
+
 /** WhatsApp do Meu Laser Day (RSA Digital): cadastro de clínicas e interesse por cidade. */
 export const WHATSAPP_GUIA = '5512988052097';
 export const WHATSAPP_GUIA_EXIBICAO = '(12) 98805-2097';
