@@ -3041,3 +3041,41 @@ body.chrome-guia section.page-hero--clinicas {
   .chrome-guia .cidade-guia-card { transition: none; }
   .chrome-guia .cidade-guia-card:hover { transform: none; }
 }
+
+/* Busca da home: resultado legível sobre a foto, menor e mais arredondado */
+.chrome-guia .hero .search-result {
+  display: grid; gap: 10px; max-width: 560px; margin-top: 12px;
+  color: var(--marca-verde, #033026);
+}
+.chrome-guia .hero .search-result:empty { margin-top: 0; }
+.chrome-guia .hero .search-result .result-card {
+  padding: 16px 18px;
+  background: linear-gradient(145deg, rgba(255,253,248,.92), rgba(248,242,228,.84));
+  border: 1px solid rgba(240,205,138,.72);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(2,36,27,.28), inset 0 1px 0 rgba(255,255,255,.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+.chrome-guia .hero .search-result .result-card h3 {
+  margin: 0 0 5px; font-size: clamp(19px, 2vw, 22px); line-height: 1.15;
+  color: var(--marca-verde, #033026);
+}
+.chrome-guia .hero .search-result .result-card p {
+  margin: 0; font-size: 14.5px; line-height: 1.5; color: #52645d;
+}
+.chrome-guia .hero .search-result .result-actions {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px; margin-top: 13px;
+}
+.chrome-guia .hero .search-result .result-actions .button {
+  min-height: 42px; padding: 9px 12px; border-radius: 8px;
+  font-size: 14.5px; line-height: 1.15; text-align: center;
+}
+@media (max-width: 640px) {
+  .chrome-guia .hero .search-result { width: 100%; max-width: none; margin-inline: auto; text-align: left; }
+  .chrome-guia .hero .search-result .result-card { padding: 15px 16px; border-radius: 13px; }
+  .chrome-guia .hero .search-result .result-card h3 { font-size: 19px; }
+  .chrome-guia .hero .search-result .result-card p { font-size: 14px; }
+  .chrome-guia .hero .search-result .result-actions .button { padding-inline: 8px; font-size: 14px; }
+}
