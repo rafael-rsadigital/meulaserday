@@ -31,6 +31,15 @@ const h1Match = tituloH1.match(/^(.*?)\s*-?\s*(Estética.*)$/);
 const h1Marca = h1Match ? h1Match[1] : tituloH1;
 const h1Complemento = h1Match ? h1Match[2] : '';
 const whats = whatsappClinica(c);
+const dataCurta = c.proximaDataISO
+  ? c.proximaDataISO.split('-').reverse().join('/')
+  : c.proximaData;
+const letreiro =
+  c.modelo === 'equipamento-proprio'
+    ? 'Laser Day Semanal — agende seu horário!'
+    : dataCurta
+      ? `Próximo Laser Day em ${dataCurta} — agende seu horário!`
+      : 'Próximo Laser Day — agende seu horário!';
 const storyItems = c.galeria.length
   ? c.galeria
   : c.videos.map((video) => ({
@@ -310,6 +319,24 @@ const schema = {
     </header>
   )}
 
+  {onepage && (
+    <a
+      class="op-letreiro"
+      href={whats}
+      data-ga-event="clique_whatsapp_clinica"
+      data-ga-clinica={c.nome}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${letreiro} Falar no WhatsApp`}
+    >
+      <span class="op-letreiro-trilha" aria-hidden="true">
+        {Array.from({ length: 6 }).map(() => (
+          <span class="op-letreiro-item">{letreiro}<span class="op-letreiro-ponto">✦</span></span>
+        ))}
+      </span>
+    </a>
+  )}
+
   <section class="landing-hero lp-hero" id={onepage ? 'inicio' : undefined}>
     <div class="wrap">
       {!onepage && (
@@ -379,19 +406,6 @@ const schema = {
       </div>
     </div>
   </section>
-
-  {onepage && (
-    <section class="op-faixa" aria-label="Próximo Laser Day">
-      <div class="wrap op-faixa-inner">
-        <div>
-          <p class="op-faixa-rotulo">{c.modelo === 'equipamento-proprio' ? 'Laser Day' : 'Próximo Laser Day'}</p>
-          <p class="op-faixa-data">{c.proximaData ?? (c.modelo === 'equipamento-proprio' ? 'Semanal' : 'Data a confirmar')}</p>
-          <p class="op-faixa-local">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}{c.horarios ? ` · ${c.horarios}` : ''}</p>
-        </div>
-        <a class="button button-whats" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">Garantir meu horário</a>
-      </div>
-    </section>
-  )}
 
   <section class="section lp-section lp-section-clara" id="sobre">
     <div class="wrap two-col lp-sobre-grid">
@@ -757,9 +771,11 @@ const schema = {
           <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer">{c.instagram}</a>
         </nav>
       </div>
-      <p class="op-desenvolvido">
-        <a href="/para-clinicas/">Desenvolvido por <span>meulaserday.com.br</span> <span aria-hidden="true">↗</span></a>
-      </p>
+      <a class="op-guia-barra" href="/para-clinicas/" aria-label="Desenvolvido pelo guia MeuLaserDay — cadastre seu Laser Day">
+        <img src="/assets/images/logo-meulaserday.png" alt="MeuLaserDay" width="190" height="36" loading="lazy" />
+        <span>Desenvolvido pelo guia <strong>MeuLaserDay</strong></span>
+        <span class="op-guia-seta" aria-hidden="true">↗</span>
+      </a>
     </footer>
   )}
 

@@ -385,7 +385,7 @@ export const clinicas: Clinica[] = [
     diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 57 avaliações'],
     sobreTitulo: 'Mais de 8 anos cuidando de pele na Enseada',
     sessaoIntro:
-      'Aqui na clínica, a depilação a laser faz parte da rotina: você agenda no horário que couber na sua semana, sem esperar uma data única. Começamos pela avaliação, sem custo, em que defino com você áreas, parâmetros e o caminho do tratamento.',
+      'Aqui na clínica, a depilação a laser faz parte da rotina: o Laser Day é semanal, sem esperar uma data única. Começamos pela avaliação, sem custo, em que defino com você áreas, parâmetros e o caminho do tratamento.',
     sessaoPassos: [
       { titulo: 'Avaliação sem custo', texto: 'Conversamos sobre objetivo, pele e possibilidades. Eu te indico áreas e pacotes que fazem sentido, sem empurrar o que você não precisa.' },
       { titulo: 'Parâmetros para a sua pele', texto: 'Ajusto o Ácrus Triple Wave ao seu fototipo e às características da área. O resfriamento do aparelho ajuda no conforto durante a sessão.' },
@@ -527,7 +527,7 @@ export const clinicas: Clinica[] = [
       {
         pergunta: 'Preciso esperar uma data de Laser Day?',
         resposta:
-          'Não. Você agenda comigo no horário que couber: segunda a sexta, das 08h às 21h, e sábado, das 08h às 18h.',
+          'Não. O Laser Day aqui é semanal: segunda a sexta, das 08h às 21h, e sábado, das 08h às 18h.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser no Guarujá?',
