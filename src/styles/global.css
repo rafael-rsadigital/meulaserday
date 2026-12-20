@@ -3157,8 +3157,8 @@ body.chrome-guia section.page-hero--clinicas {
 /* Barra do guia no rodapé da onepage: presença evidente, sem poluir */
 .onepage .op-footer { padding-bottom: 0; }
 .op-guia-barra {
-  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 28px);
-  flex-wrap: wrap; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  text-align: center;
   margin-top: 8px; padding: 26px 20px calc(26px + env(safe-area-inset-bottom, 0px));
   background: #033026; color: #f3ead8; text-decoration: none;
   border-top: 1px solid rgba(240, 205, 138, .55);
@@ -3167,11 +3167,9 @@ body.chrome-guia section.page-hero--clinicas {
 .op-guia-barra:hover { background: #043a2e; }
 .op-guia-barra img { display: block; width: 190px; height: auto; }
 .op-guia-barra span { font-size: 15px; letter-spacing: .02em; }
-.op-guia-barra strong { color: #f0cd8a; font-weight: 700; }
-.op-guia-seta { color: #f0cd8a; font-size: 17px; }
 .op-guia-barra:focus-visible { outline: 3px solid #f0cd8a; outline-offset: -3px; }
 @media (max-width: 640px) {
   .op-letreiro-item { font-size: 15.5px; }
-  .op-guia-barra { flex-direction: column; gap: 10px; padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .op-guia-barra { padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
   .op-guia-barra img { width: 170px; }
 }
