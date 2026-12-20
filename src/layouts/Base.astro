@@ -36,6 +36,7 @@ const ogImagemAlt = ogImageAlt ?? 'Logotipo do MeuLaserDay';
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -58,6 +59,13 @@ const ogImagemAlt = ogImageAlt ?? 'Logotipo do MeuLaserDay';
     <meta name="twitter:image" content={new URL(ogImagem, Astro.site).href} />
     <meta name="twitter:image:alt" content={ogImagemAlt} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RE0SEB0PXX"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RE0SEB0PXX');
+    </script>
   </head>
   <body class={chrome === 'guia' ? 'chrome-guia' : 'chrome-proprio'}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -116,6 +124,22 @@ const ogImagemAlt = ogImageAlt ?? 'Logotipo do MeuLaserDay';
     )}
 
     <script>
+      // Eventos de clique do GA4: links marcados com data-ga-event e, sem marca,
+      // WhatsApp do guia e cadastro de clínica reconhecidos pelo destino.
+      document.addEventListener('click', (evento) => {
+        const link = evento.target.closest('a[href]');
+        if (!link || typeof window.gtag !== 'function') return;
+        let nome = link.dataset.gaEvent;
+        if (!nome && link.href.includes('wa.me/5512988052097')) nome = 'clique_whatsapp_guia';
+        if (!nome && new URL(link.href).pathname === '/para-clinicas/') nome = 'clique_cadastro_clinica';
+        if (!nome) return;
+        window.gtag('event', nome, {
+          clinica: link.dataset.gaClinica || undefined,
+          origem: link.dataset.gaOrigem || window.location.pathname,
+          link_texto: (link.textContent || '').trim().slice(0, 80),
+          link_destino: link.href,
+        });
+      });
       const toggle = document.querySelector('.menu-toggle');
       const nav = document.querySelector('.main-nav');
       toggle?.addEventListener('click', () => {

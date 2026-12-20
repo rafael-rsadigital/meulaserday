@@ -347,7 +347,7 @@ const schema = {
               {c.horarios ? ` · ${c.horarios}` : ''}
             </p>
             <div class="result-actions">
-              <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">
+              <a class="button button-whats" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">
                 Chamar no WhatsApp
               </a>
               <a class="button button-outline lp-button-outline" href="#localizacao">Como chegar</a>
@@ -388,7 +388,7 @@ const schema = {
           <p class="op-faixa-data">{c.proximaData ?? (c.modelo === 'equipamento-proprio' ? 'Semanal' : 'Data a confirmar')}</p>
           <p class="op-faixa-local">{c.endereco} · {c.bairro}, {c.cidade} – {c.estado}{c.horarios ? ` · ${c.horarios}` : ''}</p>
         </div>
-        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Garantir meu horário</a>
+        <a class="button button-whats" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">Garantir meu horário</a>
       </div>
     </section>
   )}
@@ -452,7 +452,7 @@ const schema = {
         </div>
       )}
       <div class="result-actions" style="margin-top:26px">
-        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+        <a class="button button-whats" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
         {!onepage && <a class="button button-outline lp-button-outline" href="/tecnologias/preparo-sessoes-e-cuidados/">Como me preparar</a>}
       </div>
     </div>
@@ -504,7 +504,7 @@ const schema = {
         {!c.areas && <p class="lp-texto">Áreas e valores eu te passo no WhatsApp, conforme o seu caso.</p>}
         {onepage && (
           <div class="result-actions" style="margin-top:22px">
-            <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
+            <a class="button button-whats" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
           </div>
         )}
       </div>
@@ -600,7 +600,7 @@ const schema = {
               <h3>{video.titulo}</h3>
               <p>{video.descricao}</p>
               <div class="result-actions">
-                <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+                <a class="button button-whats" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
               </div>
             </div>
           </div>
@@ -731,7 +731,7 @@ const schema = {
           </p>
         )}
         <div class="result-actions">
-          <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+          <a class="button button-whats" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
           {c.siteOficial && (
             <a class="button button-light" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site oficial</a>
           )}
@@ -768,6 +768,8 @@ const schema = {
     <a
       class="whats-flutuante"
       href={whats}
+      data-ga-event="clique_whatsapp_clinica"
+      data-ga-clinica={c.nome}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Falar com ${c.profissional} no WhatsApp`}
@@ -778,7 +780,7 @@ const schema = {
       <span>WhatsApp</span>
     </a>
   ) : (
-    <a class="button button-whats cta-fixo-mobile" href={whats} target="_blank" rel="noopener noreferrer">
+    <a class="button button-whats cta-fixo-mobile" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} target="_blank" rel="noopener noreferrer">
       Falar comigo no WhatsApp
     </a>
   )}

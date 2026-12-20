@@ -179,7 +179,7 @@ const schema = {
             <ul class="agenda-list" aria-hidden={volta > 0 ? 'true' : undefined}>
               {agendaVisivel.map((c) => (
                 <li>
-                  <a class="agenda-linha" href={urlClinica(c)} tabindex={volta > 0 ? -1 : undefined}>
+                  <a class="agenda-linha" href={urlClinica(c)} tabindex={volta > 0 ? -1 : undefined} data-ga-event="clique_proxima_data" data-ga-clinica={c.nome}>
                     <strong>{c.proximaDataISO ? dataCurta(c.proximaDataISO) : 'Semanal'}</strong>
                     <span class="agenda-tipo">Depilação</span>
                     <span class="agenda-local">{c.bairro} – {c.cidade}</span>
@@ -279,6 +279,12 @@ const schema = {
           normalizar(campo).includes(termo),
         ),
       );
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'busca_cidade_bairro', {
+          search_term: input.value.trim(),
+          resultados: encontradas.length,
+        });
+      }
       if (encontradas.length) {
         resultado.innerHTML = encontradas
           .map(
@@ -287,7 +293,7 @@ const schema = {
               <p>Depilação a laser no ${c.bairro}, em ${c.cidade} – ${c.estado}. Horário, áreas e valores pelo WhatsApp.</p>
               <div class="result-actions">
                 <a class="button button-dark" href="${c.url}">Ver clínica</a>
-                <a class="button button-whats" href="${c.whats}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="button button-whats" href="${c.whats}" target="_blank" rel="noopener noreferrer" data-ga-event="clique_whatsapp_clinica" data-ga-clinica="${c.nome}" data-ga-origem="busca-home">WhatsApp</a>
               </div>
             </div>`,
           )
@@ -300,7 +306,7 @@ const schema = {
           <h3>Ainda não tem em “${input.value.trim()}”</h3>
           <p>Deixe seu interesse e avisamos quando tiver clínica na sua cidade.</p>
           <div class="result-actions">
-            <a class="button button-whats" href="https://wa.me/${WHATSAPP_GUIA}?text=${mensagem}" target="_blank" rel="noopener noreferrer">Avisar interesse</a>
+            <a class="button button-whats" href="https://wa.me/${WHATSAPP_GUIA}?text=${mensagem}" target="_blank" rel="noopener noreferrer" data-ga-event="clique_whatsapp_guia" data-ga-origem="busca-sem-resultado">Avisar interesse</a>
             <a class="button button-outline" href="/#proximos">Ver próximas datas</a>
           </div>
         </div>`;

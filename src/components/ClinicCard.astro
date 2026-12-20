@@ -23,7 +23,7 @@ const busca = `${c.nome} ${c.profissional} ${c.cidade} ${c.estado} ${c.bairro} $
     <p class="clinic-card-tech"><span>Tecnologia:</span> {c.tecnologia}</p>
     <div class="clinic-card-actions">
       <a class="button button-dark" href={urlClinica(c)}>Ver clínica</a>
-      <a class="button button-whats" href={whatsappClinica(c)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="button button-whats" href={whatsappClinica(c)} target="_blank" rel="noopener noreferrer" data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome}>WhatsApp</a>
     </div>
   </div>
 </article>
