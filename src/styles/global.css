@@ -1743,6 +1743,13 @@ html:has(.onepage) { scroll-padding-top: 16px; }
   .onepage .hero-photo img { max-height: calc(100svh - 260px); }
 }
 
+/* Topo da onepage encaixa no início da rolagem: sem isso o snap do
+   desktop puxava a hero e cortava o logotipo ao abrir a página. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .op-header { scroll-snap-align: start; }
+  .onepage .landing-hero { scroll-snap-align: none; }
+}
+
 /* Faixa MENU mais fininha nas onepages */
 .op-menu-toggle { height: 36px; gap: 8px; font-size: 13px; letter-spacing: .18em; }
 .op-menu-icon { width: 16px; height: 16px; }

@@ -399,6 +399,13 @@ export const clinicas: Clinica[] = [
       'Além do laser, trabalho com drenagem linfática premium e tradicional, limpeza de pele e terapias faciais. Muita cliente chega por um tratamento e continua comigo nos outros, porque o atendimento é direto comigo, do começo ao fim.',
     ],
     slug: 'graziellediniz',
+    logo: {
+      src: '/assets/images/clinicas/graziellediniz/logo-grazielle-diniz.png',
+      alt: 'Grazielle Diniz Estética & Bem Estar',
+      largura: 603,
+      altura: 336,
+      fundo: '#eef6f1',
+    },
     nome: 'Grazielle Diniz - Estética e Depilação a Laser',
     h1: 'Grazielle Diniz - Estética e Depilação a Laser',
     profissional: 'Grazielle Diniz',
