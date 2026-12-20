@@ -11,7 +11,7 @@ interface Props {
   ogImageHeight?: number;
   schema?: unknown;
   preloadImage?: string;
-  paginaAtual?: 'tecnologias' | 'para-clinicas';
+  paginaAtual?: 'tecnologias' | 'para-clinicas' | 'blog';
   /** 'proprio' = site onepage da clínica: sem header/footer do guia. */
   chrome?: 'guia' | 'proprio';
   ogSiteName?: string;
@@ -69,8 +69,9 @@ const ano = new Date().getFullYear();
         <span></span><span></span>
       </button>
       <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
-        <a href="/tecnologias/" aria-current={paginaAtual === 'tecnologias' ? 'page' : undefined}>Tecnologias</a>
-        <a class="nav-cta" href="/para-clinicas/" aria-current={paginaAtual === 'para-clinicas' ? 'page' : undefined}>Para clínicas</a>
+        <a href="/tecnologias/" aria-current={paginaAtual === 'tecnologias' ? 'page' : undefined}>Conheça os tipos de laser</a>
+        <a href="/blog/" aria-current={paginaAtual === 'blog' ? 'page' : undefined}>Blog</a>
+        <a class="nav-cta" href="/para-clinicas/" aria-current={paginaAtual === 'para-clinicas' ? 'page' : undefined}>Cadastre seu Laser Day em nosso guia</a>
       </nav>
     </header>
     )}
@@ -88,8 +89,9 @@ const ano = new Date().getFullYear();
         </a>
         <nav class="footer-nav" aria-label="Links do rodapé">
           <a href="/#proximos">Próximas datas</a>
-          <a href="/tecnologias/">Tecnologias</a>
-          <a href="/para-clinicas/">Para clínicas</a>
+          <a href="/tecnologias/">Conheça os tipos de laser</a>
+          <a href="/blog/">Blog</a>
+          <a href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
         </nav>
         <p class="footer-note">
           O Meu Laser Day reúne clínicas que realizam Laser Day, em datas programadas ou

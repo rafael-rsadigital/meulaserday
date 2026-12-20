@@ -106,6 +106,18 @@ const categorias: Categoria[] = [
         uso: 'Plataforma com duas tecnologias fracionadas para protocolos de textura, uniformidade e qualidade da pele.',
       },
       {
+        slug: 'co2-fracionado',
+        nome: 'Laser de CO₂ fracionado',
+        especificacao: '10.600 nm · ablativo fracionado',
+        uso: 'Tecnologia usada em protocolos de rejuvenescimento, textura, linhas e cicatrizes. Como atua de forma ablativa, preparo e recuperação precisam de orientação da clínica.',
+      },
+      {
+        slug: 'erbium-fracionado',
+        nome: 'Erbium fracionado',
+        especificacao: 'Er:YAG · 2940 nm',
+        uso: 'Laser fracionado usado em protocolos de textura e qualidade da pele. Indicação e intensidade dependem da avaliação e do objetivo do tratamento.',
+      },
+      {
         slug: 'fotona',
         nome: 'Fotona',
         especificacao: 'Plataformas com Er:YAG e Nd:YAG',
@@ -142,11 +154,93 @@ const categorias: Categoria[] = [
         uso: 'Equipamento para protocolos voltados a pigmentos e tatuagens, com comprimento de onda escolhido conforme o caso.',
       },
       {
+        slug: 'q-switched-picossegundos',
+        nome: 'Q-Switched e picossegundos (Nd:YAG)',
+        especificacao: 'Pulsos ultracurtos · 1064 nm e 532 nm',
+        uso: 'Lasers de pulsos muito curtos usados em protocolos para manchas, melasma e remoção de tatuagem. A escolha entre Q-Switched e picossegundos depende do pigmento, da pele e da avaliação.',
+      },
+      {
         slug: 'starwalker-pqx',
         nome: 'StarWalker PQX',
         fabricante: 'Fotona',
         especificacao: 'Pulsos curtos e picossegundos',
         uso: 'Plataforma usada em protocolos para lesões pigmentadas e remoção de tatuagem, conforme avaliação da pele e do pigmento.',
+      },
+    ],
+  },
+  {
+    id: 'vascular',
+    titulo: 'Vascular',
+    imagem: '/assets/images/tecnologias/tecnologia-laser.jpg',
+    imagemAlt: 'Equipamento de laser em sala de atendimento estético',
+    descricao:
+      'Protocolos voltados a vasinhos e microvarizes. A indicação depende do tipo de vaso, da região e da avaliação, e nem todo vasinho é caso de laser.',
+    tecnologias: [
+      {
+        slug: 'vascular-transdermico',
+        nome: 'Laser transdérmico',
+        especificacao: 'Nd:YAG · 1064 nm',
+        uso: 'Usado em protocolos para secar vasinhos e microvarizes no rosto ou nas pernas, com parâmetros definidos após avaliação da pele e dos vasos.',
+      },
+    ],
+  },
+  {
+    id: 'capilar',
+    titulo: 'Terapia capilar',
+    imagem: '/assets/images/tecnologias/tecnologia-laser.jpg',
+    imagemAlt: 'Equipamento de laser em sala de atendimento estético',
+    descricao:
+      'Dias dedicados a couro cabeludo e fios. O protocolo costuma ser combinado e a causa da queda precisa ser avaliada antes de qualquer promessa.',
+    tecnologias: [
+      {
+        slug: 'terapia-capilar-laser',
+        nome: 'Laser capilar',
+        especificacao: 'Baixa potência ou fracionado',
+        uso: 'Lasers de baixa potência ou fracionados associados à infusão de ativos no couro cabeludo, em protocolos voltados a estimular o crescimento dos fios e tratar a queda.',
+      },
+    ],
+  },
+  {
+    id: 'intimo',
+    titulo: 'Estética íntima',
+    imagem: '/assets/images/tecnologias/rejuvenescimento-laser.jpg',
+    imagemAlt: 'Tratamento a laser em clínica de estética',
+    descricao:
+      'Protocolos com ponteira específica para a região íntima. É um tratamento que pede avaliação cuidadosa e conversa franca com a profissional antes de agendar.',
+    tecnologias: [
+      {
+        slug: 'intimo-co2-erbium',
+        nome: 'CO₂ ou Erbium íntimo',
+        especificacao: 'Ponteira íntima específica',
+        uso: 'Ponteira de CO₂ ou Erbium usada em protocolos de rejuvenescimento íntimo, clareamento e melhora da flacidez ou da lubrificação, conforme indicação.',
+      },
+    ],
+  },
+  {
+    id: 'multiplataformas',
+    titulo: 'Multiplataformas',
+    imagem: '/assets/images/tecnologias/tecnologia-laser.jpg',
+    imagemAlt: 'Plataforma de laser com várias ponteiras em clínica de estética',
+    descricao:
+      'Clínicas maiores costumam trabalhar com plataformas completas por um ou dois dias. Como a máquina tem várias ponteiras intercambiáveis, no mesmo dia ela atende protocolos diferentes.',
+    tecnologias: [
+      {
+        slug: 'etherea-mx',
+        nome: 'Etherea-MX',
+        especificacao: 'Plataforma multipropósito',
+        uso: 'Plataforma com ponteiras para protocolos como vasinhos, manchas, flacidez, cicatrizes e rejuvenescimento, conforme a avaliação de cada caso.',
+      },
+      {
+        slug: 'harmony-xl',
+        nome: 'Harmony XL',
+        especificacao: 'Plataforma multipropósito',
+        uso: 'Sistema com várias tecnologias no mesmo equipamento, usado em dias temáticos com protocolos faciais e corporais diferentes.',
+      },
+      {
+        slug: 'fotona-multiplataforma',
+        nome: 'Fotona',
+        especificacao: 'Er:YAG e Nd:YAG',
+        uso: 'Plataformas multipropósito usadas em protocolos faciais, corporais e íntimos no mesmo dia, com a ponteira escolhida para cada objetivo.',
       },
     ],
   },
@@ -354,7 +448,7 @@ const schema = {
         </p>
         <div class="partner-actions">
           <a class="button button-light" href="/#proximos">Ver próximas datas</a>
-          <a class="button button-outline" href="/para-clinicas/">Para clínicas</a>
+          <a class="button button-outline" href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
         </div>
       </div>
     </div>

@@ -60,6 +60,34 @@ const faqHome = [
     link: '/#proximos',
     linkRotulo: 'Ver próximas datas',
   },
+  {
+    pergunta: 'Laser Day é só depilação a laser?',
+    resposta:
+      'Não. Depilação é o mais comum, mas há Laser Day de rejuvenescimento, remoção de tatuagem, vascular, íntimo, capilar e de multiplataformas, que reúnem várias tecnologias no mesmo dia. O tratamento oferecido muda de clínica para clínica.',
+    link: '/tecnologias/',
+    linkRotulo: 'Conheça os tipos de laser',
+  },
+  {
+    pergunta: 'O que é um Laser Day de multiplataformas?',
+    resposta:
+      'É quando a clínica trabalha com uma plataforma que tem várias ponteiras intercambiáveis, como Etherea-MX, Harmony XL ou Fotona. No mesmo dia, ela consegue atender protocolos diferentes, por exemplo vasinhos, manchas, flacidez, cicatrizes e rejuvenescimento, sempre conforme a avaliação.',
+    link: '/tecnologias/#multiplataformas',
+    linkRotulo: 'Multiplataformas',
+  },
+  {
+    pergunta: 'Preciso de avaliação antes de qualquer Laser Day?',
+    resposta:
+      'Precisa. É a avaliação que diz se o laser é indicado para você, qual tecnologia usar e quais parâmetros são seguros para a sua pele. Isso vale para depilação e também para rejuvenescimento, vascular, íntimo, capilar e remoção de tatuagem.',
+    link: '/blog/depilacao-a-laser/',
+    linkRotulo: 'Entenda no blog',
+  },
+  {
+    pergunta: 'Tenho clínica e realizo Laser Day. Como entro no guia?',
+    resposta:
+      'Pelo cadastro no guia, sua clínica ganha página própria para divulgar o Laser Day, seja de depilação ou de outro tratamento a laser. As condições de participação são pelo WhatsApp do MeuLaserDay.',
+    link: '/para-clinicas/',
+    linkRotulo: 'Cadastre seu Laser Day',
+  },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -88,7 +116,7 @@ const schema = {
 
 <Base
   title="Laser Day perto de você | Meu Laser Day"
-  description="Encontre clínicas que realizam Laser Day na sua cidade, em datas programadas ou toda semana. Busque por cidade ou bairro e fale direto com a clínica."
+  description="Encontre clínicas que realizam Laser Day para depilação a laser, rejuvenescimento, remoção de tatuagem, vascular, íntimo, capilar e multiplataformas. Busque por cidade ou bairro e fale direto com a clínica."
   canonicalPath="/"
   ogImage="/assets/images/hero-meulaserday-maquinas.jpg"
   ogImageAlt="Equipamentos de laser de diferentes tecnologias em uma clínica de estética"
@@ -96,13 +124,15 @@ const schema = {
   preloadImage="/assets/images/hero-meulaserday-maquinas.jpg"
 >
   <section class="hero">
+    <div class="hero-fundo" aria-hidden="true"></div>
     <div class="wrap hero-grid hero-grid-limpa">
       <div>
         <p class="eyebrow">Meu Laser Day</p>
         <h1>Laser Day <em>perto de você</em></h1>
         <p class="lead">
-          Aqui você encontra clínicas que realizam Laser Day na sua cidade. Busque sua
-          cidade ou bairro e fale direto com a clínica.
+          Aqui você encontra clínicas que realizam Laser Day para depilação a laser,
+          rejuvenescimento, remoção de tatuagem, vascular, íntimo, capilar e
+          multiplataformas. Busque sua cidade ou bairro e fale direto com a clínica.
         </p>
         <form class="search-box" id="busca-home" role="search">
           <input
@@ -180,23 +210,15 @@ const schema = {
           data programada.
         </p>
       </div>
-      <div class="steps">
-        <article class="step">
-          <span class="step-number">1</span>
-          <h3>Escolha a clínica</h3>
-          <p>Busque por cidade ou bairro e abra a página dela.</p>
-        </article>
-        <article class="step">
-          <span class="step-number">2</span>
-          <h3>Combine o horário</h3>
-          <p>No WhatsApp você confirma data ou horário, tratamento e valores.</p>
-        </article>
-        <article class="step">
-          <span class="step-number">3</span>
-          <h3>Avaliação e sessão</h3>
-          <p>Antes da sessão, a profissional avalia você e o tratamento indicado.</p>
-        </article>
-      </div>
+      <ul class="tipos-laser-home">
+        <li><a href="/blog/depilacao-a-laser/">Depilação a laser</a></li>
+        <li><a href="/tecnologias/#rejuvenescimento">Rejuvenescimento</a></li>
+        <li><a href="/tecnologias/#manchas-tatuagem">Manchas e remoção de tatuagem</a></li>
+        <li><a href="/tecnologias/#vascular">Vascular</a></li>
+        <li><a href="/tecnologias/#intimo">Íntimo</a></li>
+        <li><a href="/tecnologias/#capilar">Capilar</a></li>
+        <li><a href="/tecnologias/#multiplataformas">Multiplataformas</a></li>
+      </ul>
     </div>
   </section>
 
@@ -234,13 +256,29 @@ const schema = {
           Condições de participação pelo WhatsApp.
         </p>
         <div class="partner-actions">
-          <a class="button button-light" href="/para-clinicas/">Para clínicas</a>
+          <a class="button button-light" href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
         </div>
       </div>
     </div>
   </section>
 
   <script define:vars={{ dadosBusca, WHATSAPP_GUIA }}>
+    // Foto da hero fixa: vai sumindo conforme a dobra seguinte sobe por cima.
+    const fundoHero = document.querySelector('.hero-fundo');
+    const heroEl = document.querySelector('.hero');
+    if (fundoHero && heroEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let ticking = false;
+      const atualizarFade = () => {
+        ticking = false;
+        const altura = heroEl.offsetHeight || window.innerHeight;
+        const progresso = Math.min(Math.max(window.scrollY / altura, 0), 1);
+        fundoHero.style.opacity = String(1 - progresso * 0.85);
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(atualizarFade); }
+      }, { passive: true });
+      atualizarFade();
+    }
     const normalizar = (t) =>
       t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     const form = document.getElementById('busca-home');

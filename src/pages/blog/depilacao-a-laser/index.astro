@@ -1,0 +1,179 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { WHATSAPP_GUIA, whatsappLink } from '../../../data/clinicas';
+
+const faq = [
+  {
+    pergunta: 'Depilação a laser é definitiva?',
+    resposta:
+      'O tratamento reduz bastante a quantidade e a espessura dos pelos ao longo das sessões, mas resultado igual para todo mundo não existe. Hormônios, região e resposta do corpo influenciam, e manutenção pode ser necessária. Desconfie de promessa de acabar com os pelos em poucas sessões.',
+  },
+  {
+    pergunta: 'Quantas sessões são necessárias?',
+    resposta:
+      'Depende da área, da espessura do pelo, do tom de pele e de como seu corpo responde. A clínica estima depois de avaliar você, e ajusta ao longo do tratamento.',
+  },
+  {
+    pergunta: 'Posso fazer depilação a laser no verão?',
+    resposta:
+      'Pode, com cuidados redobrados com o sol. Pele bronzeada ou queimada de sol muda os parâmetros e pode adiar a sessão. Conte para a clínica se tomou sol nos dias antes.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': 'https://www.meulaserday.com.br/blog/depilacao-a-laser/#artigo',
+      headline: 'Depilação a laser no Laser Day: como funciona, preparo e sessões',
+      url: 'https://www.meulaserday.com.br/blog/depilacao-a-laser/',
+      inLanguage: 'pt-BR',
+      description:
+        'Como funciona o Laser Day de depilação a laser, como se preparar, quantas sessões costumam ser necessárias e o que perguntar antes de agendar.',
+      isPartOf: { '@id': 'https://www.meulaserday.com.br/blog/#blog' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://www.meulaserday.com.br/blog/depilacao-a-laser/#faq',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.pergunta,
+        acceptedAnswer: { '@type': 'Answer', text: f.resposta },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Meu Laser Day', item: 'https://www.meulaserday.com.br/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.meulaserday.com.br/blog/' },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Depilação a laser',
+          item: 'https://www.meulaserday.com.br/blog/depilacao-a-laser/',
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Base
+  title="Depilação a laser no Laser Day | Blog Meu Laser Day"
+  description="Como funciona o Laser Day de depilação a laser, como se preparar, quantas sessões costumam ser necessárias e o que perguntar antes de agendar."
+  canonicalPath="/blog/depilacao-a-laser/"
+  paginaAtual="blog"
+  schema={schema}
+>
+  <section class="page-hero page-hero--gold">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Início</a> · <a href="/blog/">Blog</a> · Depilação a laser</p>
+      <p class="eyebrow">Tipo de laser</p>
+      <h1>Depilação a laser no <em>Laser Day</em></h1>
+      <p class="lead">
+        É o Laser Day mais comum nas clínicas: um dia inteiro dedicado à depilação a laser,
+        com atendimento para quem agendou. Entenda como funciona antes de escolher onde fazer.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="wrap blog-artigo">
+      <h2>Como funciona</h2>
+      <p>
+        Em muita clínica, o equipamento de depilação não fica o mês todo: ela aluga o
+        aparelho geralmente por 1 ou 2 dias por mês, recebe na data marcada e atende quem
+        agendou. Algumas clínicas atendem toda semana. Nos dois casos, horário, áreas e
+        valores você confirma direto com a clínica.
+      </p>
+      <p>
+        O laser age no pigmento do pelo e enfraquece o folículo ao longo das sessões. Por
+        isso o tratamento é feito em etapas, respeitando o ciclo de crescimento dos pelos, e
+        não em uma sessão só.
+      </p>
+
+      <h2>As tecnologias de depilação</h2>
+      <p>
+        Ácrus, Vega, LightSheer, OmniLight e Quanta Duetto são alguns dos equipamentos usados
+        para epilação. Vários combinam comprimentos de onda como Alexandrite (755 nm), diodo
+        (810 nm) e Nd:YAG (1064 nm), recurso usado para adaptar o tratamento à pele, ao pelo
+        e à área. O nome do aparelho importa menos que a avaliação e os parâmetros escolhidos
+        para você.
+      </p>
+      <p>
+        <a href="/tecnologias/#depilacao">Conheça os tipos de laser de depilação →</a>
+      </p>
+
+      <h2>Como se preparar</h2>
+      <p>
+        As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo
+        pela raiz nos dias antes (nada de cera ou pinça), proteja a pele do sol e conte se
+        usa algum medicamento ou produto na região. Fez algum procedimento na pele há pouco
+        tempo? Fale antes de agendar, é a avaliação que diz se agora é o momento certo.
+      </p>
+
+      <h2>Dói? Quantas sessões?</h2>
+      <p>
+        Depende da área e da sua sensibilidade; o mais comum é sentir o calor e uns beliscões
+        rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a
+        espessura do pelo, o tom de pele e como seu corpo responde.
+      </p>
+
+      <h2>Depois da sessão</h2>
+      <p>
+        Siga o que a profissional te passar. O básico costuma ser proteger a pele do sol e
+        observar como a região reage. Notou algo fora do esperado? Fale com a clínica que te
+        atendeu.
+      </p>
+
+      <h2>O que perguntar antes de agendar</h2>
+      <p>
+        Confirme quem atende, onde fica, qual a próxima data, quais áreas entram, quanto
+        custa e como é a avaliação. Promessa de resultado garantido ou de acabar com os pelos
+        em poucas sessões é sinal para desconfiar.
+      </p>
+      <p>
+        No guia, você encontra Laser Day de depilação em
+        <a href="/laser-day-em-santos/">Santos</a> e no
+        <a href="/laser-day-em-guaruja/">Guarujá</a>, com as próximas datas de cada cidade.
+      </p>
+
+      <h2>Dúvidas comuns</h2>
+      <div class="faq-list">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>{f.pergunta}</summary>
+              <p>{f.resposta}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-fit-short">
+    <div class="wrap">
+      <div class="partner-band">
+        <p class="eyebrow">Meu Laser Day</p>
+        <h2>Quer encontrar Laser Day <em style="color:#e3c3d3">perto de você?</em></h2>
+        <p>
+          Busque sua cidade ou bairro no guia ou chame o MeuLaserDay no WhatsApp. Se você tem
+          clínica e realiza Laser Day, o cadastro também começa por lá.
+        </p>
+        <div class="partner-actions">
+          <a
+            class="button button-whats"
+            href={whatsappLink(WHATSAPP_GUIA, 'Olá! Vim pelo blog do MeuLaserDay e quero saber sobre Laser Day de depilação a laser.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Entre em contato com o MeuLaserDay
+          </a>
+          <a class="button button-outline" href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
