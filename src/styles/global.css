@@ -3079,44 +3079,8 @@ body.chrome-guia section.page-hero--clinicas {
   .hero-tipos { height: 76px; }
 }
 
-/* ===== Padrão onepage 20/12: letreiro, premium, barra do guia =====
+/* ===== Padrão onepage 20/12: premium, barra do guia =====
    Estrutura fixa nas três clínicas, paleta própria de cada uma. */
-.op-letreiro {
-  display: block; overflow: hidden; text-decoration: none;
-  background:
-    linear-gradient(180deg, rgba(255, 246, 205, .38), rgba(255, 246, 205, 0) 42%, rgba(92, 62, 4, .16) 100%),
-    linear-gradient(90deg, #9a6f10 0%, #c9971c 24%, #ecc65e 50%, #c9971c 76%, #9a6f10 100%);
-  color: #2a1e03; border-block: 1px solid rgba(92, 62, 4, .42);
-  box-shadow: inset 0 1px 0 rgba(255, 248, 214, .55), inset 0 -1px 0 rgba(92, 62, 4, .22);
-  padding-block: 6px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
-}
-.op-letreiro-trilha {
-  display: flex; width: max-content; white-space: nowrap;
-  animation: op-letreiro-rola 34s linear infinite;
-  will-change: transform;
-}
-.op-letreiro:hover .op-letreiro-trilha,
-.op-letreiro:focus-visible .op-letreiro-trilha { animation-play-state: paused; }
-.op-letreiro-item {
-  display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
-  font-family: "Lora", Georgia, serif; font-size: 15.5px; font-weight: 600;
-  letter-spacing: .01em;
-}
-.op-letreiro-ponto { color: rgba(42, 30, 3, .72); font-size: 11px; }
-@keyframes op-letreiro-rola {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .op-letreiro-trilha { animation: none; }
-  .op-letreiro { -webkit-mask-image: none; mask-image: none; text-align: center; }
-  .op-letreiro-item:not(:first-child) { display: none; }
-  .op-letreiro-item { padding-right: 0; }
-  .op-letreiro-ponto { display: none; }
-}
-
 /* Premium no nível do guia: serifada nos títulos, filete fino,
    respiro, sem card genérico. Identidade de cada clínica preservada. */
 .onepage .lp-section h2,
@@ -3172,7 +3136,6 @@ body.chrome-guia section.page-hero--clinicas {
 .op-guia-barra span { font-size: 15px; letter-spacing: .02em; }
 .op-guia-barra:focus-visible { outline: 3px solid #f0cd8a; outline-offset: -3px; }
 @media (max-width: 640px) {
-  .op-letreiro-item { font-size: 14.5px; }
   .op-guia-barra { padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
   .op-guia-barra img { width: 170px; }
 }
@@ -3186,9 +3149,6 @@ body.chrome-guia section.page-hero--clinicas {
   color: #fffaf2;
   padding-block: clamp(44px, 7svh, 68px);
 }
-.onepage .op-contatos-head { border-top-color: color-mix(in srgb, var(--lp-sec) 75%, transparent); }
-.onepage .op-contatos h2 { color: #fffaf2; margin-bottom: 8px; }
-.onepage .op-contatos h2 em { color: color-mix(in srgb, var(--lp-sec) 72%, white); }
 .op-contatos-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   column-gap: clamp(28px, 4vw, 56px);
