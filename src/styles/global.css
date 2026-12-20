@@ -3176,3 +3176,56 @@ body.chrome-guia section.page-hero--clinicas {
   .op-guia-barra { padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
   .op-guia-barra img { width: 170px; }
 }
+
+/* Contatos como segunda seção da onepage: faixa premium na cor escura
+   da clínica, itens em lista com filete, sem card genérico. */
+.onepage .op-contatos {
+  background:
+    radial-gradient(640px 300px at 96% -90px, color-mix(in srgb, var(--lp-sec) 34%, transparent), transparent 65%),
+    linear-gradient(150deg, var(--lp-escura), color-mix(in srgb, var(--lp-escura) 76%, black));
+  color: #fffaf2;
+  padding-block: clamp(44px, 7svh, 68px);
+}
+.onepage .op-contatos-head { border-top-color: color-mix(in srgb, var(--lp-sec) 75%, transparent); }
+.onepage .op-contatos h2 { color: #fffaf2; margin-bottom: 8px; }
+.onepage .op-contatos h2 em { color: color-mix(in srgb, var(--lp-sec) 72%, white); }
+.op-contatos-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  column-gap: clamp(28px, 4vw, 56px);
+  border-top: 1px solid rgba(255, 250, 242, .22);
+}
+.op-contato-item {
+  display: flex; align-items: center; gap: 16px; min-height: 88px;
+  padding: 18px 2px; color: inherit; text-decoration: none;
+  border-bottom: 1px solid rgba(255, 250, 242, .22);
+  transition: background var(--dur-ui) ease, padding-left var(--dur-ui) ease;
+}
+.op-contato-item:hover { background: rgba(255, 255, 255, .055); padding-left: 10px; }
+.op-contato-item:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-sec) 75%, white); outline-offset: -3px; }
+.op-contato-icone {
+  flex: none; width: 46px; height: 46px; display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--lp-sec) 72%, transparent); border-radius: 50%;
+  color: color-mix(in srgb, var(--lp-sec) 68%, white);
+}
+.op-contato-icone svg { width: 21px; height: 21px; }
+.op-contato-texto { display: grid; gap: 2px; min-width: 0; }
+.op-contato-rotulo {
+  font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--lp-sec) 66%, white);
+}
+.op-contato-texto strong {
+  font-family: "Fraunces", Georgia, serif; font-size: clamp(19px, 2vw, 22px);
+  font-weight: 500; line-height: 1.2; overflow-wrap: anywhere;
+}
+.op-contato-texto small { color: rgba(255, 250, 242, .74); font-size: 14px; line-height: 1.4; }
+.op-contato-seta { margin-left: auto; color: color-mix(in srgb, var(--lp-sec) 72%, white); font-size: 20px; }
+@media (max-width: 640px) {
+  .onepage .op-contatos { padding-block: 42px; }
+  .op-contato-item { min-height: 82px; gap: 14px; padding-block: 16px; }
+  .op-contato-icone { width: 42px; height: 42px; }
+  .op-contato-texto strong { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-contato-item { transition-duration: 1ms; }
+}
+.onepage .op-contatos .eyebrow.lp-eyebrow-claro { color: color-mix(in srgb, var(--lp-sec) 45%, white); }
