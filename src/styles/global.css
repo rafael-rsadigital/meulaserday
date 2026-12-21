@@ -3258,3 +3258,32 @@ body.chrome-guia section.page-hero--clinicas {
 @media (prefers-reduced-motion: reduce) {
   .op-guia-faixa { transition-duration: 1ms; }
 }
+
+/* SEO 21/12: hero rolante mais visivel e rapida, links em texto sem
+   sublinhado, ficha tecnica e clinicas da tecnologia padronizadas */
+.hero-tipos { height: clamp(88px, 13svh, 116px); }
+.hero-tipos-trilha { animation-duration: 16s; }
+@media (max-width: 900px) {
+  .hero-tipos { height: 92px; }
+}
+.chrome-guia p a:not(.button),
+.chrome-guia li a:not(.button),
+.cidade-texto a,
+.tecnologias-pagina a,
+.blog-tema a {
+  text-decoration: none;
+  font-weight: 700;
+  color: #0a4a38;
+}
+.chrome-guia p a:not(.button):hover,
+.cidade-texto a:hover,
+.tecnologias-pagina a:hover,
+.blog-tema a:hover { color: #8a5f14; }
+.tecnologia-ficha { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--filete-suave, rgba(3,48,38,.16)); }
+.tecnologia-ficha li { padding: 11px 2px; border-bottom: 1px solid var(--filete-suave, rgba(3,48,38,.16)); line-height: 1.55; color: var(--muted); }
+.tecnologia-ficha strong { color: var(--ink); }
+.tecnologias-pagina h2.tecnologia-clinicas-titulo { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; }
+.tecnologia-clinicas .cidade-linha { padding-block: 14px; }
+.tecnologia-clinicas .cidade-linha-nome { font-size: 15.5px; line-height: 1.35; }
+.tecnologia-clinicas .cidade-linha-local,
+.tecnologia-clinicas .cidade-linha-meta { font-size: 13.5px; }

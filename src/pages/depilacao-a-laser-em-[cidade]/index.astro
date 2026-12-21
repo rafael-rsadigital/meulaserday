@@ -18,7 +18,10 @@ const bairros = cidade.bairros.join(', ');
 // A página da cidade fica com a busca genérica "depilação a laser em [cidade]";
 // as páginas das clínicas são de marca e não competem por esse H1.
 const prep = cidade.slug === 'guaruja' ? 'no' : 'em';
-const tituloCidade = `Depilação a laser ${prep} ${cidade.nome}`;
+const tituloCidade =
+  cidade.slug === 'guaruja'
+    ? 'Guia de depilação a laser no Guarujá'
+    : `Guia de Depilação a Laser ${prep} ${cidade.nome}`;
 
 const dataCompleta = (iso: string) => iso.split('-').reverse().join('/');
 
@@ -97,7 +100,7 @@ const schema = {
 
 <Base
   title={`${tituloCidade} | Meu Laser Day`}
-  description={`${tituloCidade} – ${cidade.estado}: como funciona, preparo, sessões e clínicas do guia em ${bairros}, com endereço e WhatsApp direto de cada uma.`}
+  description={`Aqui no guia Meu Laser Day você encontra clínicas ${prep} ${cidade.nome} que oferecem depilação a laser em ${bairros}. Datas do Laser Day, endereço, mapa e WhatsApp de cada clínica, com agendamento direto com a clínica.`}
   canonicalPath={urlCidade(cidade.slug)}
   schema={schema}
 >
@@ -106,12 +109,11 @@ const schema = {
       <p class="breadcrumb">
         <a href="/">Início</a> · {cidade.nome}
       </p>
-      <h1>Depilação a laser {prep} <em>{cidade.nome}</em></h1>
+      <h1>{tituloCidade}</h1>
       <p class="lead">
-        Quem procura depilação a laser {prep} {cidade.nome} costuma querer três coisas:
-        saber se funciona para o seu tipo de pele e de pelo, quantas sessões vai precisar
-        e onde fazer com segurança. Esta página reúne o essencial e as clínicas do guia
-        na cidade.
+        Aqui no guia Meu Laser Day você encontra clínicas {prep} {cidade.nome} que oferecem
+        depilação a laser. As datas do Laser Day são divulgadas aqui no guia e o agendamento
+        é realizado diretamente com a clínica, pelo WhatsApp da página de cada uma.
       </p>
     </div>
   </section>
@@ -207,6 +209,14 @@ const schema = {
 
   <section class="section" id="como-funciona">
     <div class="wrap cidade-texto">
+      <h2>Depilação a laser {prep} {cidade.nome}: clínicas, Laser Day e agendamento</h2>
+      <p>
+        Neste guia de depilação a laser {prep} {cidade.nome} você compara as clínicas da
+        cidade, vê o bairro de cada uma, a tecnologia do equipamento, a próxima data do
+        Laser Day ou o atendimento semanal e chama direto no WhatsApp. Valores, áreas
+        atendidas, pacotes de sessões e horários são confirmados pela clínica no
+        agendamento.
+      </p>
       <h2>Como funciona a depilação a laser</h2>
       <p>
         O laser emite uma luz que é absorvida pelo pigmento do pelo e chega até a raiz,
@@ -220,7 +230,7 @@ const schema = {
         usados em depilação trabalham com comprimentos de onda como Alexandrite, Diodo e
         Nd:YAG, e alguns aparelhos combinam mais de um na mesma ponteira. A escolha depende
         do tom de pele, da espessura do pelo e da área. Na página de cada clínica do guia
-        está a tecnologia que ela usa, e em
+        está a tecnologia que ela usa, e em{' '}
         <a href="/tecnologias/">conheça os tipos de laser</a> você entende o que cada uma faz.
       </p>
 
@@ -239,7 +249,7 @@ const schema = {
         do sol e avisar sobre medicamentos e produtos em uso, que podem mudar a indicação.
         Depois da sessão, a pele pode ficar sensível por algumas horas: hidratação,
         protetor solar e nada de esfoliar a região nos primeiros dias costumam ser o
-        cuidado indicado. O preparo completo está em
+        cuidado indicado. O preparo completo está em{' '}
         <a href="/tecnologias/preparo-sessoes-e-cuidados/">preparo, sessões, dor e cuidados</a>.
       </p>
 

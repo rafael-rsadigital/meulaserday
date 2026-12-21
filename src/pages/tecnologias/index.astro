@@ -9,11 +9,11 @@ const schema = {
     {
       '@type': 'CollectionPage',
       '@id': 'https://www.meulaserday.com.br/tecnologias/#pagina',
-      name: 'Tecnologias de Laser Day',
+      name: 'Quais equipamentos são utilizados pelas clínicas para realização do Laser Day',
       url: 'https://www.meulaserday.com.br/tecnologias/',
       inLanguage: 'pt-BR',
       description:
-        'Equipamentos e tecnologias usados em Laser Day, organizados por objetivo: depilação, rejuvenescimento, manchas, tatuagem e outros tratamentos.',
+        'Quais equipamentos são utilizados pelas clínicas para realização do Laser Day: depilação a laser, rejuvenescimento, remoção de tatuagem, tratamento capilar, vascular, íntimo e multiplataformas.',
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: categorias.length,
@@ -32,7 +32,7 @@ const schema = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Tecnologias de Laser Day',
+          name: 'Equipamentos utilizados pelas clínicas para realização do Laser Day',
           item: 'https://www.meulaserday.com.br/tecnologias/',
         },
       ],
@@ -42,8 +42,8 @@ const schema = {
 ---
 
 <Base
-  title="Tecnologias de Laser Day | Meu Laser Day"
-  description="Conheça equipamentos usados em Laser Day por objetivo: depilação a laser, rejuvenescimento, manchas, remoção de tatuagem e outros tratamentos."
+  title="Quais equipamentos são utilizados pelas clínicas para realização do Laser Day | Meu Laser Day"
+  description="Quais equipamentos são utilizados pelas clínicas para realização do Laser Day: depilação a laser, rejuvenescimento, remoção de tatuagem, tratamento capilar, vascular, íntimo e multiplataformas."
   canonicalPath="/tecnologias/"
   paginaAtual="tecnologias"
   schema={schema}
@@ -52,10 +52,13 @@ const schema = {
     <div class="wrap">
       <p class="breadcrumb"><a href="/">Início</a> · Tecnologias</p>
       <p class="eyebrow">Equipamentos por objetivo</p>
-      <h1>Tecnologias de <em>Laser Day</em></h1>
+      <h1>Quais equipamentos são utilizados pelas clínicas para realização do <em>Laser Day</em></h1>
       <p class="lead">
-        Nem todo Laser Day é depilação. Cada tecnologia atende a um objetivo e tem página
-        própria aqui no guia, para você entender para que ela serve antes de agendar.
+        Laser Day é o termo utilizado pelas clínicas que oferecem dias específicos para
+        tratamentos com laser, podendo ser para depilação a laser, rejuvenescimento,
+        remoção de tatuagem, tratamento capilar, vascular, estética íntima, entre outros.
+        Aqui no guia, cada equipamento tem página própria, com a tecnologia, a indicação e
+        as clínicas que utilizam.
       </p>
     </div>
   </section>

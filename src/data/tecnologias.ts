@@ -24,14 +24,14 @@ export const categorias: Categoria[] = [
     imagem: '/assets/images/tecnologias/depilacao-a-laser.jpg',
     imagemAlt: 'Aplicador de laser de depilação em atendimento em clínica de estética',
     descricao:
-      'Equipamentos usados para epilação, o Laser Day mais comum nas clínicas. A escolha do aparelho e dos parâmetros depende da avaliação da pele, dos pelos e da área tratada.',
+      'Equipamentos de depilação a laser usados pelas clínicas no Laser Day: Ácrus Triple Wave, Soprano Ice, Vega, LightSheer, OmniLight, Holonyak e Quanta Duetto. A escolha do aparelho e dos parâmetros depende da avaliação da pele, dos pelos e da área tratada.',
     tecnologias: [
       {
         slug: 'acrus-htm',
         nome: 'Ácrus',
         fabricante: 'HTM',
         especificacao: 'Aplicador Triple Wave',
-        uso: 'Depilação a laser com ajuste do tratamento às características da pele e da área. É a tecnologia das clínicas de depilação que estão hoje no guia.',
+        uso: 'Equipamento de depilação a laser Triple Wave da HTM, com Alexandrite 755 nm, Diodo 810 nm e Nd:YAG 1064 nm na mesma ponteira resfriada, parâmetros ajustáveis e indicação para todos os fototipos de pele.',
       },
       {
         slug: 'vega-ibramed',
@@ -52,6 +52,18 @@ export const categorias: Categoria[] = [
         fabricante: 'Bioset',
         especificacao: '755 nm, 808 nm e 1064 nm',
         uso: 'Depilação a laser com três comprimentos de onda, recurso usado para adaptar o tratamento a diferentes características de pele e pelo.',
+      },
+      {
+        slug: 'soprano-ice',
+        nome: 'Soprano Ice',
+        especificacao: 'Diodo · tecnologia SHR',
+        uso: 'Equipamento de depilação a laser muito usado em clínicas e Laser Day, com aplicação em movimento e resfriamento da ponteira para conforto durante a sessão.',
+      },
+      {
+        slug: 'holonyak',
+        nome: 'Holonyak',
+        especificacao: 'Tecnologia para fototipos mais altos',
+        uso: 'Equipamento de depilação citado em agendas de Laser Day voltadas ao atendimento de peles de fototipos mais altos, sempre com avaliação prévia.',
       },
       {
         slug: 'quanta-duetto',
@@ -257,12 +269,6 @@ export const categorias: Categoria[] = [
     descricao:
       'Alguns equipamentos aparecem em dias temáticos para indicações específicas. A tecnologia certa depende do objetivo e da avaliação, não só do nome do aparelho.',
     tecnologias: [
-      {
-        slug: 'holonyak',
-        nome: 'Holonyak',
-        especificacao: 'Tecnologia para fototipos mais altos',
-        uso: 'Equipamento citado em agendas de Laser Day voltadas ao atendimento de peles de fototipos mais altos, sempre com avaliação prévia.',
-      },
       {
         slug: 'restauria',
         nome: 'Restauria',

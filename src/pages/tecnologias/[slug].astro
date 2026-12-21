@@ -25,24 +25,22 @@ const { tipo, categoria, tecnologia } = Astro.props;
 const slug = Astro.params.slug;
 const caminho = `/tecnologias/${slug}/`;
 const urlPagina = `https://www.meulaserday.com.br${caminho}`;
+const ehAcrus = tipo === 'tecnologia' && tecnologia.slug === 'acrus-htm';
 const nomePagina =
   tipo === 'preparo'
-    ? 'Preparo, sessões e cuidados'
+    ? 'Preparo, sessões e cuidados no Laser Day'
     : tipo === 'categoria'
-      ? categoria.titulo
-      : `${tecnologia.nome}${tecnologia.fabricante ? ` (${tecnologia.fabricante})` : ''}`;
+      ? `Equipamentos de ${categoria.titulo.toLowerCase()} para Laser Day`
+      : ehAcrus
+        ? 'Depilação com o Ácrus Triple Wave da HTM'
+        : `${tecnologia.nome}${tecnologia.fabricante ? ` (${tecnologia.fabricante})` : ''} no Laser Day`;
 const descricaoPagina =
   tipo === 'preparo'
     ? 'Como se preparar para o Laser Day, o que esperar da sessão, dor, número de sessões e cuidados depois do atendimento.'
     : tipo === 'categoria'
       ? categoria.descricao
       : tecnologia.uso;
-const tituloSeo =
-  tipo === 'preparo'
-    ? 'Preparo, sessões e cuidados no Laser Day | Meu Laser Day'
-    : tipo === 'categoria'
-      ? `${categoria.titulo} no Laser Day | Meu Laser Day`
-      : `${nomePagina} no Laser Day | Meu Laser Day`;
+const tituloSeo = `${nomePagina} | Meu Laser Day`;
 const clinicasRelacionadas =
   tipo === 'tecnologia' ? clinicas.filter((clinica) => clinica.tecnologiaSlug === tecnologia.slug) : [];
 const outrasCategorias = categorias.filter((item) => item.slugPagina !== categoria?.slugPagina);
@@ -132,7 +130,7 @@ const schema = {
             loading="lazy"
             decoding="async"
           />
-          <h2>Tecnologias de {categoria.titulo.toLowerCase()}</h2>
+          <h2>Equipamentos de {categoria.titulo.toLowerCase()} utilizados pelas clínicas</h2>
           <ul class="tecnologias-indice-lista tecnologias-pagina-lista">
             {categoria.tecnologias.map((item) => (
               <li>
@@ -160,29 +158,67 @@ const schema = {
         <div class="wrap tecnologias-pagina">
           <img
             class="tecnologias-categoria-img tecnologias-pagina-img"
-            src={categoria.imagem}
-            alt={categoria.imagemAlt}
+            src={ehAcrus ? '/assets/images/clinicas/nathaliadias/equipamento-acrus-htm-laser-day-santos.jpg' : categoria.imagem}
+            alt={ehAcrus ? 'Equipamento Ácrus Triple Wave da HTM para depilação a laser' : categoria.imagemAlt}
             width="900"
             height="675"
             loading="lazy"
             decoding="async"
           />
-          <h2>Para que serve</h2>
-          <p>{tecnologia.uso}</p>
-          <p>{categoria.descricao}</p>
-          <h2>Antes de agendar</h2>
-          <p>
-            Indicação, parâmetros, número de sessões e cuidados mudam conforme a pele, a
-            área tratada e o objetivo. É a avaliação na clínica que define se {tecnologia.nome}
-            {' '}é a tecnologia indicada para você. Leia{' '}
-            <a href="/tecnologias/preparo-sessoes-e-cuidados/">preparo, sessões e cuidados</a>{' '}
-            e compare com as outras tecnologias de{' '}
-            <a href={`/tecnologias/${categoria.slugPagina}/`}>{categoria.titulo.toLowerCase()}</a>.
-          </p>
+          {ehAcrus ? (
+            <>
+              <h2>Ficha técnica do Ácrus Triple Wave da HTM</h2>
+              <ul class="tecnologia-ficha">
+                <li><strong>Equipamento:</strong> Ácrus Triple Wave, da HTM</li>
+                <li><strong>Indicação:</strong> depilação a laser</li>
+                <li><strong>Comprimentos de onda:</strong> Alexandrite 755 nm, Diodo 810 nm e Nd:YAG 1064 nm na mesma ponteira</li>
+                <li><strong>Ponteira:</strong> resfriada, para conforto durante a aplicação</li>
+                <li><strong>Parâmetros:</strong> ajustáveis conforme fototipo de pele, espessura do pelo e área tratada</li>
+                <li><strong>Fototipos:</strong> indicado para todos os fototipos de pele, com avaliação prévia</li>
+              </ul>
+              <h2>Como funciona a depilação com o Ácrus</h2>
+              <p>
+                O Ácrus emite a luz do laser nos três comprimentos de onda do Triple Wave. A
+                luz é absorvida pelo pigmento do pelo e chega até a raiz, enfraquecendo o
+                crescimento. Como os pelos têm ciclos de crescimento diferentes, o tratamento
+                é feito em sessões regulares e espaçadas: os primeiros resultados podem ser
+                percebidos após cerca de 15 dias da primeira sessão, quando os pelos começam
+                a cair. O tempo de tratamento varia conforme o fototipo, a área e o organismo
+                de cada pessoa, podendo ser necessárias menos ou mais de 10 sessões para
+                atingir o resultado esperado. Depois, sessões de manutenção mais espaçadas
+                podem ser necessárias para novos pelos, que podem surgir por fatores
+                hormonais, uso de determinados medicamentos, entre outros.
+              </p>
+              <p>
+                Na Baixada Santista, alugue o Ácrus com a{' '}
+                <a href="https://aurealaserlocacao.com.br" target="_blank" rel="noopener noreferrer">Áurea Laser Locação</a>,
+                empresa parceira que fornece o aparelho para locação de clínicas da região.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>Para que serve</h2>
+              <p>{tecnologia.uso}</p>
+              <p>{categoria.descricao}</p>
+              <h2>Antes de agendar</h2>
+              <p>
+                Indicação, parâmetros, número de sessões e cuidados mudam conforme a pele, a
+                área tratada e o objetivo. É a avaliação na clínica que define se {tecnologia.nome}
+                {' '}é a tecnologia indicada para você. Leia{' '}
+                <a href="/tecnologias/preparo-sessoes-e-cuidados/">preparo, sessões e cuidados</a>{' '}
+                e compare com as outras tecnologias de{' '}
+                <a href={`/tecnologias/${categoria.slugPagina}/`}>{categoria.titulo.toLowerCase()}</a>.
+              </p>
+            </>
+          )}
           {clinicasRelacionadas.length > 0 && (
             <>
-              <h2>No guia</h2>
-              <ul class="cidade-lista">
+              <h2 class="tecnologia-clinicas-titulo">
+                {ehAcrus
+                  ? 'Clínicas que utilizam o Ácrus Triple Wave da HTM para Depilação a Laser'
+                  : `Clínicas que utilizam ${tecnologia.nome} no Laser Day`}
+              </h2>
+              <ul class="cidade-lista tecnologia-clinicas">
                 {clinicasRelacionadas.map((clinica) => (
                   <li>
                     <a class="cidade-linha" href={urlClinica(clinica)}>
