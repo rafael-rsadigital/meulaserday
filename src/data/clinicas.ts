@@ -109,6 +109,8 @@ export interface Clinica {
   horarios?: string;
   horariosSchema?: string[];
   avaliacoes?: {
+    /** Link direto para avaliar no Google (g.page/.../review). */
+    url?: string;
     nota: string;
     total: number;
     depoimentos: { autor: string; texto: string }[];
@@ -206,6 +208,7 @@ export const clinicas: Clinica[] = [
     resumoCard:
       'Depilação a laser em Santos, no bairro Campo Grande.',
     avaliacoes: {
+      url: 'https://g.page/r/CQke6YbzZmp7EBM/review',
       nota: '5,0',
       total: 23,
       depoimentos: [
@@ -448,6 +451,7 @@ export const clinicas: Clinica[] = [
     horarios: 'Segunda a sexta, 08h às 21h · Sábado, 08h às 18h',
     horariosSchema: ['Mo-Fr 08:00-21:00', 'Sa 08:00-18:00'],
     avaliacoes: {
+      url: 'https://g.page/r/CYQx6nCFvMshEBM/review',
       nota: '5,0',
       total: 57,
       depoimentos: [
