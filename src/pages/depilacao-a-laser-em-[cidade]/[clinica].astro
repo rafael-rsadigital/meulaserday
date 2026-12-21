@@ -826,6 +826,29 @@ const schema = {
   </section>
 
   {onepage && (
+    <section class="section lp-section lp-section-clara" id="localizacao">
+      <div class="wrap">
+        <div class="section-head lp-head">
+          <h2>Localização</h2>
+        </div>
+        <p class="lp-texto">
+          {c.endereco} · {c.bairro}, {c.cidade} – {c.estado}, {c.cep}
+          {' '}<a class="lp-link" href={mapsBusca} target="_blank" rel="noopener noreferrer">Abrir no Google Maps →</a>
+        </p>
+        <div class="map-wrap lp-map op-mapa">
+          <iframe
+            data-mapa-preguicoso
+            data-src={c.mapaEmbedUrl}
+            title={`Mapa de ${c.nome} em ${c.cidade}`}
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {onepage && (
     <footer class="op-footer">
       <div class="wrap op-footer-inner">
         <div>
@@ -896,6 +919,31 @@ const schema = {
         },
         { threshold: 0.05 },
       ).observe(opFooter);
+    }
+
+    // Mapa no final da onepage: o iframe só carrega ao rolar até perto
+    // dele, para não pesar a abertura da página.
+    const mapaPreguicoso = document.querySelector('[data-mapa-preguicoso]');
+    if (mapaPreguicoso instanceof HTMLIFrameElement) {
+      const carregarMapa = () => {
+        if (!mapaPreguicoso.src && mapaPreguicoso.dataset.src) {
+          mapaPreguicoso.src = mapaPreguicoso.dataset.src;
+        }
+      };
+      if ('IntersectionObserver' in window) {
+        const observadorMapa = new IntersectionObserver(
+          (entradas) => {
+            if (entradas.some((entrada) => entrada.isIntersecting)) {
+              carregarMapa();
+              observadorMapa.disconnect();
+            }
+          },
+          { rootMargin: '400px 0px' },
+        );
+        observadorMapa.observe(mapaPreguicoso);
+      } else {
+        carregarMapa();
+      }
     }
 
     // Galeria em modo storie dentro da seção: imagem expandida passando

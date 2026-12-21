@@ -955,6 +955,8 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); }
 }
 .lp-review { border-color: color-mix(in srgb, var(--lp) 28%, white); border-top-color: var(--lp); }
 .lp-map { box-shadow: 10px 10px 0 color-mix(in srgb, var(--lp) 35%, transparent); border-color: color-mix(in srgb, var(--lp) 30%, white); }
+.op-mapa { margin-top: 22px; }
+.op-mapa iframe { height: clamp(300px, 52vw, 420px); background: color-mix(in srgb, var(--lp) 10%, white); }
 .lp-faq { border-top-color: color-mix(in srgb, var(--lp) 45%, white); }
 .lp-faq details { border-bottom-color: color-mix(in srgb, var(--lp) 32%, white); }
 .lp-faq summary::after { color: var(--lp); }
