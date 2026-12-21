@@ -333,13 +333,7 @@ const schema = {
           <p class="lead lp-lead">{c.subtitulo}</p>
           {!onepage && <p class="lp-diferenciais">{c.diferenciais.join(' · ')}</p>}
 
-          {onepage ? (
-            c.siteOficial ? (
-              <div class="result-actions op-hero-actions">
-                <a class="button button-outline lp-button-outline" href={c.siteOficial} target="_blank" rel="noopener noreferrer">Meu site oficial</a>
-              </div>
-            ) : null
-          ) : (
+          {!onepage && (
           <div class="lp-booking" aria-label="Agendamento">
             <p class="lp-booking-rotulo">
               {c.modelo === 'equipamento-proprio' ? 'Agende seu horário' : 'Próximo Laser Day'}
@@ -536,7 +530,7 @@ const schema = {
               <li><strong>Cera:</strong> arranca o pelo, mas pode ser dolorida. É preciso deixar os pelos crescerem para a cera conseguir puxar, então você passa dias com pelos antes de cada sessão. E é todo mês, sem fim.</li>
               <li><strong>Laser:</strong> age na raiz do pelo, com sessões espaçadas e resultado que se mantém com manutenção pontual.</li>
             </ul>
-            {c.areas && <p class="lp-texto">Áreas atendidas: {c.areas.join(', ').toLowerCase()}.</p>}
+            {c.areas && c.slug !== 'graziellediniz' && <p class="lp-texto">Áreas atendidas: {c.areas.join(', ').toLowerCase()}.</p>}
           </div>
         </div>
         <div class="result-actions" style="margin-top:26px">

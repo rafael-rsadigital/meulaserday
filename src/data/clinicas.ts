@@ -382,7 +382,7 @@ export const clinicas: Clinica[] = [
     subtitulo:
       'Clínica de estética na Enseada, Guarujá: depilação a laser, drenagem linfática, limpeza de pele e terapias faciais, com avaliação sem custo e atendimento direto com Grazielle Diniz.',
     diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 57 avaliações'],
-    sobreTitulo: 'Mais de 8 anos cuidando de pele na Enseada',
+    sobreTitulo: 'Sobre mim',
     sessaoIntro:
       'Aqui na clínica, a depilação a laser faz parte da rotina: o Laser Day é semanal, sem esperar uma data única. Começamos pela avaliação, sem custo, em que defino com você áreas, parâmetros e o caminho do tratamento.',
     sessaoPassos: [
@@ -506,8 +506,8 @@ export const clinicas: Clinica[] = [
       },
     ],
     sobre: [
-      'Sou Grazielle Diniz, formada em Cosmetologia e Estética, com mais de 8 anos de área. Atendo na Enseada, no Guarujá, e você é atendida direto por mim em todas as etapas, da avaliação à última sessão.',
-      'Minha forma de trabalhar é simples: avaliação sem custo, explicação clara do tratamento e nada de pacote empurrado. As avaliações que minhas clientes deixam no Google contam melhor do que eu como é ser atendida aqui.',
+      'Sou Grazielle Diniz, formada em Cosmetologia e Estética, com mais de 8 anos de área. Atendo na Enseada, no Guarujá, direto comigo em todas as etapas, da avaliação à última sessão.',
+      'A avaliação é sem custo. Nela, explico o tratamento indicado, as áreas e os valores antes de você decidir.',
     ],
     proximaData: null,
     areas: ['Axilas', 'Virilha', 'Rosto e buço', 'Pernas', 'Braços', 'Costas', 'Barba', 'Tronco'],
