@@ -40,18 +40,89 @@ const descricaoPagina =
     : tipo === 'categoria'
       ? categoria.descricao
       : tecnologia.uso;
+const seoCategoria = {
+  'depilacao-a-laser': {
+    titulo: 'Equipamentos de depilação a laser | Meu Laser Day',
+    descricao:
+      'Equipamentos de depilação a laser no Laser Day: Ácrus, Soprano Ice, Galaxy Fiber Evo, Vega, LightSheer, OmniLight, Holonyak e Quanta Duetto.',
+  },
+  rejuvenescimento: {
+    titulo: 'Equipamentos de rejuvenescimento a laser | Meu Laser Day',
+    descricao:
+      'Equipamentos de rejuvenescimento a laser no Laser Day: Lavieen, Therion, HEGON, LUNYA, Joovier, CO₂ fracionado, Erbium fracionado e Fotona.',
+  },
+  'manchas-e-remocao-de-tatuagem': {
+    titulo: 'Laser para manchas e remoção de tatuagem | Meu Laser Day',
+    descricao:
+      'Equipamentos a laser para manchas, melasma e remoção de tatuagem no Laser Day: Novo Ômer Smart, Pastelle, Magni Ice Yag e StarWalker PQX.',
+  },
+  vascular: {
+    titulo: 'Laser vascular transdérmico | Meu Laser Day',
+    descricao:
+      'Laser transdérmico Nd:YAG 1064 nm para tratamento vascular em Laser Day: veja a ficha técnica do equipamento no guia Meu Laser Day.',
+  },
+  'terapia-capilar': {
+    titulo: 'Laser capilar no Laser Day | Meu Laser Day',
+    descricao:
+      'Laser capilar em Laser Day para queda e crescimento dos fios: equipamento de baixa potência ou fracionado, com ficha técnica no guia Meu Laser Day.',
+  },
+  'estetica-intima': {
+    titulo: 'Laser íntimo no Laser Day | Meu Laser Day',
+    descricao:
+      'CO₂ ou Erbium íntimo em Laser Day: equipamento de estética íntima a laser, com ficha técnica no guia Meu Laser Day.',
+  },
+  multiplataformas: {
+    titulo: 'Plataformas a laser | Meu Laser Day',
+    descricao:
+      'Plataformas a laser para vários tratamentos em Laser Day: Etherea-MX, Harmony XL e Fotona, com ficha técnica de cada equipamento no guia.',
+  },
+  'outros-laser-days': {
+    titulo: 'Outros equipamentos de Laser Day | Meu Laser Day',
+    descricao:
+      'Outros equipamentos usados em Laser Day: Restauria e Airmed Ilib, com ficha técnica de cada tecnologia no guia Meu Laser Day.',
+  },
+};
+const tratamentoCategoria = {
+  depilacao: 'depilação a laser',
+  rejuvenescimento: 'rejuvenescimento a laser',
+  'manchas-tatuagem': 'manchas e remoção de tatuagem',
+  vascular: 'tratamento vascular',
+  capilar: 'terapia capilar',
+  intimo: 'estética íntima',
+  multiplataformas: 'tratamentos a laser',
+  outros: 'protocolos a laser',
+};
+const descricaoEquipamento = {
+  'acrus-htm':
+    'Ácrus Triple Wave da HTM para depilação a laser: Alexandrite 755 nm, Diodo 810 nm e Nd:YAG 1064 nm, com ponteira resfriada. Ficha técnica no guia.',
+  'galaxy-fiber-evo':
+    'Galaxy Fiber Evo (Icone Medical): laser de diodo 810 nm por fibra óptica para depilação a laser em Laser Day. Ficha técnica no guia.',
+  'novo-omer-smart':
+    'Novo Ômer Smart (Medical San): Nd:YAG Q-Switched para manchas, melasma e remoção de tatuagem em Laser Day. Ficha técnica no guia.',
+  'magni-ice-yag':
+    'Magni Ice Yag (Bioset): Nd:YAG Q-Switched 1064 nm e 532 nm para manchas e remoção de tatuagem em Laser Day. Ficha técnica no guia.',
+  'q-switched-picossegundos':
+    'Q-Switched e picossegundos Nd:YAG 1064 nm e 532 nm para manchas, melasma e remoção de tatuagem em Laser Day. Ficha técnica no guia.',
+  'starwalker-pqx':
+    'StarWalker PQX (Fotona): pulsos curtos e picossegundos para manchas, melasma e remoção de tatuagem em Laser Day. Ficha técnica no guia.',
+};
+const tituloEquipamento = {
+  fotona: 'Fotona para rejuvenescimento | Ficha técnica',
+  'fotona-multiplataforma': 'Fotona multiplataforma | Ficha técnica',
+};
 const tituloSeo =
   tipo === 'preparo'
     ? 'Preparo, sessões, dor e cuidados no Laser Day | Meu Laser Day'
     : tipo === 'categoria'
-      ? `${categoria.titulo} no Laser Day: equipamentos | Meu Laser Day`
-      : `${nomePagina} | Ficha técnica`;
+      ? seoCategoria[categoria.slugPagina].titulo
+      : (tituloEquipamento[tecnologia.slug] ?? `${nomePagina} | Ficha técnica`);
 const descricaoSeo =
   tipo === 'preparo'
     ? 'Preparo para o Laser Day: cuidados antes da sessão, dor, número de sessões, intervalo entre atendimentos e cuidados depois do procedimento a laser.'
     : tipo === 'categoria'
-      ? `Equipamentos de ${categoria.titulo.toLowerCase()} usados pelas clínicas no Laser Day: ${categoria.tecnologias.map((item) => item.nome).join(', ')}.`
-      : `${nomePagina}: ${tecnologia.especificacao}. Equipamento de ${categoria.titulo.toLowerCase()} usado pelas clínicas no Laser Day; veja a ficha técnica e as clínicas que utilizam.`;
+      ? seoCategoria[categoria.slugPagina].descricao
+      : (descricaoEquipamento[tecnologia.slug] ??
+        `${tecnologia.nome}${tecnologia.fabricante ? ` (${tecnologia.fabricante})` : ''}: ${tecnologia.especificacao}. Equipamento de ${tratamentoCategoria[categoria.id]} em Laser Day; veja a ficha técnica no guia Meu Laser Day.`);
 const clinicasRelacionadas =
   tipo === 'tecnologia' ? clinicas.filter((clinica) => clinica.tecnologiaSlug === tecnologia.slug) : [];
 const outrasCategorias = categorias.filter((item) => item.slugPagina !== categoria?.slugPagina);
