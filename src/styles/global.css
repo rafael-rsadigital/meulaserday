@@ -3287,3 +3287,39 @@ body.chrome-guia section.page-hero--clinicas {
 .tecnologia-clinicas .cidade-linha-nome { font-size: 15.5px; line-height: 1.35; }
 .tecnologia-clinicas .cidade-linha-local,
 .tecnologia-clinicas .cidade-linha-meta { font-size: 13.5px; }
+
+/* Equipamento simples: ficha tecnica e clinicas iguais em rolagem infinita */
+.tecnologia-acrus-foto { object-fit: none; object-position: 88% 82%; }
+.tecnologia-clinicas-rolante {
+  height: 192px; overflow: hidden;
+  border-top: 1px solid var(--filete, rgba(3,48,38,.2));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+}
+.tecnologia-clinicas-trilha { animation: tecnologia-clinicas-sobe 18s linear infinite; }
+.tecnologia-clinicas-rolante:hover .tecnologia-clinicas-trilha,
+.tecnologia-clinicas-rolante:focus-within .tecnologia-clinicas-trilha { animation-play-state: paused; }
+@keyframes tecnologia-clinicas-sobe { to { transform: translateY(-50%); } }
+.tecnologia-clinicas { border-top: 0; }
+.tecnologia-clinicas .cidade-linha { min-height: 64px; align-items: center; box-sizing: border-box; }
+.chrome-guia .tecnologia-clinicas .cidade-linha-nome,
+.chrome-guia .tecnologia-clinicas > :first-child .cidade-linha-nome {
+  font-family: var(--editorial); font-weight: 500; font-size: 16px; line-height: 1.35;
+}
+@media (max-width: 720px) {
+  .tecnologia-clinicas-rolante { height: 264px; }
+  .tecnologia-clinicas .cidade-linha { min-height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tecnologia-clinicas-trilha { animation: none; }
+  .tecnologia-clinicas-rolante { height: auto; overflow: visible; mask-image: none; -webkit-mask-image: none; }
+  .tecnologia-clinicas-rolante .tecnologia-clinicas[aria-hidden="true"] { display: none; }
+}
+.tecnologia-clinicas a.cidade-linha { display: grid; }
+@media (max-width: 720px) {
+  .tecnologia-acrus-foto { object-position: 100% 82%; }
+  .tecnologia-clinicas a.cidade-linha { grid-template-columns: 1fr 20px; }
+  .tecnologia-clinicas .cidade-linha-local,
+  .tecnologia-clinicas .cidade-linha-meta { grid-column: 1; }
+  .tecnologia-clinicas .agenda-seta { grid-column: 2; grid-row: 1; }
+}

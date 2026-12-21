@@ -24,7 +24,7 @@ export const categorias: Categoria[] = [
     imagem: '/assets/images/tecnologias/depilacao-a-laser.jpg',
     imagemAlt: 'Aplicador de laser de depilação em atendimento em clínica de estética',
     descricao:
-      'Equipamentos de depilação a laser usados pelas clínicas no Laser Day: Ácrus Triple Wave, Soprano Ice, Vega, LightSheer, OmniLight, Holonyak e Quanta Duetto. A escolha do aparelho e dos parâmetros depende da avaliação da pele, dos pelos e da área tratada.',
+      'Equipamentos de depilação a laser usados pelas clínicas no Laser Day: Ácrus Triple Wave, Soprano Ice, Galaxy Fiber Evo, Vega, LightSheer, OmniLight, Holonyak e Quanta Duetto. A escolha do aparelho e dos parâmetros depende da avaliação da pele, dos pelos e da área tratada.',
     tecnologias: [
       {
         slug: 'acrus-htm',
@@ -58,6 +58,13 @@ export const categorias: Categoria[] = [
         nome: 'Soprano Ice',
         especificacao: 'Diodo · tecnologia SHR',
         uso: 'Equipamento de depilação a laser muito usado em clínicas e Laser Day, com aplicação em movimento e resfriamento da ponteira para conforto durante a sessão.',
+      },
+      {
+        slug: 'galaxy-fiber-evo',
+        nome: 'Galaxy Fiber Evo',
+        fabricante: 'Icone Medical',
+        especificacao: 'Laser de diodo 810 nm por fibra óptica',
+        uso: 'Equipamento de depilação a laser de diodo 810 nm da Icone Medical, com condução por fibra óptica, spot de 10 × 15 mm e ponteira resfriada por contato.',
       },
       {
         slug: 'holonyak',
