@@ -636,7 +636,7 @@ export const clinicas: Clinica[] = [
     tecnologia: 'Ácrus (HTM)',
     tecnologiaSlug: 'acrus-htm',
     modelo: 'data-marcada',
-    cardMeta: 'Próxima data: quarta-feira, 30 de dezembro de 2026',
+    cardMeta: 'Próxima data: quinta-feira, 21 de janeiro de 2027',
     resumoCard:
       'Depilação a laser em Guarujá, no bairro Jardim Helena Maria.',
     servicos: [
@@ -664,8 +664,8 @@ export const clinicas: Clinica[] = [
       'A Joanna Estética & Saúde é uma clínica de estética no bairro Jardim Helena Maria, no Guarujá. Os atendimentos incluem depilação a laser, estética facial e corporal, pós-operatório especializado, limpeza de pele, microagulhamento facial, ultrassom estético e massagem, com horário agendado.',
       'Esteticista, com Fisioterapia em formação. O atendimento é com horário agendado.',
     ],
-    proximaData: 'quarta-feira, 30 de dezembro de 2026',
-    proximaDataISO: '2026-12-30',
+    proximaData: 'quinta-feira, 21 de janeiro de 2027',
+    proximaDataISO: '2027-01-21',
     areas: null,
     valores: null,
     mapaEmbedUrl:
