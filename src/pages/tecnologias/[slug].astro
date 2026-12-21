@@ -98,8 +98,8 @@ const schema = {
   description={descricaoPagina}
   canonicalPath={caminho}
   paginaAtual="tecnologias"
-  ogImage={categoria?.imagem}
-  ogImageAlt={categoria?.imagemAlt}
+  ogImage={tecnologia?.imagem ?? categoria?.imagem}
+  ogImageAlt={tecnologia?.imagemAlt ?? categoria?.imagemAlt}
   schema={schema}
 >
   <section class="page-hero page-hero--gold tecnologias-hero">
@@ -156,12 +156,12 @@ const schema = {
     tipo === 'tecnologia' && (
       <section class="section section-ivory">
         <div class="wrap tecnologias-pagina">
-          {ehAcrus && (
+          {tecnologia.imagem && (
             <img
-              class="tecnologias-categoria-img tecnologias-pagina-img tecnologia-acrus-foto"
-              src="/assets/images/clinicas/graziellediniz/sala-equipamentos-grazielle-diniz-guaruja.jpg"
-              alt="Equipamento Ácrus Triple Wave da HTM inteiro, para depilação a laser"
-              width="1200"
+              class="tecnologia-equipamento-foto"
+              src={tecnologia.imagem}
+              alt={tecnologia.imagemAlt}
+              width="900"
               height="900"
               loading="lazy"
               decoding="async"

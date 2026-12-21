@@ -3289,7 +3289,7 @@ body.chrome-guia section.page-hero--clinicas {
 .tecnologia-clinicas .cidade-linha-meta { font-size: 13.5px; }
 
 /* Equipamento simples: ficha tecnica e clinicas iguais em rolagem infinita */
-.tecnologia-acrus-foto { object-fit: none; object-position: 88% 82%; }
+.tecnologia-equipamento-foto { display: block; width: 100%; height: clamp(300px, 46vw, 520px); object-fit: contain; background: #fff; border: 1px solid var(--filete-suave, rgba(3,48,38,.14)); margin-bottom: 28px; }
 .tecnologia-clinicas-rolante {
   height: 192px; overflow: hidden;
   border-top: 1px solid var(--filete, rgba(3,48,38,.2));
@@ -3317,7 +3317,6 @@ body.chrome-guia section.page-hero--clinicas {
 }
 .tecnologia-clinicas a.cidade-linha { display: grid; }
 @media (max-width: 720px) {
-  .tecnologia-acrus-foto { object-position: 100% 82%; }
   .tecnologia-clinicas a.cidade-linha { grid-template-columns: 1fr 20px; }
   .tecnologia-clinicas .cidade-linha-local,
   .tecnologia-clinicas .cidade-linha-meta { grid-column: 1; }

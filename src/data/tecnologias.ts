@@ -4,6 +4,8 @@ export interface Tecnologia {
   fabricante?: string;
   especificacao: string;
   uso: string;
+  imagem?: string;
+  imagemAlt?: string;
 }
 
 export interface Categoria {
@@ -28,6 +30,8 @@ export const categorias: Categoria[] = [
     tecnologias: [
       {
         slug: 'acrus-htm',
+        imagem: '/assets/images/tecnologias/equipamentos/acrus-htm.jpg',
+        imagemAlt: 'Equipamento Ácrus Triple Wave da HTM inteiro, para depilação a laser',
         nome: 'Ácrus',
         fabricante: 'HTM',
         especificacao: 'Aplicador Triple Wave',
@@ -35,6 +39,8 @@ export const categorias: Categoria[] = [
       },
       {
         slug: 'vega-ibramed',
+        imagem: '/assets/images/tecnologias/equipamentos/vega-ibramed.jpg',
+        imagemAlt: 'Equipamento Vega da IBRAMED inteiro, para depilação a laser',
         nome: 'Vega',
         fabricante: 'IBRAMED',
         especificacao: 'Triple Wave · 755 nm, 810 nm e 1064 nm',
@@ -42,12 +48,16 @@ export const categorias: Categoria[] = [
       },
       {
         slug: 'lightsheer',
+        imagem: '/assets/images/tecnologias/equipamentos/lightsheer.jpg',
+        imagemAlt: 'Equipamento LightSheer inteiro, para depilação a laser',
         nome: 'LightSheer',
         especificacao: 'Plataforma de epilação a laser',
         uso: 'Tecnologia conhecida para depilação a laser em diferentes áreas do corpo, com protocolo definido após avaliação.',
       },
       {
         slug: 'omnilight-bioset',
+        imagem: '/assets/images/tecnologias/equipamentos/omnilight-bioset.jpg',
+        imagemAlt: 'Equipamento OmniLight da Bioset inteiro, para depilação a laser',
         nome: 'OmniLight',
         fabricante: 'Bioset',
         especificacao: '755 nm, 808 nm e 1064 nm',
@@ -74,6 +84,8 @@ export const categorias: Categoria[] = [
       },
       {
         slug: 'quanta-duetto',
+        imagem: '/assets/images/tecnologias/equipamentos/quanta-duetto.jpg',
+        imagemAlt: 'Equipamento Quanta Duetto inteiro, para depilação a laser',
         nome: 'Quanta Duetto',
         especificacao: 'Alexandrita e Nd:YAG',
         uso: 'Plataforma usada para epilação e também em protocolos de rejuvenescimento, conforme a avaliação profissional.',
@@ -91,6 +103,8 @@ export const categorias: Categoria[] = [
     tecnologias: [
       {
         slug: 'lavieen',
+        imagem: '/assets/images/tecnologias/equipamentos/lavieen.jpg',
+        imagemAlt: 'Equipamento Lavieen inteiro, laser de Thulium fracionado',
         nome: 'Lavieen',
         especificacao: 'Laser de Thulium fracionado não ablativo',
         uso: 'Usado em protocolos para textura, uniformidade e aspecto geral da pele, conhecido no mercado pela proposta de “efeito BB Cream”.',
@@ -154,6 +168,8 @@ export const categorias: Categoria[] = [
     tecnologias: [
       {
         slug: 'novo-omer-smart',
+        imagem: '/assets/images/tecnologias/equipamentos/novo-omer-smart.jpg',
+        imagemAlt: 'Equipamento Novo Ômer Smart da Medical San inteiro, laser Nd:YAG Q-Switched',
         nome: 'Novo Ômer Smart',
         fabricante: 'Medical San',
         especificacao: 'Nd:YAG Q-Switched',
