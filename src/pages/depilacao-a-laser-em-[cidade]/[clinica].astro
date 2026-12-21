@@ -278,6 +278,9 @@ const schema = {
 >
   {onepage && (
     <header class="op-header" style={`background:${c.logo?.fundo ?? c.tema.fundo}`}>
+      <a class="op-guia-topo" href="/para-clinicas/" data-ga-event="clique_cadastro_clinica" data-ga-origem="faixa-topo-guia-onepage" aria-label="Desenvolvido pelo guia MeuLaserDay — cadastre seu Laser Day">
+        <span>Desenvolvido pelo guia</span> <strong>MeuLaserDay</strong>
+      </a>
       <a class="op-brand" href="#inicio" aria-label={`${c.nome} — início`}>
         {c.logo ? (
           <img
@@ -412,6 +415,15 @@ const schema = {
         </div>
       </div>
     </section>
+  )}
+
+  {onepage && (
+    <div class="op-guia-selo-wrap">
+      <a class="op-guia-selo" href="/para-clinicas/" data-ga-event="clique_cadastro_clinica" data-ga-origem="selo-guia-onepage" aria-label="Desenvolvido pelo guia MeuLaserDay — cadastre seu Laser Day">
+        <span class="op-guia-selo-ponto" aria-hidden="true"></span>
+        <span>Desenvolvido pelo guia</span> <strong>MeuLaserDay</strong>
+      </a>
+    </div>
   )}
 
   <section class="section lp-section lp-section-clara" id="sobre">

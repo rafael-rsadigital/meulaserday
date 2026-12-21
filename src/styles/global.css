@@ -3236,3 +3236,42 @@ body.chrome-guia section.page-hero--clinicas {
   .onepage .op-info > div, .onepage.op-joannaestetica .op-info > div { grid-template-columns: 1fr; gap: 3px; }
   .onepage .lp-section { padding-block: 44px; }
 }
+
+/* Marcas discretas do guia na onepage, para comparacao: faixa fina no
+   topo (some ao rolar, cabecalho nao fixo) e selo entre dobras depois
+   dos contatos. Rodape do guia e WhatsApp flutuante mantidos. */
+.op-guia-topo {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 16px; text-align: center;
+  background: #033026; color: rgba(243, 234, 216, .82);
+  font-size: 11.5px; letter-spacing: .04em; line-height: 1.3;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(240, 205, 138, .45);
+  transition: background var(--dur-ui) ease, color var(--dur-ui) ease;
+}
+.op-guia-topo strong { color: #e9c46a; font-weight: 800; letter-spacing: .02em; }
+.op-guia-topo:hover { background: #043a2e; color: #f3ead8; }
+.op-guia-topo:focus-visible { outline: 3px solid #f0cd8a; outline-offset: -3px; }
+.op-guia-selo-wrap {
+  display: flex; justify-content: center;
+  padding: 22px 20px 2px; background: #fffdf9;
+}
+.op-guia-selo {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px; border-radius: 999px;
+  border: 1px solid rgba(3, 48, 38, .28);
+  background: rgba(3, 48, 38, .04); color: rgba(3, 48, 38, .78);
+  font-size: 12px; letter-spacing: .03em; line-height: 1.3;
+  text-decoration: none;
+  transition: background var(--dur-ui) ease, border-color var(--dur-ui) ease;
+}
+.op-guia-selo strong { color: #033026; font-weight: 800; }
+.op-guia-selo-ponto {
+  flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: #d92b2b; box-shadow: 0 0 0 3px rgba(217, 43, 43, .14);
+}
+.op-guia-selo:hover { background: rgba(3, 48, 38, .08); border-color: rgba(3, 48, 38, .45); }
+.op-guia-selo:focus-visible { outline: 3px solid #c9a227; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .op-guia-topo, .op-guia-selo { transition-duration: 1ms; }
+}
