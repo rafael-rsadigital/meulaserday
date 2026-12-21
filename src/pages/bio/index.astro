@@ -1,0 +1,45 @@
+---
+// Link curto da bio do Instagram do guia (@meulaserday.guia):
+// prévia og/twitter do guia e redirecionamento para a home com UTM,
+// sem exibir a UTM no perfil. Fora do sitemap e com noindex.
+const destino = '/?utm_source=instagram&utm_medium=bio';
+const titulo = 'Meu Laser Day: guia de clínicas com procedimentos a laser';
+const descricao =
+  'Guia de clínicas com procedimentos estéticos a laser (Laser Day): depilação, rejuvenescimento, remoção de tatuagem e outros tratamentos.';
+const imagem = '/assets/images/hero-meulaserday-maquinas.jpg';
+const imagemAlt = 'Equipamentos de laser em clínica de estética';
+const urlCurta = new URL('/bio/', Astro.site).href;
+const urlImagem = new URL(imagem, Astro.site).href;
+const urlCanonica = new URL('/', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={urlCanonica} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Meu Laser Day" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={urlCurta} />
+    <meta property="og:image" content={urlImagem} />
+    <meta property="og:image:alt" content={imagemAlt} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={urlImagem} />
+    <meta name="twitter:image:alt" content={imagemAlt} />
+    <meta http-equiv="refresh" content={`0;url=${destino}`} />
+  </head>
+  <body>
+    <p><a href={destino}>Meu Laser Day</a></p>
+  </body>
+</html>

@@ -29,7 +29,8 @@ export default defineConfig({
         !page.endsWith('/guia/') &&
         !page.endsWith('/natalia/') &&
         !page.endsWith('/joanna/') &&
-        !page.endsWith('/grazielle/'),
+        !page.endsWith('/grazielle/') &&
+        !page.endsWith('/bio/'),
     }),
   ],
 });
