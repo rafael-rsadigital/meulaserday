@@ -1,0 +1,8 @@
+---
+import LinkCurto from '../../components/LinkCurto.astro';
+import { clinicas } from '../../data/clinicas';
+
+const clinica = clinicas.find((c) => c.slug === 'graziellediniz')!;
+---
+
+<LinkCurto clinica={clinica} rotaCurta="/grazielle/" />

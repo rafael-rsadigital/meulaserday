@@ -16,13 +16,10 @@ export default defineConfig({
     '/laser-day-em-santos/nathaliadias/': '/depilacao-a-laser-em-santos/nataliadias/',
     '/laser-day-em-guaruja/graziellediniz/': '/depilacao-a-laser-em-guaruja/graziellediniz/',
     '/laser-day-em-guaruja/joannaestetica/': '/depilacao-a-laser-em-guaruja/joannaestetica/',
-    // Links curtos para bio do Instagram, com UTM de origem.
-    '/natalia/':
-      '/depilacao-a-laser-em-santos/nataliadias/?utm_source=instagram&utm_medium=bio',
-    '/joanna/':
-      '/depilacao-a-laser-em-guaruja/joannaestetica/?utm_source=instagram&utm_medium=bio',
-    '/grazielle/':
-      '/depilacao-a-laser-em-guaruja/graziellediniz/?utm_source=instagram&utm_medium=bio',
+    // Links curtos (/natalia/, /joanna/, /grazielle/) são páginas próprias
+    // em src/pages/, com prévia og/twitter da clínica e redirecionamento
+    // com UTM para a página da clínica. Não voltar para redirect daqui,
+    // senão a prévia some.
   },
   integrations: [
     sitemap({
