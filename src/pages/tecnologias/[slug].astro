@@ -40,7 +40,18 @@ const descricaoPagina =
     : tipo === 'categoria'
       ? categoria.descricao
       : tecnologia.uso;
-const tituloSeo = `${nomePagina} | Meu Laser Day`;
+const tituloSeo =
+  tipo === 'preparo'
+    ? 'Preparo, sessões, dor e cuidados no Laser Day | Meu Laser Day'
+    : tipo === 'categoria'
+      ? `${categoria.titulo} no Laser Day: equipamentos | Meu Laser Day`
+      : `${nomePagina} | Ficha técnica`;
+const descricaoSeo =
+  tipo === 'preparo'
+    ? 'Preparo para o Laser Day: cuidados antes da sessão, dor, número de sessões, intervalo entre atendimentos e cuidados depois do procedimento a laser.'
+    : tipo === 'categoria'
+      ? `Equipamentos de ${categoria.titulo.toLowerCase()} usados pelas clínicas no Laser Day: ${categoria.tecnologias.map((item) => item.nome).join(', ')}.`
+      : `${nomePagina}: ${tecnologia.especificacao}. Equipamento de ${categoria.titulo.toLowerCase()} usado pelas clínicas no Laser Day; veja a ficha técnica e as clínicas que utilizam.`;
 const clinicasRelacionadas =
   tipo === 'tecnologia' ? clinicas.filter((clinica) => clinica.tecnologiaSlug === tecnologia.slug) : [];
 const outrasCategorias = categorias.filter((item) => item.slugPagina !== categoria?.slugPagina);
@@ -54,7 +65,7 @@ const schema = {
       name: nomePagina,
       url: urlPagina,
       inLanguage: 'pt-BR',
-      description: descricaoPagina,
+      description: descricaoSeo,
       isPartOf: { '@id': 'https://www.meulaserday.com.br/tecnologias/#pagina' },
       ...(tipo === 'categoria'
         ? {
@@ -95,7 +106,7 @@ const schema = {
 
 <Base
   title={tituloSeo}
-  description={descricaoPagina}
+  description={descricaoSeo}
   canonicalPath={caminho}
   paginaAtual="tecnologias"
   ogImage={tecnologia?.imagem ?? categoria?.imagem}
