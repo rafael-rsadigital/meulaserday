@@ -3322,3 +3322,14 @@ body.chrome-guia section.page-hero--clinicas {
   .tecnologia-clinicas .cidade-linha-meta { grid-column: 1; }
   .tecnologia-clinicas .agenda-seta { grid-column: 2; grid-row: 1; }
 }
+
+/* Cidade: bloco de resposta direta na hero verde, filete dourado */
+.page-hero--cidade .cidade-resposta-direta {
+  margin: 22px 0 0;
+  max-width: 720px;
+  padding-left: 16px;
+  border-left: 2px solid var(--marca-dourado-claro, #f0cd8a);
+  color: rgba(243, 234, 216, .92);
+  font-size: clamp(15px, 1.4vw, 16.5px);
+  line-height: 1.6;
+}

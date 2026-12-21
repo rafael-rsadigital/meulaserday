@@ -25,6 +25,34 @@ const tituloCidade =
 
 const dataCompleta = (iso: string) => iso.split('-').reverse().join('/');
 
+// Bloco de resposta direta: frase única gerada dos dados das clínicas
+// (cidade, bairros, semanal ou próxima data) para Google e IA citarem.
+// Rota continua só na cidade; bairro entra apenas no texto.
+const bairrosClinicas = Array.from(new Set(clinicas.map((c) => c.bairro)));
+const listaPt = (itens: string[]) =>
+  itens.length <= 1
+    ? (itens[0] ?? '')
+    : `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`;
+const trechoBairros =
+  bairrosClinicas.length === 1
+    ? `no bairro ${bairrosClinicas[0]}`
+    : `nos bairros ${listaPt(bairrosClinicas)}`;
+const temSemanal = clinicas.some((c) => c.modelo === 'equipamento-proprio');
+const hojeISO = new Date().toISOString().slice(0, 10);
+const proximaDataISO = clinicas
+  .map((c) => c.proximaDataISO)
+  .filter((iso): iso is string => Boolean(iso && iso >= hojeISO))
+  .sort()[0];
+const trechoAgenda =
+  temSemanal && proximaDataISO
+    ? `, com atendimento semanal e próxima data em ${dataCompleta(proximaDataISO)}`
+    : temSemanal
+      ? ', com atendimento semanal'
+      : proximaDataISO
+        ? `, com próxima data em ${dataCompleta(proximaDataISO)}`
+        : ', com datas divulgadas no guia';
+const respostaDireta = `${prep === 'no' ? 'No' : 'Em'} ${cidade.nome}, o guia Meu Laser Day reúne clínicas que realizam Laser Day de depilação a laser ${trechoBairros}${trechoAgenda}. O agendamento é direto com a clínica.`;
+
 const faq = [
   {
     pergunta: `Onde fazer depilação a laser ${prep} ${cidade.nome}?`,
@@ -115,6 +143,7 @@ const schema = {
         depilação a laser. As datas do Laser Day são divulgadas aqui no guia e o agendamento
         é realizado diretamente com a clínica, pelo WhatsApp da página de cada uma.
       </p>
+      <p class="cidade-resposta-direta">{respostaDireta}</p>
     </div>
   </section>
 
