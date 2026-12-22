@@ -34,6 +34,7 @@ Valor da contratação:
 - Mensalidade: R$ {valorMensal}
 - Plano anual à vista: R$ {valorAnual}
 - Modalidade adicional, quando houver: R$ {valorAdicional}
+{clausulaIsencao}
 
 Os valores e as modalidades contratadas serão definidos individualmente no momento da contratação.
 
@@ -43,7 +44,7 @@ O reajuste será comunicado com antecedência mínima de 30 dias e aplicado às 
 
 ## 4. PAGAMENTO
 
-O pagamento é antecipado e a página será publicada após a confirmação da primeira mensalidade ou do plano anual.
+{clausulaPagamento}
 
 Dia de vencimento mensal: {vencimento}.
 
@@ -85,7 +86,7 @@ Os dados pessoais fornecidos serão utilizados para formalização, execução e
 
 A RSA Digital Consultoria poderá realizar ajustes na estrutura e apresentação do MeuLaserDay, preservando o objeto essencial da contratação.
 
-Este termo não depende de assinatura eletrônica. A contratação é validada mediante o pagamento da primeira parcela da mensalidade ou do valor total do plano anual à vista. O pagamento, após o recebimento deste termo, formaliza a contratação e representa a concordância da CONTRATANTE com as condições estabelecidas.
+{clausulaValidacao}
 
 Fica eleito o foro da comarca de Guarujá/SP, observadas as regras legais de competência aplicáveis.
 

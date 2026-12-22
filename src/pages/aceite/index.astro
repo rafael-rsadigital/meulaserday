@@ -170,6 +170,9 @@ const titulo = 'Termo de adesão | MeuLaserDay';
           dados.cidade = dados.cidade || 'Santos/SP';
           dados.raio = dados.raio || '3';
           dados.distanciaMinima = dados.distanciaMinima || '1,5';
+          dados.clausulaIsencao = dados.clausulaIsencao || '';
+          dados.clausulaPagamento = dados.clausulaPagamento || 'O pagamento é antecipado e a página será publicada após a confirmação da primeira mensalidade ou do plano anual.';
+          dados.clausulaValidacao = dados.clausulaValidacao || 'Este termo não depende de assinatura eletrônica. A contratação é validada mediante o pagamento da primeira parcela da mensalidade ou do valor total do plano anual à vista. O pagamento, após o recebimento deste termo, formaliza a contratação e representa a concordância da CONTRATANTE com as condições estabelecidas.';
         } catch {
           $('erro-link').classList.remove('oculto');
           return;
