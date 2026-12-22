@@ -1,0 +1,181 @@
+---
+// Gerador interno de links de aceite do termo de Santos.
+// Protegido por senha simples no navegador (só afasta curioso, não é
+// segurança de verdade: o site é estático, sem banco de dados).
+// Fora do sitemap e com noindex.
+const titulo = 'Gerador de link de aceite | MeuLaserDay';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { --verde:#033026; --bege:#f5efe3; --dourado:#b8912f; --texto:#21312b; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bege); color:var(--texto); }
+      header { background:var(--verde); color:#f5efe3; padding:18px 20px; }
+      header img { height:34px; display:block; }
+      main { max-width:680px; margin:0 auto; padding:24px 18px 60px; }
+      h1 { font-size:24px; margin:8px 0 4px; }
+      p.apoio { margin:0 0 20px; color:#4c5b54; }
+      label { display:block; font-weight:600; font-size:14px; margin:16px 0 6px; }
+      input[type=text], input[type=password], select, textarea {
+        width:100%; padding:11px 12px; border:1px solid #cfc4a8; border-radius:4px;
+        font:inherit; background:#fffdf7; }
+      fieldset { border:1px solid #cfc4a8; border-radius:4px; margin:16px 0 0; padding:10px 14px 14px; background:#fffdf7; }
+      legend { font-weight:600; font-size:14px; padding:0 6px; }
+      fieldset label { font-weight:400; margin:8px 0 0; display:flex; gap:8px; align-items:center; }
+      .linha { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      @media (max-width:560px){ .linha{grid-template-columns:1fr;} }
+      button { margin-top:22px; width:100%; padding:14px; border:0; border-radius:4px;
+        background:var(--verde); color:#f5efe3; font:inherit; font-weight:700; cursor:pointer; }
+      button:hover { background:#06402f; }
+      button.secundario { background:var(--dourado); color:#fff; }
+      .erro { color:#9c1f1f; font-weight:600; margin-top:12px; }
+      .resultado { margin-top:22px; border-top:2px solid var(--dourado); padding-top:16px; display:none; }
+      .resultado textarea { min-height:84px; word-break:break-all; }
+      .oculto { display:none; }
+    </style>
+  </head>
+  <body>
+    <header><img src="/assets/images/logo-meulaserday.png" alt="MeuLaserDay" /></header>
+    <main>
+      <h1>Gerador de link de aceite</h1>
+      <p class="apoio">Termo de adesão de Santos. Preencha os dados da clínica, gere o link e envie para ela aceitar.</p>
+
+      <div id="trava">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" autocomplete="current-password" />
+        <button type="button" id="entrar">Entrar</button>
+        <p class="erro" id="erro-senha"></p>
+      </div>
+
+      <form id="formulario" class="oculto">
+        <label for="nome">Nome da clínica ou profissional</label>
+        <input type="text" id="nome" required />
+        <label for="documento">Documento (CNPJ ou CPF)</label>
+        <input type="text" id="documento" required />
+        <label for="endereco">Endereço completo</label>
+        <input type="text" id="endereco" required />
+        <label for="cidade">Cidade</label>
+        <input type="text" id="cidade" value="Santos/SP" required />
+        <fieldset>
+          <legend>Modalidade(s) de Laser Day</legend>
+          <label><input type="checkbox" name="modalidade" value="Depilação a laser" /> Depilação a laser</label>
+          <label><input type="checkbox" name="modalidade" value="Rejuvenescimento a laser" /> Rejuvenescimento a laser</label>
+          <label><input type="checkbox" name="modalidade" value="Remoção de tatuagem a laser" /> Remoção de tatuagem a laser</label>
+          <label for="modalidade-outra">Outra modalidade</label>
+          <input type="text" id="modalidade-outra" placeholder="Ex.: Laser íntimo" />
+        </fieldset>
+        <div class="linha">
+          <div>
+            <label for="vaga">Vaga</label>
+            <select id="vaga">
+              <option value="1ª">1ª vaga</option>
+              <option value="2ª">2ª vaga</option>
+            </select>
+          </div>
+          <div>
+            <label for="vencimento">Dia de vencimento</label>
+            <select id="vencimento">
+              <option value="5">5</option>
+              <option value="15">15</option>
+              <option value="25">25</option>
+            </select>
+          </div>
+        </div>
+        <div class="linha">
+          <div>
+            <label for="valor-mensal">Mensalidade (R$)</label>
+            <input type="text" id="valor-mensal" inputmode="decimal" placeholder="39,00" required />
+          </div>
+          <div>
+            <label for="valor-anual">Plano anual à vista (R$)</label>
+            <input type="text" id="valor-anual" inputmode="decimal" placeholder="390,00" required />
+          </div>
+        </div>
+        <label for="valor-adicional">Modalidade adicional (R$), se houver</label>
+        <input type="text" id="valor-adicional" inputmode="decimal" placeholder="29,00" />
+        <button type="submit">Gerar link de aceite</button>
+        <p class="erro" id="erro-form"></p>
+      </form>
+
+      <div class="resultado" id="resultado">
+        <label for="link">Link para enviar à clínica</label>
+        <textarea id="link" readonly></textarea>
+        <button type="button" class="secundario" id="copiar">Copiar link</button>
+        <p class="apoio" id="copiado"></p>
+      </div>
+    </main>
+
+    <script is:inline>
+      // Senha simples e chave de assinatura do link. Site estático:
+      // isto só evita geração por curioso e alteração casual do link.
+      const HASH_SENHA = '2eec901084d75d29c9da62bdd21c6b588a97972cc3a5ffff9e285cad6a61a898';
+      const CHAVE = 'f58feb401b0ab646433fb3a74a5bb80c';
+      const $ = (id) => document.getElementById(id);
+
+      async function sha256(texto) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      function base64url(texto) {
+        const bytes = new TextEncoder().encode(texto);
+        let bin = '';
+        bytes.forEach((b) => (bin += String.fromCharCode(b)));
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      $('entrar').addEventListener('click', async () => {
+        if ((await sha256($('senha').value)) === HASH_SENHA) {
+          $('trava').classList.add('oculto');
+          $('formulario').classList.remove('oculto');
+        } else {
+          $('erro-senha').textContent = 'Senha incorreta.';
+        }
+      });
+      $('senha').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('entrar').click(); });
+
+      $('formulario').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const modalidades = [...document.querySelectorAll('input[name=modalidade]:checked')].map((i) => i.value);
+        const outra = $('modalidade-outra').value.trim();
+        if (outra) modalidades.push(outra);
+        if (!modalidades.length) {
+          $('erro-form').textContent = 'Selecione ao menos uma modalidade.';
+          return;
+        }
+        $('erro-form').textContent = '';
+        const dados = {
+          nome: $('nome').value.trim(),
+          documento: $('documento').value.trim(),
+          endereco: $('endereco').value.trim(),
+          cidade: $('cidade').value.trim(),
+          modalidades: modalidades.join(', '),
+          vaga: $('vaga').value,
+          valorMensal: $('valor-mensal').value.trim(),
+          valorAnual: $('valor-anual').value.trim(),
+          valorAdicional: $('valor-adicional').value.trim() || 'não contratado',
+          vencimento: $('vencimento').value,
+        };
+        const payload = base64url(JSON.stringify(dados));
+        const assinatura = (await sha256(payload + '.' + CHAVE)).slice(0, 32);
+        const link = location.origin + '/aceite/?d=' + payload + '&s=' + assinatura;
+        $('link').value = link;
+        $('resultado').style.display = 'block';
+        $('copiado').textContent = '';
+        $('resultado').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      $('copiar').addEventListener('click', async () => {
+        await navigator.clipboard.writeText($('link').value);
+        $('copiado').textContent = 'Link copiado.';
+      });
+    </script>
+  </body>
+</html>

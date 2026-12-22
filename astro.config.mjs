@@ -30,7 +30,9 @@ export default defineConfig({
         !page.endsWith('/natalia/') &&
         !page.endsWith('/joanna/') &&
         !page.endsWith('/grazielle/') &&
-        !page.endsWith('/bio/'),
+        !page.endsWith('/bio/') &&
+        !page.endsWith('/aceite/') &&
+        !page.endsWith('/gerador-aceite/'),
     }),
   ],
 });
