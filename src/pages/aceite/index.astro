@@ -1,11 +1,11 @@
 ---
 import { termoSantos } from '../../data/termo-santos';
 
-// Página de aceite do termo de Santos: recebe os dados pelo link
-// assinado gerado em /gerador-aceite/, exibe o termo preenchido,
-// confirma nome/documento e gera o PDF do aceite com data e hora.
-// Sem banco de dados. Fora do sitemap e com noindex.
-const titulo = 'Aceite do termo de adesão | MeuLaserDay';
+// Página do termo de Santos: recebe os dados pelo link assinado
+// gerado em /gerador-aceite/, exibe o termo preenchido e gera o PDF
+// para baixar. Sem assinatura eletrônica: a validação é o pagamento
+// da primeira parcela ou do total à vista. Fora do sitemap, noindex.
+const titulo = 'Termo de adesão | MeuLaserDay';
 ---
 
 <!doctype html>
@@ -47,26 +47,15 @@ const titulo = 'Aceite do termo de adesão | MeuLaserDay';
   <body>
     <header><img src="/assets/images/logo-meulaserday.png" alt="MeuLaserDay" /></header>
     <main>
-      <h1>Aceite do termo de adesão</h1>
-      <p class="apoio">Leia o termo preenchido com os dados da sua clínica, confirme nome e documento e aceite. O PDF do aceite é gerado na hora, com data e hora.</p>
+      <h1>Termo de adesão</h1>
+      <p class="apoio">Leia o termo preenchido com os dados da sua clínica e baixe o PDF. A contratação é validada mediante o pagamento da primeira parcela ou do valor total à vista, sem necessidade de assinatura eletrônica.</p>
 
-      <p class="erro oculto" id="erro-link">Este link de aceite está incompleto ou foi alterado. Peça um novo link à RSA Digital Consultoria.</p>
+      <p class="erro oculto" id="erro-link">Este link do termo está incompleto ou foi alterado. Peça um novo link à RSA Digital Consultoria.</p>
 
       <div id="conteudo" class="oculto">
         <article class="termo" id="termo"></article>
 
-        <label for="confirma-nome">Confirme o nome da clínica ou profissional</label>
-        <input type="text" id="confirma-nome" autocomplete="organization" />
-        <label for="confirma-documento">Confirme o documento (CNPJ ou CPF)</label>
-        <input type="text" id="confirma-documento" autocomplete="off" />
-        <label class="aceite">
-          <input type="checkbox" id="li-aceito" />
-          <span>Li o termo acima e aceito as condições de contratação do guia MeuLaserDay.</span>
-        </label>
-        <button type="button" id="aceitar">Aceitar e baixar o PDF</button>
-        <p class="erro" id="erro-aceite"></p>
-        <p class="ok oculto" id="aceito-ok"></p>
-        <a class="botao whats oculto" id="enviar-whats" target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a>
+        <button type="button" id="baixar-pdf">Baixar PDF do termo</button>
       </div>
     </main>
 
@@ -99,10 +88,6 @@ const titulo = 'Aceite do termo de adesão | MeuLaserDay';
           return '<p>' + escapar(bloco) + '</p>';
         }).join('');
       }
-      function normalizar(texto) {
-        return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-      }
-      function soDigitos(texto) { return texto.replace(/\D/g, ''); }
 
       // PDF simples gerado no navegador, sem biblioteca externa.
       function linhasPdf(texto) {
@@ -189,43 +174,14 @@ const titulo = 'Aceite do termo de adesão | MeuLaserDay';
         $('conteudo').classList.remove('oculto');
       })();
 
-      $('aceitar').addEventListener('click', () => {
-        const nomeOk = normalizar($('confirma-nome').value) === normalizar(dados.nome);
-        const docOk = soDigitos($('confirma-documento').value) === soDigitos(dados.documento);
-        if (!nomeOk || !docOk) {
-          $('erro-aceite').textContent = 'Nome ou documento não confere com o do termo. Confira e tente de novo.';
-          return;
-        }
-        if (!$('li-aceito').checked) {
-          $('erro-aceite').textContent = 'Marque a caixa de aceite para continuar.';
-          return;
-        }
-        $('erro-aceite').textContent = '';
-        const agora = new Date();
-        const dataHora = agora.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-        const registro = '\n\n---\n\n## REGISTRO DO ACEITE ELETRÔNICO\n\n' +
-          'Aceito por: ' + dados.nome + '\n' +
-          'Documento: ' + dados.documento + '\n' +
-          'Data e hora do aceite: ' + dataHora + ' (America/Sao_Paulo)\n' +
-          'Código de verificação do link: ' + assinatura + '\n' +
-          'O aceite foi registrado nesta página, com confirmação de nome e documento pela própria clínica.';
-        const pdf = gerarPdf(preencher(termoSantos) + registro);
+      $('baixar-pdf').addEventListener('click', () => {
+        const pdf = gerarPdf(preencher(termoSantos));
         const url = URL.createObjectURL(pdf);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'termo-aceite-meulaserday.pdf';
+        a.download = 'termo-adesao-meulaserday.pdf';
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
-        $('aceito-ok').textContent = 'Aceite registrado em ' + dataHora + '. Guarde o PDF baixado e envie a confirmação abaixo para a RSA Digital Consultoria.';
-        $('aceito-ok').classList.remove('oculto');
-        const mensagem = 'Olá! Aceitei o termo de adesão do guia MeuLaserDay.\n' +
-          'Clínica: ' + dados.nome + '\n' +
-          'Modalidade(s): ' + dados.modalidades + '\n' +
-          'Vaga: ' + dados.vaga + '\n' +
-          'Data e hora do aceite: ' + dataHora + '\n' +
-          'Código de verificação: ' + assinatura;
-        $('enviar-whats').href = 'https://wa.me/5512988052097?text=' + encodeURIComponent(mensagem);
-        $('enviar-whats').classList.remove('oculto');
       });
     </script>
   </body>

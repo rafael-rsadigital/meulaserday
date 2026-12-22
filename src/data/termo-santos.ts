@@ -6,7 +6,7 @@ Região: Santos/SP
 
 CONTRATADA: RSA Digital Consultoria, inscrita no CNPJ nº 60.351.596/0001-04, com sede em Guarujá/SP.
 
-CONTRATANTE: {nome}, {documento}, com endereço em {endereco}, identificada no formulário de contratação e aceite eletrônico deste termo.
+CONTRATANTE: {nome}, {documento}, com endereço em {endereco}, identificada neste termo.
 
 ## 1. OBJETO
 
@@ -78,17 +78,17 @@ A RSA Digital Consultoria é responsável pela divulgação no MeuLaserDay, não
 
 A CONTRATANTE autoriza o uso de seu nome comercial, logotipo, fotografias e informações fornecidas para a elaboração e divulgação de sua página no guia durante a vigência da contratação.
 
-## 7. DISPOSIÇÕES GERAIS E ACEITE
+## 7. DISPOSIÇÕES GERAIS E VALIDAÇÃO
 
 Os dados pessoais fornecidos serão utilizados para formalização, execução e administração da contratação, observada a legislação aplicável, especialmente a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
 
 A RSA Digital Consultoria poderá realizar ajustes na estrutura e apresentação do MeuLaserDay, preservando o objeto essencial da contratação.
 
-O aceite eletrônico deste termo, com registro de data e hora, acompanhado da confirmação do pagamento da primeira mensalidade ou do plano anual, formaliza a contratação e representa a concordância da CONTRATANTE com as condições estabelecidas.
+Este termo não depende de assinatura eletrônica. A contratação é validada mediante o pagamento da primeira parcela da mensalidade ou do valor total do plano anual à vista. O pagamento, após o recebimento deste termo, formaliza a contratação e representa a concordância da CONTRATANTE com as condições estabelecidas.
 
 Fica eleito o foro da comarca de Guarujá/SP, observadas as regras legais de competência aplicáveis.
 
-Guarujá/SP, data do aceite eletrônico.
+Guarujá/SP, data de emissão deste termo.
 
 CONTRATADA:
 RSA Digital Consultoria

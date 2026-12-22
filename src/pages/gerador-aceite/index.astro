@@ -1,9 +1,13 @@
 ---
-// Gerador interno de links de aceite do termo de Santos.
+import { termoSantos } from '../../data/termo-santos';
+
+// Gerador interno do termo de Santos: Rafael gera, baixa o PDF e
+// envia à cliente pelo WhatsApp ou e-mail. Sem assinatura eletrônica:
+// a validação é o pagamento da primeira parcela ou do anual à vista.
 // Protegido por senha simples no navegador (só afasta curioso, não é
 // segurança de verdade: o site é estático, sem banco de dados).
 // Fora do sitemap e com noindex.
-const titulo = 'Gerador de link de aceite | MeuLaserDay';
+const titulo = 'Gerador do termo de adesão | MeuLaserDay';
 ---
 
 <!doctype html>
@@ -36,6 +40,11 @@ const titulo = 'Gerador de link de aceite | MeuLaserDay';
         background:var(--verde); color:#f5efe3; font:inherit; font-weight:700; cursor:pointer; }
       button:hover { background:#06402f; }
       button.secundario { background:var(--dourado); color:#fff; }
+      a.botao { display:block; margin-top:22px; width:100%; padding:14px; border-radius:4px;
+        background:var(--verde); color:#f5efe3; font-weight:700; text-align:center; text-decoration:none; }
+      a.botao.whats { background:#1e7a4f; }
+      a.botao.secundario { background:var(--dourado); color:#fff; }
+      a.botao.desativado { opacity:.45; pointer-events:none; }
       .erro { color:#9c1f1f; font-weight:600; margin-top:12px; }
       .resultado { margin-top:22px; border-top:2px solid var(--dourado); padding-top:16px; display:none; }
       .resultado textarea { min-height:84px; word-break:break-all; }
@@ -45,8 +54,8 @@ const titulo = 'Gerador de link de aceite | MeuLaserDay';
   <body>
     <header><img src="/assets/images/logo-meulaserday.png" alt="MeuLaserDay" /></header>
     <main>
-      <h1>Gerador de link de aceite</h1>
-      <p class="apoio">Termo de adesão de Santos. Preencha os dados da clínica, gere o link e envie para ela aceitar.</p>
+      <h1>Gerador do termo de adesão</h1>
+      <p class="apoio">Termo de adesão de Santos. Preencha os dados da clínica, baixe o PDF e envie pelo WhatsApp ou e-mail. A validação é o pagamento da primeira parcela ou do total à vista.</p>
 
       <div id="trava">
         <label for="senha">Senha</label>
@@ -101,19 +110,32 @@ const titulo = 'Gerador de link de aceite | MeuLaserDay';
         </div>
         <label for="valor-adicional">Modalidade adicional (R$), se houver</label>
         <input type="text" id="valor-adicional" inputmode="decimal" placeholder="29,00" />
-        <button type="submit">Gerar link de aceite</button>
+        <div class="linha">
+          <div>
+            <label for="whatsapp-cliente">WhatsApp da cliente (com DDD)</label>
+            <input type="text" id="whatsapp-cliente" inputmode="tel" placeholder="13 99999-9999" />
+          </div>
+          <div>
+            <label for="email-cliente">E-mail da cliente</label>
+            <input type="text" id="email-cliente" inputmode="email" placeholder="clinica@exemplo.com.br" />
+          </div>
+        </div>
+        <button type="submit">Gerar termo</button>
         <p class="erro" id="erro-form"></p>
       </form>
 
       <div class="resultado" id="resultado">
-        <label for="link">Link para enviar à clínica</label>
+        <label for="link">Link do termo para a clínica visualizar e baixar</label>
         <textarea id="link" readonly></textarea>
+        <button type="button" id="baixar-pdf">Baixar PDF do termo</button>
+        <a class="botao whats" id="enviar-whats" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        <a class="botao secundario" id="enviar-email">Enviar por e-mail</a>
         <button type="button" class="secundario" id="copiar">Copiar link</button>
         <p class="apoio" id="copiado"></p>
       </div>
     </main>
 
-    <script is:inline>
+    <script is:inline define:vars={{ termoSantos }}>
       // Senha simples e chave de assinatura do link. Site estático:
       // isto só evita geração por curioso e alteração casual do link.
       const HASH_SENHA = '2eec901084d75d29c9da62bdd21c6b588a97972cc3a5ffff9e285cad6a61a898';
@@ -141,6 +163,76 @@ const titulo = 'Gerador de link de aceite | MeuLaserDay';
       });
       $('senha').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('entrar').click(); });
 
+
+      let dadosGerados = null;
+      function preencherTermo() {
+        return termoSantos.replace(/\{(\w+)\}/g, (_, campo) => dadosGerados[campo] ?? '');
+      }
+      function linhasPdf(texto) {
+        const linhas = [];
+        for (const bloco of texto.split('\n')) {
+          let resto = bloco;
+          if (!resto) { linhas.push({ texto: '', negrito: false }); continue; }
+          let negrito = false;
+          if (resto.startsWith('# ')) { resto = resto.slice(2); negrito = true; }
+          if (resto.startsWith('## ')) { resto = resto.slice(3); negrito = true; }
+          while (resto.length > 92) {
+            let corte = resto.lastIndexOf(' ', 92);
+            if (corte < 40) corte = 92;
+            linhas.push({ texto: resto.slice(0, corte), negrito });
+            resto = resto.slice(corte).trimStart();
+          }
+          linhas.push({ texto: resto, negrito });
+        }
+        return linhas;
+      }
+      function latin1(texto) {
+        return texto.replace(/—/g, '-').replace(/–/g, '-')
+          .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+          .replace(/[^\x00-\xFF]/g, '?');
+      }
+      function gerarPdf(texto) {
+        const linhas = linhasPdf(texto);
+        const porPagina = 48;
+        const paginas = [];
+        for (let i = 0; i < linhas.length; i += porPagina) paginas.push(linhas.slice(i, i + porPagina));
+        const objetos = [];
+        const add = (conteudo) => { objetos.push(conteudo); return objetos.length; };
+        const fonte = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+        const fonteNegrito = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+        const idsPaginas = [];
+        for (const pagina of paginas) {
+          let fluxo = 'BT 50 792 Td 14 TL\n';
+          for (const linha of pagina) {
+            const fonteAtual = linha.negrito ? '/F2 11 Tf' : '/F1 10 Tf';
+            const escapado = latin1(linha.texto).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+            fluxo += fonteAtual + ' (' + escapado + ') Tj T*\n';
+          }
+          fluxo += 'ET';
+          const idFluxo = add('<< /Length ' + fluxo.length + ' >>\nstream\n' + fluxo + '\nendstream');
+          idsPaginas.push(add('<< /Type /Page /Parent PAGINAS /MediaBox [0 0 595 842] ' +
+            '/Resources << /Font << /F1 ' + fonte + ' 0 R /F2 ' + fonteNegrito + ' 0 R >> >> ' +
+            '/Contents ' + idFluxo + ' 0 R >>'));
+        }
+        const idPaginas = add('<< /Type /Pages /Kids [' + idsPaginas.map((i) => i + ' 0 R').join(' ') +
+          '] /Count ' + idsPaginas.length + ' >>');
+        for (const id of idsPaginas) objetos[id - 1] = objetos[id - 1].replace('PAGINAS', idPaginas + ' 0 R');
+        const idCatalogo = add('<< /Type /Catalog /Pages ' + idPaginas + ' 0 R >>');
+        let pdf = '%PDF-1.4\n';
+        const offsets = [];
+        objetos.forEach((conteudo, i) => {
+          offsets.push(pdf.length);
+          pdf += (i + 1) + ' 0 obj\n' + conteudo + '\nendobj\n';
+        });
+        const inicioXref = pdf.length;
+        pdf += 'xref\n0 ' + (objetos.length + 1) + '\n0000000000 65535 f \n';
+        for (const offset of offsets) pdf += String(offset).padStart(10, '0') + ' 00000 n \n';
+        pdf += 'trailer\n<< /Size ' + (objetos.length + 1) + ' /Root ' + idCatalogo + ' 0 R >>\n' +
+          'startxref\n' + inicioXref + '\n%%EOF';
+        const bytes = Uint8Array.from(pdf, (c) => c.charCodeAt(0) & 0xff);
+        return new Blob([bytes], { type: 'application/pdf' });
+      }
+
       $('formulario').addEventListener('submit', async (e) => {
         e.preventDefault();
         const modalidades = [...document.querySelectorAll('input[name=modalidade]:checked')].map((i) => i.value);
@@ -166,10 +258,47 @@ const titulo = 'Gerador de link de aceite | MeuLaserDay';
         const payload = base64url(JSON.stringify(dados));
         const assinatura = (await sha256(payload + '.' + CHAVE)).slice(0, 32);
         const link = location.origin + '/aceite/?d=' + payload + '&s=' + assinatura;
+        dadosGerados = dados;
         $('link').value = link;
+        const mensagem = 'Olá! Segue o termo de adesão do guia MeuLaserDay para ' + dados.nome + '.\n' +
+          'Modalidade(s): ' + dados.modalidades + ' | Vaga: ' + dados.vaga + ' vaga\n' +
+          'Você pode visualizar e baixar o PDF do termo neste link: ' + link + '\n' +
+          'A contratação é validada mediante o pagamento da primeira parcela ou do valor total à vista, sem necessidade de assinatura eletrônica.';
+        let whats = $('whatsapp-cliente').value.replace(/\D/g, '');
+        if (whats.length === 10 || whats.length === 11) whats = '55' + whats;
+        const botaoWhats = $('enviar-whats');
+        if (whats.length >= 12) {
+          botaoWhats.href = 'https://wa.me/' + whats + '?text=' + encodeURIComponent(mensagem);
+          botaoWhats.classList.remove('desativado');
+        } else {
+          botaoWhats.removeAttribute('href');
+          botaoWhats.classList.add('desativado');
+        }
+        const email = $('email-cliente').value.trim();
+        const botaoEmail = $('enviar-email');
+        if (email) {
+          botaoEmail.href = 'mailto:' + email +
+            '?subject=' + encodeURIComponent('Termo de adesão — Guia MeuLaserDay') +
+            '&body=' + encodeURIComponent(mensagem);
+          botaoEmail.classList.remove('desativado');
+        } else {
+          botaoEmail.removeAttribute('href');
+          botaoEmail.classList.add('desativado');
+        }
         $('resultado').style.display = 'block';
         $('copiado').textContent = '';
         $('resultado').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      $('baixar-pdf').addEventListener('click', () => {
+        if (!dadosGerados) return;
+        const pdf = gerarPdf(preencherTermo());
+        const url = URL.createObjectURL(pdf);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'termo-adesao-meulaserday.pdf';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
       });
 
       $('copiar').addEventListener('click', async () => {
