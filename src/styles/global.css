@@ -3393,3 +3393,34 @@ body.chrome-guia section.page-hero--clinicas {
   .chrome-guia .pc-lista { grid-template-columns: 1fr; }
   .chrome-guia .pc-aurea .button { width: 100%; text-align: center; }
 }
+
+/* Revisão 22/12: escala de H1 e H2 mais contida em todas as páginas.
+   Hierarquia premium sem título gritante: home um degrau acima das
+   internas, H2 de seção abaixo do H1, texto corrido menor ainda. */
+h1 { font-size: clamp(30px, 3.6vw, 44px); }
+h2 { font-size: clamp(23px, 2.6vw, 32px); }
+.chrome-guia h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.12; }
+.chrome-guia h2 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.16; }
+.chrome-guia .hero h1 { font-size: clamp(36px, 4.6vw, 56px); }
+.chrome-guia .page-hero--clinicas h1 { font-size: clamp(28px, 3.2vw, 40px); }
+.chrome-guia .partner-band h2,
+.chrome-guia .final-cta h2 { font-size: clamp(26px, 3vw, 36px); }
+.chrome-guia .blog-tema h2 { font-size: clamp(21px, 2.3vw, 26px); }
+.chrome-guia .tecnologias-indice-cabeca h2 { font-size: clamp(23px, 2.5vw, 30px); }
+.chrome-guia .cidade-texto h2,
+.chrome-guia .blog-artigo h2,
+.chrome-guia .tecnologias-pagina h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.chrome-guia .tecnologias-pagina h2.tecnologia-clinicas-titulo { font-size: clamp(19px, 2.2vw, 24px); }
+.chrome-guia .pc-aurea h2 { font-size: clamp(22px, 2.5vw, 28px); }
+.lp .h1-marca { font-size: clamp(38px, 5vw, 58px); }
+.onepage .lp-section h2,
+.onepage .final-cta h2 { font-size: clamp(24px, 2.8vw, 32px); line-height: 1.16; }
+@media (max-width: 900px) {
+  .chrome-guia .hero h1 { font-size: clamp(32px, 9vw, 40px); }
+}
+@media (max-width: 760px) {
+  .chrome-guia .page-hero--clinicas h1 { font-size: clamp(26px, 7vw, 32px); }
+}
+@media (max-width: 640px) {
+  .lp .h1-marca { font-size: clamp(34px, 10vw, 44px); }
+}
