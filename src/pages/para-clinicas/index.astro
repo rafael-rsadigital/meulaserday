@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { clinicas, urlClinica, whatsappClinica, whatsappLink, WHATSAPP_GUIA } from '../../data/clinicas';
+import { printBuscaEnseada } from '../../data/print-busca-enseada';
 
 const exemplo = clinicas.find((c) => c.slug === 'graziellediniz') ?? clinicas[0];
 const whatsDivulgar = whatsappLink(
@@ -61,7 +62,6 @@ const whatsAurea = whatsappLink(
           Sua região pode já ter uma vaga ocupada. Consulte a disponibilidade antes de entrar.
         </p>
       </div>
-      <p class="pc-numero" aria-hidden="true">2<span>clínicas por região</span></p>
     </div>
   </section>
 
@@ -108,10 +108,12 @@ const whatsAurea = whatsappLink(
         <h2>Veja como sua clínica será apresentada</h2>
         <p>
           A página da Grazielle Diniz - Estética e Depilação a Laser, na Enseada, Guarujá,
-          é um exemplo de como o perfil aparece no Meu Laser Day. Veja a apresentação, as
-          fotos, as informações do atendimento e os canais de contato.
+          é um exemplo de como o perfil aparece no Meu Laser Day. Na busca por
+          “laser day na enseada”, o guia aparece primeiro e a clínica também aparece
+          logo abaixo, no mapa e nos resultados.
         </p>
       </div>
+      <div class="pc-exemplo">
       <ul class="cidade-guia-lista">
         <li>
           <article class="cidade-guia-card">
@@ -184,6 +186,17 @@ const whatsAurea = whatsappLink(
           </article>
         </li>
       </ul>
+      <figure class="pc-print-busca">
+        <img
+          src={printBuscaEnseada}
+          alt="Busca por laser day na enseada com o guia Meu Laser Day em primeiro e a Grazielle Diniz nos resultados abaixo"
+          width="560"
+          height="512"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      </div>
     </div>
   </section>
 
