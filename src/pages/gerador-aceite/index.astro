@@ -1,7 +1,7 @@
 ---
 import { termoSantos } from '../../data/termo-santos';
 
-// Gerador interno do termo de Santos: Rafael gera, baixa o PDF e
+// Gerador interno do termo: Rafael gera, baixa o PDF e
 // envia à cliente pelo WhatsApp ou e-mail. Sem assinatura eletrônica:
 // a validação é o pagamento da primeira parcela ou do anual à vista.
 // Protegido por senha simples no navegador (só afasta curioso, não é
@@ -55,7 +55,7 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
     <header><img src="/assets/images/logo-meulaserday.png" alt="MeuLaserDay" /></header>
     <main>
       <h1>Gerador do termo de adesão</h1>
-      <p class="apoio">Termo de adesão de Santos. Preencha os dados da clínica, baixe o PDF e envie pelo WhatsApp ou e-mail. A validação é o pagamento da primeira parcela ou do total à vista.</p>
+      <p class="apoio">Preencha os dados da clínica, baixe o PDF e envie pelo WhatsApp ou e-mail. Raio e distância mínima vêm com o padrão da cidade e podem ser ajustados, por exemplo em área de centro. A validação é o pagamento da primeira parcela ou do total à vista.</p>
 
       <div id="trava">
         <label for="senha">Senha</label>
@@ -72,7 +72,27 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
         <label for="endereco">Endereço completo</label>
         <input type="text" id="endereco" required />
         <label for="cidade">Cidade</label>
-        <input type="text" id="cidade" value="Santos/SP" required />
+        <select id="cidade">
+          <option value="Santos/SP" data-raio="3" data-distancia="1.5" selected>Santos/SP</option>
+          <option value="Guarujá/SP" data-raio="2.5" data-distancia="1.5">Guarujá/SP</option>
+          <option value="Bertioga/SP" data-raio="5" data-distancia="2">Bertioga/SP</option>
+          <option value="outra" data-raio="3" data-distancia="1.5">Outra cidade</option>
+        </select>
+        <div id="cidade-outra-wrap" class="oculto">
+          <label for="cidade-outra">Nome da cidade</label>
+          <input type="text" id="cidade-outra" placeholder="Ex.: Praia Grande/SP" />
+        </div>
+        <div class="linha">
+          <div>
+            <label for="raio">Raio da região (km)</label>
+            <input type="text" id="raio" inputmode="decimal" value="3" required />
+          </div>
+          <div>
+            <label for="distancia-minima">Distância mínima entre clínicas (km)</label>
+            <input type="text" id="distancia-minima" inputmode="decimal" value="1,5" required />
+          </div>
+        </div>
+        <p class="apoio" style="margin-top:8px">Padrão da cidade selecionada, editável na geração. Em área de centro, reduza os dois.</p>
         <fieldset>
           <legend>Modalidade(s) de Laser Day</legend>
           <label><input type="checkbox" name="modalidade" value="Depilação a laser" /> Depilação a laser</label>
@@ -163,6 +183,16 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
       });
       $('senha').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('entrar').click(); });
 
+      function formatarKm(valor) {
+        return String(valor).replace('.', ',').replace(/,0$/, '');
+      }
+      $('cidade').addEventListener('change', () => {
+        const opcao = $('cidade').selectedOptions[0];
+        $('raio').value = formatarKm(opcao.dataset.raio);
+        $('distancia-minima').value = formatarKm(opcao.dataset.distancia);
+        $('cidade-outra-wrap').classList.toggle('oculto', $('cidade').value !== 'outra');
+      });
+
 
       let dadosGerados = null;
       function preencherTermo() {
@@ -242,12 +272,29 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
           $('erro-form').textContent = 'Selecione ao menos uma modalidade.';
           return;
         }
+        const cidade = $('cidade').value === 'outra' ? $('cidade-outra').value.trim() : $('cidade').value;
+        const raioNumero = parseFloat($('raio').value.replace(',', '.'));
+        const distanciaNumero = parseFloat($('distancia-minima').value.replace(',', '.'));
+        if (!cidade) {
+          $('erro-form').textContent = 'Informe a cidade.';
+          return;
+        }
+        if (!(raioNumero > 0) || !(distanciaNumero > 0)) {
+          $('erro-form').textContent = 'Informe raio e distância mínima maiores que zero.';
+          return;
+        }
+        if (distanciaNumero > raioNumero) {
+          $('erro-form').textContent = 'A distância mínima não pode ser maior que o raio.';
+          return;
+        }
         $('erro-form').textContent = '';
         const dados = {
           nome: $('nome').value.trim(),
           documento: $('documento').value.trim(),
           endereco: $('endereco').value.trim(),
-          cidade: $('cidade').value.trim(),
+          cidade,
+          raio: formatarKm(raioNumero),
+          distanciaMinima: formatarKm(distanciaNumero),
           modalidades: modalidades.join(', '),
           vaga: $('vaga').value,
           valorMensal: $('valor-mensal').value.trim(),

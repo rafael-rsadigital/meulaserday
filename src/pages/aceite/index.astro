@@ -1,7 +1,7 @@
 ---
 import { termoSantos } from '../../data/termo-santos';
 
-// Página do termo de Santos: recebe os dados pelo link assinado
+// Página do termo: recebe os dados pelo link assinado
 // gerado em /gerador-aceite/, exibe o termo preenchido e gera o PDF
 // para baixar. Sem assinatura eletrônica: a validação é o pagamento
 // da primeira parcela ou do total à vista. Fora do sitemap, noindex.
@@ -166,6 +166,10 @@ const titulo = 'Termo de adesão | MeuLaserDay';
         }
         try {
           dados = decodificar(payload);
+          // Links antigos, gerados antes dos campos de raio/distância.
+          dados.cidade = dados.cidade || 'Santos/SP';
+          dados.raio = dados.raio || '3';
+          dados.distanciaMinima = dados.distanciaMinima || '1,5';
         } catch {
           $('erro-link').classList.remove('oculto');
           return;

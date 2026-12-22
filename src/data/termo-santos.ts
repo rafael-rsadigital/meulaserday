@@ -1,8 +1,9 @@
-// Termo de adesão do MeuLaserDay para Santos/SP, com marcadores
-// preenchidos na página de aceite a partir do link gerado.
-// Fonte aprovada: termo oficial de Santos fechado com Rafael em 22/12/2026.
+// Termo de adesão do MeuLaserDay, com marcadores preenchidos na
+// página de aceite a partir do link gerado. Cidade, raio e distância
+// mínima são escolhidos na geração, com padrão editável por cidade.
+// Fonte aprovada: termo oficial fechado com Rafael em 22/12/2026.
 export const termoSantos = `# TERMO DE ADESÃO — GUIA MEULASERDAY
-Região: Santos/SP
+Região: {cidade}
 
 CONTRATADA: RSA Digital Consultoria, inscrita no CNPJ nº 60.351.596/0001-04, com sede em Guarujá/SP.
 
@@ -20,7 +21,7 @@ Cidade da divulgação: {cidade}
 
 Cada modalidade de Laser Day possui vagas independentes, limitadas a duas clínicas por região.
 
-Para Santos/SP, será considerado um raio de 3 km, com distância mínima de 1,5 km entre clínicas participantes da mesma modalidade, considerando a distância em linha reta.
+Para esta contratação, será considerado um raio de {raio} km, com distância mínima de {distanciaMinima} km entre clínicas participantes da mesma modalidade, considerando a distância em linha reta.
 
 A vaga contratada é pessoal e intransferível.
 
