@@ -1,22 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ClinicCard from '../../components/ClinicCard.astro';
-import { clinicas, urlClinica, whatsappLink, WHATSAPP_GUIA } from '../../data/clinicas';
+import { clinicas, urlClinica, whatsappClinica, whatsappLink, WHATSAPP_GUIA } from '../../data/clinicas';
 
-const exemplo = clinicas[0];
-const whatsAtivar = whatsappLink(
+const exemplo = clinicas.find((c) => c.slug === 'graziellediniz') ?? clinicas[0];
+const whatsDivulgar = whatsappLink(
   WHATSAPP_GUIA,
-  'Olá! Realizo Laser Day na minha clínica e quero entrar no Meu Laser Day.',
+  'Olá! Realizo Laser Day na minha clínica e quero divulgar no guia Meu Laser Day. Pode verificar a disponibilidade da minha região?',
 );
-const whatsCondicoes = whatsappLink(
+const whatsVagas = whatsappLink(
   WHATSAPP_GUIA,
-  'Olá! Tenho uma clínica e quero saber como entrar no Meu Laser Day.',
+  'Olá! Quero consultar se ainda há vaga para divulgar o Laser Day da minha clínica no guia Meu Laser Day.',
+);
+const whatsAurea = whatsappLink(
+  WHATSAPP_GUIA,
+  'Olá! Sou parceiro da Áurea Laser Locação e quero falar sobre a participação da minha clínica no guia Meu Laser Day.',
 );
 ---
 
 <Base
-  title="Cadastre sua clínica no guia Meu Laser Day | Laser Day"
-  description="Cadastre sua clínica no guia Meu Laser Day e divulgue seu Laser Day de depilação, rejuvenescimento ou outro laser, com página própria, próxima data e WhatsApp."
+  title="Divulgue o Laser Day da sua clínica | Guia Meu Laser Day"
+  description="Divulgue o Laser Day da sua clínica com exclusividade por região no guia Meu Laser Day: página própria, próximas datas, mapa e WhatsApp direto."
   canonicalPath="/para-clinicas/"
   paginaAtual="para-clinicas"
 >
@@ -24,102 +27,219 @@ const whatsCondicoes = whatsappLink(
     <div class="wrap">
       <p class="breadcrumb"><a href="/">Início</a> · Para clínicas</p>
       <p class="eyebrow">Para clínicas</p>
-      <h1>Cadastre o Laser Day da sua clínica no guia <em>Meu Laser Day</em></h1>
+      <h1>Divulgue o Laser Day da sua clínica com exclusividade no guia <em>Meu Laser Day</em></h1>
       <p class="lead">
-        Sua clínica entra no guia com uma <strong>página própria</strong> para divulgar o
-        Laser Day, com endereço, mapa, serviços, próxima data e WhatsApp. Chame no
-        WhatsApp para conhecer as condições de participação.
+        O Laser Day da sua clínica ganha um espaço de divulgação exclusivo na sua região,
+        se destacando da concorrência, ampliando a visibilidade e facilitando que pessoas
+        interessadas encontrem sua clínica e conheçam as condições especiais do evento.
       </p>
       <div class="result-actions" style="margin-top:24px">
-        <a class="button button-whats" href={whatsAtivar} target="_blank" rel="noopener noreferrer" data-ga-event="clique_cadastro_clinica" data-ga-origem="para-clinicas-hero">
-          Quero entrar
+        <a class="button button-whats" href={whatsDivulgar} target="_blank" rel="noopener noreferrer" data-ga-event="clique_cadastro_clinica" data-ga-origem="para-clinicas-hero">
+          Quero divulgar minha clínica
         </a>
-        <a class="button button-outline" href={urlClinica(exemplo)}>Ver exemplo</a>
+        <a class="button button-outline" href={urlClinica(exemplo)}>Ver exemplo de página</a>
       </div>
     </div>
   </section>
 
-  <section class="section section-ivory section-fit">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">O que entra</p>
-        <h2>Não é só um cadastro</h2>
-        <p>
-          Sua clínica ganha um link próprio, com tudo o que a cliente procura antes de chamar:
-          endereço, fotos, dúvidas e WhatsApp. Pronto para postar e compartilhar.
-        </p>
-      </div>
-      <div class="steps">
-        <article class="step">
-          <span class="step-number">A</span>
-          <h3>Aparece na busca</h3>
-          <p>Quem busca sua cidade ou bairro no guia encontra sua clínica.</p>
-        </article>
-        <article class="step">
-          <span class="step-number">B</span>
-          <h3>Página própria</h3>
-          <p>Fotos, sobre você, endereço com mapa, dúvidas frequentes e botão de WhatsApp.</p>
-        </article>
-        <article class="step">
-          <span class="step-number">C</span>
-          <h3>Cliente fala com você</h3>
-          <p>Direto no seu WhatsApp. Data, tratamentos, valores e agenda continuam seus.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-rose section-fit">
-    <div class="wrap two-col">
+  <section class="section section-ivory">
+    <div class="wrap pc-exclusividade">
       <div>
-        <p class="eyebrow">Exemplo</p>
-        <h2>Veja uma página no ar</h2>
-        <p style="color:var(--muted)">
-          A {exemplo.nome}, no {exemplo.bairro} em {exemplo.cidade}, já está no guia.
-          É essa estrutura que sua clínica recebe.
+        <p class="eyebrow">Exclusividade por região</p>
+        <h2>Poucas clínicas por região. Mais espaço para cada uma.</h2>
+        <p>
+          O Meu Laser Day trabalha com um limite de <strong>2 clínicas por região</strong>.
+          As vagas são distribuídas considerando a localização de cada estabelecimento, para
+          evitar que clínicas concorrentes fiquem concentradas na mesma área.
         </p>
-        <a class="button button-dark" href={urlClinica(exemplo)}>Abrir exemplo</a>
+        <p>
+          Isso significa que sua clínica não entra em um diretório com várias ofertas
+          disputando a atenção no mesmo lugar. A participação é limitada e a disponibilidade
+          depende da região onde você atende.
+        </p>
+        <p class="pc-alerta">
+          Sua região pode já ter uma vaga ocupada. Consulte a disponibilidade antes de entrar.
+        </p>
       </div>
-      <ClinicCard clinica={exemplo} />
+      <p class="pc-numero" aria-hidden="true">2<span>clínicas por região</span></p>
     </div>
   </section>
 
-  <section class="section section-teal section-fit">
+  <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Como entrar</p>
-        <h2>Três passos</h2>
+        <p class="eyebrow">Página própria</p>
+        <h2>Sua clínica ganha uma página própria para divulgar o Laser Day</h2>
+        <p>
+          Além de aparecer no guia, sua clínica aparecerá nas buscas do Google e/ou IA, com
+          uma página exclusiva com informações que ajudam o público a conhecer seu trabalho
+          e entrar em contato.
+        </p>
+      </div>
+      <ul class="pc-lista">
+        <li>
+          <h3>Apresentação da clínica</h3>
+          <p>Nome, profissional responsável, fotos e informações sobre o atendimento.</p>
+        </li>
+        <li>
+          <h3>Localização</h3>
+          <p>Endereço, bairro, cidade e mapa para facilitar a identificação da clínica.</p>
+        </li>
+        <li>
+          <h3>Laser Day</h3>
+          <p>Informações sobre tratamentos, equipamentos, próximas datas e condições divulgadas.</p>
+        </li>
+        <li>
+          <h3>Contato direto</h3>
+          <p>Botão para a pessoa interessada conversar com sua clínica pelo WhatsApp.</p>
+        </li>
+      </ul>
+      <p class="pc-nota">
+        Você também recebe o link da página para compartilhar nas redes sociais e enviar
+        diretamente às suas clientes.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-rose cidade-guia">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Exemplo</p>
+        <h2>Veja como sua clínica será apresentada</h2>
+        <p>
+          A página da Grazielle Diniz - Estética e Depilação a Laser, na Enseada, Guarujá,
+          é um exemplo de como o perfil aparece no Meu Laser Day. Veja a apresentação, as
+          fotos, as informações do atendimento e os canais de contato.
+        </p>
+      </div>
+      <ul class="cidade-guia-lista">
+        <li>
+          <article class="cidade-guia-card">
+            <div
+              class="cidade-guia-logo"
+              style={exemplo.logo?.fundo ? `background:${exemplo.logo.fundo}` : undefined}
+            >
+              {exemplo.logo ? (
+                <img
+                  src={exemplo.logo.src}
+                  alt={exemplo.logo.alt}
+                  width={exemplo.logo.largura}
+                  height={exemplo.logo.altura}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span aria-hidden="true">{exemplo.nome.charAt(0)}</span>
+              )}
+            </div>
+            <div class="cidade-guia-corpo">
+              <div class="cidade-guia-cabeca">
+                <h3>
+                  <a href={urlClinica(exemplo)}>{exemplo.nome}</a>
+                </h3>
+                <div class="cidade-guia-meta">
+                  <span class="cidade-guia-local">
+                    {exemplo.endereco} · {exemplo.bairro}, {exemplo.cidade}
+                  </span>
+                  <span class="cidade-guia-status">Laser Day Semanal</span>
+                  {exemplo.avaliacoes && (
+                    <span
+                      class="cidade-guia-avaliacao"
+                      aria-label={`${exemplo.avaliacoes.nota} de 5, ${exemplo.avaliacoes.total} avaliações no Google`}
+                    >
+                      <span aria-hidden="true">★★★★★</span>
+                      <strong>{exemplo.avaliacoes.nota}</strong> ({exemplo.avaliacoes.total} avaliações no Google)
+                    </span>
+                  )}
+                </div>
+              </div>
+              <p class="cidade-guia-descricao">
+                {exemplo.resumoCard} Tecnologia {exemplo.tecnologia}.
+              </p>
+              <div class="cidade-guia-acoes">
+                <a
+                  class="button button-outline cidade-guia-conheca"
+                  href={urlClinica(exemplo)}
+                  aria-label={`Conhecer página de exemplo: ${exemplo.nome}`}
+                >
+                  Conhecer página de exemplo
+                </a>
+                <a
+                  class="button button-whats cidade-guia-whats"
+                  href={whatsappClinica(exemplo)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-ga-event="clique_whatsapp_clinica"
+                  data-ga-clinica={exemplo.nome}
+                  data-ga-origem="para-clinicas-exemplo"
+                  aria-label={`Chamar ${exemplo.nome} no WhatsApp`}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-teal">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Da primeira conversa à publicação da sua página</h2>
       </div>
       <div class="steps">
         <article class="step">
           <span class="step-number">1</span>
-          <h3>Chame no WhatsApp</h3>
-          <p>Conte qual Laser Day você realiza, em qual cidade e com qual equipamento.</p>
+          <h3>Consulte a disponibilidade na sua região</h3>
+          <p>Entre em contato e informe a cidade e o endereço da clínica. Verificamos se ainda há vaga para sua região.</p>
         </article>
         <article class="step">
           <span class="step-number">2</span>
-          <h3>Mande os dados</h3>
-          <p>Nome, endereço, WhatsApp, Instagram e fotos. A página a gente monta.</p>
+          <h3>Envie as informações da clínica</h3>
+          <p>Com a disponibilidade confirmada, você nos encaminha fotos, contatos, endereço, Instagram e informações sobre o Laser Day.</p>
         </article>
         <article class="step">
           <span class="step-number">3</span>
-          <h3>Divulgue o link</h3>
-          <p>Poste no Instagram, mande no WhatsApp e receba as clientes no seu número.</p>
+          <h3>Sua página fica pronta para divulgar</h3>
+          <p>Organizamos o conteúdo, publicamos a página e enviamos o link para você compartilhar com suas clientes.</p>
         </article>
       </div>
+    </div>
+  </section>
 
-      <div class="partner-band" style="margin-top:48px">
-        <p class="eyebrow">Realiza Laser Day?</p>
-        <h2>Sua clínica pode entrar</h2>
+  <section class="section">
+    <div class="wrap">
+      <div class="partner-band">
+        <p class="eyebrow">Vagas por região</p>
+        <h2>Sua clínica está pronta para ter um espaço no guia?</h2>
         <p>
-          Chame no WhatsApp, conte como é o Laser Day da sua clínica e conheça as condições
-          de participação no guia.
+          As vagas são limitadas a duas clínicas por região. Consulte a disponibilidade e
+          conheça as condições para divulgar seu Laser Day no Meu Laser Day.
         </p>
         <div class="partner-actions">
-          <a class="button button-whats" href={whatsCondicoes} target="_blank" rel="noopener noreferrer" data-ga-event="clique_cadastro_clinica" data-ga-origem="para-clinicas-final">
-            WhatsApp
+          <a class="button button-whats" href={whatsVagas} target="_blank" rel="noopener noreferrer" data-ga-event="clique_cadastro_clinica" data-ga-origem="para-clinicas-final">
+            Consultar vagas pelo WhatsApp
           </a>
         </div>
+      </div>
+
+      <div class="pc-aurea">
+        <div>
+          <h2>Você é parceiro da Áurea Laser Locação?</h2>
+          <p>
+            Se sua clínica é parceira da Áurea Laser Locação, consulte as condições
+            especiais de participação no Meu Laser Day.
+          </p>
+        </div>
+        <a class="button button-dark" href={whatsAurea} target="_blank" rel="noopener noreferrer" data-ga-event="clique_cadastro_clinica" data-ga-origem="para-clinicas-aurea">
+          Falar sobre minha participação
+        </a>
       </div>
     </div>
   </section>
