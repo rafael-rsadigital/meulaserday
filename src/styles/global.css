@@ -3429,3 +3429,8 @@ h2 { font-size: clamp(23px, 2.6vw, 32px); }
 .chrome-guia .cidade-guia-texto { max-width: 780px; }
 .chrome-guia .cidade-guia-texto p { max-width: 68ch; }
 .chrome-guia .cidade-guia-interesse { margin-top: 18px; font-size: 15px; }
+
+/* Cidade: H1 contido na web, sem passar de canto a canto.
+   Cidade de nome longo quebra em duas linhas equilibradas;
+   mobile segue a largura natural da tela. */
+.chrome-guia .page-hero--cidade h1 { max-width: 880px; text-wrap: balance; }
