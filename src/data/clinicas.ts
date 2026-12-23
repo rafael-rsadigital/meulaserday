@@ -387,7 +387,7 @@ export const clinicas: Clinica[] = [
     diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 57 avaliações'],
     sobreTitulo: 'Sobre mim',
     sessaoIntro:
-      'Aqui na clínica, a depilação a laser faz parte da rotina: o Laser Day é semanal, sem esperar uma data única. Começamos pela avaliação, sem custo, em que defino com você áreas, parâmetros e o caminho do tratamento.',
+      'Laser Day toda semana: com equipamento próprio na clínica, atendo depilação a laser de segunda a sábado, com horário agendado. Não é preciso esperar uma data de Laser Day: você agenda no dia que funciona para você. Começamos pela avaliação, sem custo, em que defino com você áreas, parâmetros e o caminho do tratamento.',
     sessaoPassos: [
       { titulo: 'Avaliação sem custo', texto: 'Conversamos sobre objetivo, pele e possibilidades. Eu te indico áreas e pacotes que fazem sentido, sem empurrar o que você não precisa.' },
       { titulo: 'Parâmetros para a sua pele', texto: 'Ajusto o Ácrus Triple Wave ao seu fototipo e às características da área. O resfriamento do aparelho ajuda no conforto durante a sessão.' },
@@ -443,7 +443,7 @@ export const clinicas: Clinica[] = [
     tecnologia: 'Ácrus (HTM)',
     tecnologiaSlug: 'acrus-htm',
     modelo: 'equipamento-proprio',
-    cardMeta: 'Semanal',
+    cardMeta: 'Laser Day semanal · equipamento próprio',
     resumoCard:
       'Depilação a laser em Guarujá, no bairro Enseada.',
     siteOficial: 'https://www.esteticagraziellediniz.com.br/',
@@ -520,7 +520,7 @@ export const clinicas: Clinica[] = [
       'https://www.google.com/maps?q=Av.%20Dom%20Pedro%20I%2C%201785%2C%20Enseada%2C%20Guaruj%C3%A1%20-%20SP%2C%2011440-002&output=embed',
     titulo: 'Grazielle Diniz - Estética e Depilação a Laser | Enseada, Guarujá',
     descricao:
-      'Grazielle Diniz - Estética e Depilação a Laser na Enseada, Guarujá: Laser Day semanal com Ácrus HTM Triple Wave, drenagem linfática e limpeza de pele.',
+      'Grazielle Diniz - Estética e Depilação a Laser na Enseada, Guarujá: Laser Day toda semana, equipamento próprio Ácrus HTM Triple Wave, agendamento de segunda a sábado.',
     faq: [
       {
         pergunta: 'Onde fica a clínica?',
@@ -528,9 +528,9 @@ export const clinicas: Clinica[] = [
           'Atendo na Av. Dom Pedro I, 1785, sala 406, na Enseada, Guarujá – SP, CEP 11440-002. É no Guarujá Trade Center, perto do Extra, com elevador e ambiente climatizado.',
       },
       {
-        pergunta: 'Preciso esperar uma data de Laser Day?',
+        pergunta: 'Preciso esperar a data do Laser Day?',
         resposta:
-          'Não. O Laser Day aqui é semanal: segunda a sexta, das 08h às 21h, e sábado, das 08h às 18h.',
+          'Não. Como o equipamento é próprio e fica na clínica, o atendimento de depilação a laser acontece toda semana, de segunda a sábado, com horário agendado.',
       },
       {
         pergunta: 'Quanto custa a depilação a laser no Guarujá?',

@@ -384,8 +384,8 @@ const schema = {
     <section class="op-contatos" id="contatos" aria-label={`Contatos de ${c.nome}`}>
       <a class="op-data-faixa" href={whats} data-ga-event="clique_whatsapp_clinica" data-ga-clinica={c.nome} data-ga-origem="faixa-data-onepage" target="_blank" rel="noopener noreferrer">
         <span class="op-data-rotulo">{c.modelo === 'equipamento-proprio' ? 'Laser Day' : 'Próxima data do Laser Day'}</span>
-        <strong>{c.modelo === 'equipamento-proprio' ? 'Laser Day Semanal' : c.proximaData ?? 'Data a confirmar'}</strong>
-        <span class="op-data-cta">Agende seu horário pelo WhatsApp <span aria-hidden="true">→</span></span>
+        <strong>{c.modelo === 'equipamento-proprio' ? 'Laser Day toda semana' : c.proximaData ?? 'Data a confirmar'}</strong>
+        <span class="op-data-cta">{c.modelo === 'equipamento-proprio' ? 'Equipamento próprio · agendamento de segunda a sábado' : 'Agende seu horário pelo WhatsApp'} <span aria-hidden="true">→</span></span>
       </a>
       <div class="wrap">
         <div class="op-contatos-botoes">
@@ -515,7 +515,7 @@ const schema = {
             <h3>O evento</h3>
             <p class="lp-texto">
               {c.modelo === 'equipamento-proprio'
-                ? 'O Laser Day é um dia dedicado aos atendimentos de depilação a laser. Aqui ele é semanal, com data e horário agendados previamente.'
+                ? 'Com equipamento próprio na clínica, o atendimento de depilação a laser acontece de segunda a sábado, com horário agendado. Não é preciso esperar uma data de Laser Day: você agenda no dia que funciona para você.'
                 : `O Laser Day é um dia dedicado aos atendimentos de depilação a laser, em data divulgada previamente. Geralmente acontece uma vez por mês${c.proximaData ? `. Próxima data: ${c.proximaData}` : ''}.`}
             </p>
           </div>
