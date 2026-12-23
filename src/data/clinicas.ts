@@ -723,6 +723,13 @@ export const clinicas: Clinica[] = [
   },
 ];
 
+export interface SecaoGuiaCidade {
+  titulo: string;
+  paragrafos: string[];
+  itens?: { titulo: string; texto: string }[];
+  linkFinal?: { rotulo: string; href: string };
+}
+
 export interface Cidade {
   slug: string;
   nome: string;
@@ -733,6 +740,13 @@ export interface Cidade {
   /** Bloco editorial de mercado local, só com dado verificável. */
   mercadoTitulo?: string;
   mercado?: string[];
+  /**
+   * Seções próprias da página da cidade (Laser Day, regiões, participação,
+   * educativo enxuto). Quando presente, substitui o texto educativo genérico.
+   */
+  secoesGuia?: SecaoGuiaCidade[];
+  /** Título da seção de dúvidas, quando difere do padrão. */
+  faqTitulo?: string;
   /** FAQ com contexto local, quando difere do padrão da página de cidade. */
   faqLocal?: FaqItem[];
 }
@@ -810,42 +824,97 @@ const cidadesSemClinicaAinda: Cidade[] = [
     estado: 'SP',
     bairros: ['Centro', 'Jardim Aquarius', 'Jardim Satélite', 'Vila Industrial', 'Santana', 'Urbanova', 'Eugênio de Melo', 'Campo dos Alemães'],
     semClinicaAinda: true,
-    mercadoTitulo: 'O mercado de estética em São José dos Campos',
+    mercadoTitulo: 'O mercado de depilação a laser em São José dos Campos',
     mercado: [
-      'São José dos Campos é a maior cidade do Vale do Paraíba, com população estimada em 729.153 pessoas pelo IBGE. O tamanho muda a lógica da escolha: pelo Censo 2022, as regiões Sul e Leste concentram cerca de 60% dos moradores, e Centro, Oeste, Sudeste e Norte funcionam como polos próprios de comércio e serviços. Quem procura depilação a laser em São José dos Campos normalmente compara clínicas da própria região, não da cidade inteira.',
-      'Isso vale para bairros como Jardim Aquarius e Urbanova, na zona oeste, Jardim Satélite e Campo dos Alemães, na sul, Vila Industrial e Eugênio de Melo, na leste, e Santana, na norte. São mercados locais dentro da mesma cidade, cada um com sua rotina de deslocamento. Para a clínica que realiza Laser Day, aparecer bem na busca da sua região vale mais do que estar numa lista enorme sem recorte.',
-      'O Meu Laser Day trabalha com esse recorte: limite de 2 clínicas por região, página própria para cada clínica com endereço, mapa, datas do Laser Day e WhatsApp, e agendamento direto com a clínica.',
+      'São José dos Campos é a maior cidade do Vale do Paraíba, com população estimada em 729.153 pessoas pelo IBGE. O tamanho muda a lógica da escolha: pelo Censo 2022, as regiões Sul e Leste concentram cerca de 60% dos moradores, e Centro, Oeste e Norte funcionam como polos próprios de comércio e serviços. Quem procura depilação a laser em São José dos Campos normalmente compara clínicas da própria região, não da cidade inteira.',
+      'A oferta também se distribui de forma desigual. No miolo central, em bairros como Jardim São Dimas, Vila Ema, Vila Bethania e Vila Adyana, os estabelecimentos de estética ficam próximos uns dos outros e a comparação entre clínicas é direta. Nas regiões Sul, Leste, Oeste e Norte, a escolha passa mais pela rotina de deslocamento: Jardim Satélite e Campo dos Alemães, na Sul; Vila Industrial e Eugênio de Melo, na Leste; Jardim Aquarius e Urbanova, na Oeste; Santana, na Norte. São mercados locais dentro da mesma cidade.',
+      'É com esse recorte que o Meu Laser Day organiza a cidade: as clínicas participantes são apresentadas por bairro e região, cada uma com página própria, endereço, mapa, datas do Laser Day e WhatsApp. Para quem procura, fica mais fácil encontrar uma opção perto de casa ou do trabalho. Para a clínica, a divulgação é local, sem disputar atenção numa lista genérica da cidade inteira.',
     ],
+    secoesGuia: [
+      {
+        titulo: 'Laser Day em São José dos Campos: datas e oportunidades',
+        paragrafos: [
+          'O Laser Day é o dia que a clínica reserva para concentrar os atendimentos de depilação a laser, com horários agendados. Algumas clínicas trabalham assim, em datas programadas ao longo do mês. Outras oferecem atendimento semanal, com agenda aberta em mais dias. As duas formas aparecem no guia, identificadas na página de cada clínica.',
+          'As próximas datas de Laser Day em São José dos Campos são divulgadas nesta página e na página de cada clínica participante, junto do bairro, do endereço e do WhatsApp. Como os horários de um Laser Day são limitados ao dia do evento, quem tem interesse em uma data específica deve entrar em contato com antecedência para confirmar disponibilidade, áreas atendidas e condições.',
+          'Valores, pacotes de sessões e formas de pagamento são definidos por cada clínica e confirmados diretamente com ela no agendamento. O guia reúne as informações para você comparar as opções da sua região antes de chamar no WhatsApp.',
+        ],
+      },
+      {
+        titulo: 'Clínicas por região: onde encontrar depilação a laser',
+        paragrafos: [
+          'São José dos Campos é grande demais para uma escolha só pela cidade. A região onde a clínica fica pesa na rotina de quem vai fazer sessões ao longo de meses, por isso o guia organiza a apresentação das clínicas participantes por bairro e região.',
+        ],
+        itens: [
+          {
+            titulo: 'Centro',
+            texto: 'Centro, Jardim São Dimas, Vila Ema, Vila Bethania e Vila Adyana formam o miolo mais denso da cidade, com comércio e serviços concentrados e clínicas próximas umas das outras.',
+          },
+          {
+            titulo: 'Sul',
+            texto: 'Jardim Satélite, Campo dos Alemães e bairros do entorno concentram grande parte dos moradores. É uma região com rotina própria, em que a proximidade de casa costuma decidir a escolha.',
+          },
+          {
+            titulo: 'Leste',
+            texto: 'Vila Industrial, Eugênio de Melo e bairros vizinhos atendem quem mora e trabalha na zona leste, sem precisar atravessar a cidade para cada sessão.',
+          },
+          {
+            titulo: 'Oeste',
+            texto: 'Jardim Aquarius, Urbanova e Jardim das Indústrias reúnem moradores e profissionais de uma das áreas de maior crescimento da cidade, com oferta própria de estética e serviços.',
+          },
+          {
+            titulo: 'Norte',
+            texto: 'Santana e Alto da Ponte são as referências da zona norte, região em que a clínica do bairro tem peso maior na decisão de quem procura depilação a laser.',
+          },
+        ],
+      },
+      {
+        titulo: 'Como participar do guia MeuLaserDay',
+        paragrafos: [
+          'O Meu Laser Day trabalha com limite de 2 clínicas por região. Em uma cidade do tamanho de São José dos Campos, isso significa que a participação é analisada pela localização da clínica, e não pela cidade inteira: o objetivo é não concentrar clínicas concorrentes na mesma área e dar espaço real de divulgação para cada participante.',
+          'A clínica participante ganha uma página própria no guia para divulgar o seu Laser Day, com apresentação, fotos, endereço, mapa, próximas datas e botão de WhatsApp, além de aparecer nesta página da cidade. O link da página pode ser compartilhado nas redes sociais e enviado diretamente às clientes.',
+        ],
+        linkFinal: { rotulo: 'Conheça as condições para divulgar seu Laser Day no guia', href: '/para-clinicas/' },
+      },
+      {
+        titulo: 'Depilação a laser: o essencial antes de agendar',
+        paragrafos: [
+          'A depilação a laser emite uma luz absorvida pelo pigmento do pelo, que chega até a raiz e enfraquece o crescimento ao longo das sessões. Como nem todo pelo está na mesma fase ao mesmo tempo, o tratamento é progressivo e feito em sessões espaçadas, definidas na avaliação de cada pessoa.',
+          'Axilas, virilha, pernas, buço, barba e costas estão entre as áreas mais procuradas. Antes da sessão, a orientação mais comum é não arrancar o pelo pela raiz nos dias anteriores, proteger a pele do sol e avisar sobre medicamentos e produtos em uso. Áreas, valores e preparo exato são confirmados pela clínica no agendamento.',
+        ],
+        linkFinal: { rotulo: 'Leia o conteúdo completo sobre depilação a laser no blog do guia', href: '/blog/depilacao-a-laser/' },
+      },
+    ],
+    faqTitulo: 'Dúvidas sobre depilação a laser e Laser Day em São José dos Campos',
     faqLocal: [
       {
-        pergunta: 'Onde fazer depilação a laser em São José dos Campos?',
+        pergunta: 'Onde encontrar as próximas datas de Laser Day em São José dos Campos?',
         resposta:
-          'Nesta página do guia, as clínicas participantes em São José dos Campos são apresentadas por bairro e região, com endereço, mapa, datas do Laser Day e WhatsApp. O agendamento é direto com a clínica.',
+          'As próximas datas são divulgadas nesta página e na página de cada clínica participante do guia, com bairro, endereço e WhatsApp. Clínicas com atendimento semanal são identificadas como Laser Day Semanal.',
       },
       {
-        pergunta: 'Sou clínica em São José dos Campos. Como divulgo meu Laser Day?',
+        pergunta: 'Qual é a diferença entre Laser Day e atendimento semanal?',
         resposta:
-          'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Como a cidade é grande, a participação é analisada pela região onde você atende, porque o guia trabalha com limite de 2 clínicas por região.',
+          'No Laser Day, a clínica concentra os atendimentos de depilação a laser em datas programadas, com horários agendados para aquele dia. No atendimento semanal, a agenda fica aberta em mais dias da semana. A diferença prática é a agenda: em data de Laser Day, vale reservar com antecedência.',
       },
       {
-        pergunta: 'A participação no guia é por cidade inteira ou por região?',
+        pergunta: 'Como agendar um horário em uma clínica participante?',
         resposta:
-          'Por região. São José dos Campos tem polos bem diferentes, como Centro, Jardim Aquarius, Jardim Satélite, Vila Industrial, Santana e Urbanova. A análise considera a localização da clínica para não concentrar concorrentes na mesma área.',
+          'Abra a página da clínica aqui do guia e chame no WhatsApp. É a clínica quem confirma data ou horário, áreas atendidas e valores.',
       },
       {
-        pergunta: 'Como funciona a depilação a laser?',
+        pergunta: 'Os valores e as condições são iguais em todas as clínicas?',
         resposta:
-          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. É tratamento progressivo: o pelo que está em outra fase do ciclo aparece depois, por isso o resultado vem com a sequência de sessões, não de uma vez só.',
+          'Não. Valores, pacotes de sessões e formas de pagamento são definidos por cada clínica. O guia apresenta as opções da cidade para você comparar e confirmar as condições diretamente com a clínica escolhida.',
       },
       {
-        pergunta: 'Depilação a laser dói? Quantas sessões são necessárias?',
+        pergunta: 'Como encontrar uma clínica de depilação a laser perto do meu bairro?',
         resposta:
-          'Depende da área e da sua sensibilidade; o comum é sentir o calor e uns beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a espessura do pelo, o tom de pele e como seu corpo responde. Quem define é a avaliação.',
+          'Nesta página, as clínicas participantes em São José dos Campos são apresentadas por bairro e região: Centro, Sul, Leste, Oeste e Norte. Na página de cada uma você confere endereço, mapa e WhatsApp antes de agendar.',
       },
       {
-        pergunta: 'Como agendar depilação a laser em São José dos Campos?',
+        pergunta: 'Como uma clínica pode participar do MeuLaserDay?',
         resposta:
-          'Abra a página da clínica aqui do guia e chame no WhatsApp. É a clínica quem confirma data ou horário, áreas e valores.',
+          'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Como a participação é limitada a 2 clínicas por região, a disponibilidade é analisada pela localização onde você atende.',
       },
     ],
   },

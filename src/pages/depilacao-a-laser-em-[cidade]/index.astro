@@ -273,57 +273,83 @@ const schema = {
           </>
         )
       }
-      <h2>Depilação a laser {prep} {cidade.nome}: clínicas, Laser Day e agendamento</h2>
-      <p>
-        Neste guia de depilação a laser {prep} {cidade.nome} você compara as clínicas da
-        cidade, vê o bairro de cada uma, a tecnologia do equipamento, a próxima data do Laser
-        Day ou o atendimento semanal e chama direto no WhatsApp. Valores, áreas atendidas,
-        pacotes de sessões e horários são confirmados pela clínica no agendamento.
-      </p>
-      <h2>Como funciona a depilação a laser</h2>
-      <p>
-        O laser emite uma luz que é absorvida pelo pigmento do pelo e chega até a raiz,
-        enfraquecendo o crescimento. Como nem todo pelo está na mesma fase ao mesmo tempo,
-        o tratamento é feito em sessões espaçadas: a cada retorno, novos pelos entram na
-        fase em que o laser age melhor. Por isso quem promete resultado definitivo em uma
-        sessão só está vendendo ilusão.
-      </p>
-      <p>
-        A tecnologia do equipamento muda o comportamento do tratamento. Os lasers mais
-        usados em depilação trabalham com comprimentos de onda como Alexandrite, Diodo e
-        Nd:YAG, e alguns aparelhos combinam mais de um na mesma ponteira. A escolha depende
-        do tom de pele, da espessura do pelo e da área. Na página de cada clínica do guia
-        está a tecnologia que ela usa, e em{' '}
-        <a href="/tecnologias/">conheça os tipos de laser</a> você entende o que cada uma faz.
-      </p>
+      {
+        cidade.secoesGuia ? (
+          cidade.secoesGuia.map((secao) => (
+            <>
+              <h2>{secao.titulo}</h2>
+              {secao.paragrafos.map((paragrafo) => (
+                <p>{paragrafo}</p>
+              ))}
+              {secao.itens?.map((item) => (
+                <>
+                  <h3>{item.titulo}</h3>
+                  <p>{item.texto}</p>
+                </>
+              ))}
+              {secao.linkFinal && (
+                <p>
+                  <a href={secao.linkFinal.href}>{secao.linkFinal.rotulo}</a>.
+                </p>
+              )}
+            </>
+          ))
+        ) : (
+          <>
+          <h2>Depilação a laser {prep} {cidade.nome}: clínicas, Laser Day e agendamento</h2>
+          <p>
+            Neste guia de depilação a laser {prep} {cidade.nome} você compara as clínicas da
+            cidade, vê o bairro de cada uma, a tecnologia do equipamento, a próxima data do Laser
+            Day ou o atendimento semanal e chama direto no WhatsApp. Valores, áreas atendidas,
+            pacotes de sessões e horários são confirmados pela clínica no agendamento.
+          </p>
+          <h2>Como funciona a depilação a laser</h2>
+          <p>
+            O laser emite uma luz que é absorvida pelo pigmento do pelo e chega até a raiz,
+            enfraquecendo o crescimento. Como nem todo pelo está na mesma fase ao mesmo tempo,
+            o tratamento é feito em sessões espaçadas: a cada retorno, novos pelos entram na
+            fase em que o laser age melhor. Por isso quem promete resultado definitivo em uma
+            sessão só está vendendo ilusão.
+          </p>
+          <p>
+            A tecnologia do equipamento muda o comportamento do tratamento. Os lasers mais
+            usados em depilação trabalham com comprimentos de onda como Alexandrite, Diodo e
+            Nd:YAG, e alguns aparelhos combinam mais de um na mesma ponteira. A escolha depende
+            do tom de pele, da espessura do pelo e da área. Na página de cada clínica do guia
+            está a tecnologia que ela usa, e em{' '}
+            <a href="/tecnologias/">conheça os tipos de laser</a> você entende o que cada uma faz.
+          </p>
 
-      <h2>Áreas mais procuradas</h2>
-      <p>
-        Axilas, virilha, pernas, buço, barba e costas estão entre as áreas mais pedidas,
-        mas quase toda região com pelo pode ser tratada, desde que a avaliação aprove.
-        Áreas e valores mudam de clínica para clínica e são confirmados direto com ela,
-        no WhatsApp da página dela aqui do guia.
-      </p>
+          <h2>Áreas mais procuradas</h2>
+          <p>
+            Axilas, virilha, pernas, buço, barba e costas estão entre as áreas mais pedidas,
+            mas quase toda região com pelo pode ser tratada, desde que a avaliação aprove.
+            Áreas e valores mudam de clínica para clínica e são confirmados direto com ela,
+            no WhatsApp da página dela aqui do guia.
+          </p>
 
-      <h2>Preparo e cuidados</h2>
-      <p>
-        Antes da sessão, a orientação mais comum é não arrancar o pelo pela raiz nos dias
-        anteriores, porque o laser precisa do pelo para agir. Também vale proteger a pele
-        do sol e avisar sobre medicamentos e produtos em uso, que podem mudar a indicação.
-        Depois da sessão, a pele pode ficar sensível por algumas horas: hidratação,
-        protetor solar e nada de esfoliar a região nos primeiros dias costumam ser o
-        cuidado indicado. O preparo completo está em{' '}
-        <a href="/tecnologias/preparo-sessoes-e-cuidados/">preparo, sessões, dor e cuidados</a>.
-      </p>
+          <h2>Preparo e cuidados</h2>
+          <p>
+            Antes da sessão, a orientação mais comum é não arrancar o pelo pela raiz nos dias
+            anteriores, porque o laser precisa do pelo para agir. Também vale proteger a pele
+            do sol e avisar sobre medicamentos e produtos em uso, que podem mudar a indicação.
+            Depois da sessão, a pele pode ficar sensível por algumas horas: hidratação,
+            protetor solar e nada de esfoliar a região nos primeiros dias costumam ser o
+            cuidado indicado. O preparo completo está em{' '}
+            <a href="/tecnologias/preparo-sessoes-e-cuidados/">preparo, sessões, dor e cuidados</a>.
+          </p>
 
-      <h2>Laser Day ou atendimento semanal?</h2>
-      <p>
-        Em muita clínica, o aparelho de depilação a laser não fica o mês todo: ela aluga o
-        equipamento por 1 ou 2 dias e concentra os atendimentos no Laser Day, com horário
-        agendado. Outras têm o aparelho na clínica e atendem toda semana. Para você, a
-        diferença prática é a agenda: no Laser Day, vale reservar antes porque os horários
-        do dia fecham; no atendimento semanal, você combina o dia que cabe na rotina.
-      </p>
+          <h2>Laser Day ou atendimento semanal?</h2>
+          <p>
+            Em muita clínica, o aparelho de depilação a laser não fica o mês todo: ela aluga o
+            equipamento por 1 ou 2 dias e concentra os atendimentos no Laser Day, com horário
+            agendado. Outras têm o aparelho na clínica e atendem toda semana. Para você, a
+            diferença prática é a agenda: no Laser Day, vale reservar antes porque os horários
+            do dia fecham; no atendimento semanal, você combina o dia que cabe na rotina.
+          </p>
+          </>
+        )
+      }
     </div>
   </section>
 
@@ -331,7 +357,7 @@ const schema = {
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Guia</p>
-        <h2>Perguntas frequentes {prep} {cidade.nome}</h2>
+        <h2>{cidade.faqTitulo ?? `Perguntas frequentes ${prep} ${cidade.nome}`}</h2>
       </div>
       <div class="faq-list">
         {
