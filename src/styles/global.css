@@ -3435,3 +3435,47 @@ h2 { font-size: clamp(23px, 2.6vw, 32px); }
    Cidade de nome longo quebra em duas linhas equilibradas;
    mobile segue a largura natural da tela. */
 .chrome-guia .page-hero--cidade h1 { max-width: 880px; text-wrap: balance; }
+
+/* ===== Menu Cidades (submenu) ===== */
+.nav-cidades { position: relative; }
+.nav-cidades-botao {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  color: #f3ead8; font: inherit; font-weight: 600; cursor: pointer;
+  padding: 6px 2px;
+}
+.nav-cidades-botao:hover, .nav-cidades.aberto .nav-cidades-botao {
+  color: var(--marca-dourado-claro); border-bottom-color: var(--marca-vermelho);
+}
+.nav-cidades-seta { font-size: 11px; line-height: 1; transition: transform .18s ease; }
+.nav-cidades.aberto .nav-cidades-seta { transform: rotate(180deg); }
+.nav-cidades-lista {
+  display: none; position: absolute; top: calc(100% + 10px); left: 50%;
+  transform: translateX(-50%); min-width: 220px; margin: 0; padding: 8px;
+  list-style: none; background: var(--marca-verde);
+  border: 1px solid rgba(217, 164, 65, .35); border-radius: 8px;
+  box-shadow: 0 18px 30px rgba(3, 48, 38, .35); z-index: 60;
+}
+.nav-cidades:hover .nav-cidades-lista,
+.nav-cidades:focus-within .nav-cidades-lista,
+.nav-cidades.aberto .nav-cidades-lista { display: block; }
+.main-nav .nav-cidades-lista a {
+  display: block; padding: 10px 12px; border-radius: 6px;
+  color: #f3ead8 !important; text-decoration: none; white-space: nowrap;
+}
+.main-nav .nav-cidades-lista a:hover { background: rgba(240, 205, 138, .12); color: var(--marca-dourado-claro); border-bottom-color: transparent; }
+@media (max-width: 900px) {
+  .nav-cidades-botao {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    padding: 15px 4px; border-bottom: 1px solid rgba(240, 205, 138, .18);
+    font-family: var(--display); font-size: 17px; text-align: left;
+  }
+  .nav-cidades-lista {
+    position: static; transform: none; min-width: 0; padding: 0 0 6px 14px;
+    border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  }
+  .nav-cidades:hover .nav-cidades-lista { display: none; }
+  .nav-cidades.aberto .nav-cidades-lista,
+  .nav-cidades:focus-within .nav-cidades-lista { display: block; }
+  .main-nav .nav-cidades-lista a { padding: 12px 4px; white-space: normal; }
+}

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { cidadesMenu, hrefCidadeMenu } from '../data/cidades-menu';
 
 interface Props {
   title: string;
@@ -15,9 +16,11 @@ interface Props {
   /** 'proprio' = site onepage da clínica: sem header/footer do guia. */
   chrome?: 'guia' | 'proprio';
   ogSiteName?: string;
+  /** Página fora do índice (ex.: cidade ainda sem guia publicado). */
+  noindex?: boolean;
 }
 
-const { title, description, canonicalPath, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, schema, preloadImage, paginaAtual, chrome = 'guia', ogSiteName } = Astro.props;
+const { title, description, canonicalPath, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, schema, preloadImage, paginaAtual, chrome = 'guia', ogSiteName, noindex = false } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const ano = new Date().getFullYear();
 const ogImagem = ogImage ?? '/assets/images/logo-meulaserday.jpg';
@@ -32,7 +35,7 @@ const ogImagemAlt = ogImageAlt ?? 'Logotipo do MeuLaserDay';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#033026" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -79,6 +82,16 @@ const ogImagemAlt = ogImageAlt ?? 'Logotipo do MeuLaserDay';
       </button>
       <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
         <a href="/tecnologias/" aria-current={paginaAtual === 'tecnologias' ? 'page' : undefined}>Conheça os tipos de laser</a>
+        <div class="nav-cidades">
+          <button class="nav-cidades-botao" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-cidades">
+            Cidades <span class="nav-cidades-seta" aria-hidden="true">▾</span>
+          </button>
+          <ul class="nav-cidades-lista" id="submenu-cidades">
+            {cidadesMenu.map((cidade) => (
+              <li><a href={hrefCidadeMenu(cidade)}>{cidade.nome}</a></li>
+            ))}
+          </ul>
+        </div>
         <a href="/blog/" aria-current={paginaAtual === 'blog' ? 'page' : undefined}>Blog</a>
         <a class="nav-cta" href="/para-clinicas/" aria-current={paginaAtual === 'para-clinicas' ? 'page' : undefined}>Cadastre seu Laser Day em nosso guia</a>
       </nav>
@@ -155,6 +168,25 @@ const ogImagemAlt = ogImageAlt ?? 'Logotipo do MeuLaserDay';
           toggle?.setAttribute('aria-expanded', 'false');
         }),
       );
+
+      // Submenu Cidades: abre no clique (desktop e mobile) e também no
+      // hover/foco pelo CSS. Fecha ao clicar fora ou apertar Escape.
+      const cidades = document.querySelector('.nav-cidades');
+      const cidadesBotao = document.querySelector('.nav-cidades-botao');
+      const fecharCidades = () => {
+        cidades?.classList.remove('aberto');
+        cidadesBotao?.setAttribute('aria-expanded', 'false');
+      };
+      cidadesBotao?.addEventListener('click', () => {
+        const aberto = cidades?.classList.toggle('aberto');
+        cidadesBotao.setAttribute('aria-expanded', String(Boolean(aberto)));
+      });
+      document.addEventListener('click', (evento) => {
+        if (cidades && !cidades.contains(evento.target)) fecharCidades();
+      });
+      document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') fecharCidades();
+      });
 
       // Reveal discreto ao rolar: sem JS ou com reduced motion, tudo já nasce visível.
       const reduzMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

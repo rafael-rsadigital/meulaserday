@@ -32,7 +32,8 @@ export default defineConfig({
         !page.endsWith('/grazielle/') &&
         !page.endsWith('/bio/') &&
         !page.endsWith('/aceite/') &&
-        !page.endsWith('/gerador-aceite/'),
+        !page.endsWith('/gerador-aceite/') &&
+        !page.includes('/cidades/'),
     }),
   ],
 });

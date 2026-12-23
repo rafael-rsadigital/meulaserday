@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cidadesMenu, hrefCidadeMenu } from '../../data/cidades-menu';
+import { WHATSAPP_GUIA, whatsappLink } from '../../data/clinicas';
+
+// Página padrão das cidades do menu que ainda não têm guia publicado.
+// A lista vem de src/data/cidades-menu.ts: cidade nova sem guia entra
+// aqui automaticamente, sem duplicar página. Quando o guia da cidade
+// for publicado, basta marcar guiaPublicado: true na lista e esta
+// página deixa de ser gerada.
+export function getStaticPaths() {
+  return cidadesMenu
+    .filter((cidade) => !cidade.guiaPublicado)
+    .map((cidade) => ({ params: { cidade: cidade.slug }, props: { cidade } }));
+}
+
+const { cidade } = Astro.props;
+const cidadesComGuia = cidadesMenu.filter((c) => c.guiaPublicado);
+const whats = whatsappLink(
+  WHATSAPP_GUIA,
+  `Olá! Realizo Laser Day em ${cidade.nome} e quero conhecer as condições para participar do guia Meu Laser Day.`,
+);
+---
+
+<Base
+  title={`O MeuLaserDay ainda não chegou a ${cidade.nome} | Guia Meu Laser Day`}
+  description={`O guia Meu Laser Day ainda não tem clínicas publicadas em ${cidade.nome}. Clínicas que realizam Laser Day podem conhecer as condições de participação pelo WhatsApp.`}
+  canonicalPath={`/cidades/${cidade.slug}/`}
+  noindex
+>
+  <section class="page-hero page-hero--gold">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Início</a> · Cidades · {cidade.nome}</p>
+      <p class="eyebrow">Guia em expansão</p>
+      <h1>O MeuLaserDay ainda não chegou a {cidade.nome}</h1>
+      <p class="lead">
+        O guia está em expansão e ainda não reúne clínicas de {cidade.nome}. As cidades
+        já publicadas apresentam clínicas que realizam Laser Day, com página própria,
+        próximas datas, endereço e contato direto pelo WhatsApp.
+      </p>
+      <div class="result-actions" style="margin-top:24px">
+        <a class="button button-whats" href={whats} target="_blank" rel="noopener noreferrer" data-ga-event="clique_cadastro_clinica" data-ga-origem={`cidade-sem-guia-${cidade.slug}`}>
+          Falar com o guia no WhatsApp
+        </a>
+        <a class="button button-outline" href="/para-clinicas/">Conhecer as condições de participação</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Para clínicas</p>
+        <h2>Tem clínica em {cidade.nome}? Entre para o guia.</h2>
+        <p>
+          Clínicas locais que realizam Laser Day podem entrar em contato para conhecer
+          as condições de participação. A clínica participante ganha uma página própria
+          para divulgar o seu Laser Day, com apresentação, fotos, endereço, mapa,
+          próximas datas e botão de WhatsApp, com limite de 2 clínicas por região.
+        </p>
+      </div>
+      {
+        cidadesComGuia.length > 0 && (
+          <p class="cidade-nota">
+            Enquanto isso, conheça as cidades já publicadas no guia:{' '}
+            {cidadesComGuia.map((c, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={hrefCidadeMenu(c)}>{c.nome}</a>
+              </>
+            ))}
+            .
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
