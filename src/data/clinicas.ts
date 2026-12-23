@@ -728,7 +728,7 @@ export interface Cidade {
   nome: string;
   estado: string;
   bairros: string[];
-  /** Cidade ainda sem clínica no guia: página honesta de vaga aberta. */
+  /** Cidade ainda sem clínica publicada: página do guia com mercado local. */
   semClinicaAinda?: boolean;
   /** Bloco editorial de mercado local, só com dado verificável. */
   mercadoTitulo?: string;
@@ -769,23 +769,23 @@ const cidadesSemClinicaAinda: Cidade[] = [
     mercado: [
       'Bertioga é município turístico da Baixada Santista, com população estimada em 67.941 pessoas pelo IBGE e 33 km de praias. A cidade se espalha ao longo da costa: Centro e Enseada concentram comércio e serviços, enquanto Indaiá, Vista Linda, São Lourenço, Riviera de São Lourenço, Guaratuba e Boraceia ficam em trechos bem diferentes do município. Para quem procura depilação a laser, a distância entre um bairro e outro pesa tanto quanto o preço.',
       'Outra característica local é a sazonalidade. Bertioga recebe muita gente de segunda residência e veraneio, então a procura por estética muda ao longo do ano: morador mantém rotina o ano todo e quem passa temporada concentra cuidado antes e durante os meses de praia. Para a clínica que trabalha com Laser Day, isso pede data divulgada com antecedência e agenda organizada, porque o aparelho costuma ficar poucos dias e os horários do dia fecham rápido.',
-      'É nesse cenário que o guia entra: em vez de a clínica disputar atenção numa lista genérica, ela ganha página própria com bairro, endereço, mapa, datas do Laser Day e WhatsApp, num guia que limita a participação a 2 clínicas por região. Em Bertioga, a vaga ainda está aberta.',
+      'É nesse cenário que o guia entra: em vez de a clínica disputar atenção numa lista genérica, ela ganha página própria com bairro, endereço, mapa, datas do Laser Day e WhatsApp, num guia que limita a participação a 2 clínicas por região.',
     ],
     faqLocal: [
       {
-        pergunta: 'Já tem clínica de depilação a laser em Bertioga no guia?',
+        pergunta: 'Onde fazer depilação a laser em Bertioga?',
         resposta:
-          'Ainda não. Nenhuma clínica de Bertioga foi publicada no Meu Laser Day até aqui, e esta página existe justamente para registrar a cidade e abrir a vaga. Quando a primeira clínica entrar, ela aparece nesta página com endereço, mapa, datas e WhatsApp.',
+          'Nesta página do guia, as clínicas participantes em Bertioga são apresentadas por bairro e região, com endereço, mapa, datas do Laser Day e WhatsApp. O agendamento é direto com a clínica.',
       },
       {
         pergunta: 'Sou clínica em Bertioga. Como divulgo meu Laser Day?',
         resposta:
-          'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Verificamos a disponibilidade da sua região, porque o guia trabalha com limite de 2 clínicas por região, e explicamos as condições de participação.',
+          'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Explicamos as condições de participação, porque o guia trabalha com limite de 2 clínicas por região.',
       },
       {
-        pergunta: 'Em quais bairros de Bertioga a vaga vale?',
+        pergunta: 'Quais regiões de Bertioga o guia considera?',
         resposta:
-          'A disponibilidade é analisada pela localização da clínica, considerando a distribuição da cidade ao longo da costa: Centro, Enseada, Indaiá, Vista Linda, São Lourenço, Riviera de São Lourenço, Guaratuba e Boraceia são regiões bem diferentes entre si. Informe o endereço que confirmamos a vaga da sua área.',
+          'O guia considera a distribuição da cidade ao longo da costa: Centro, Enseada, Indaiá, Vista Linda, São Lourenço, Riviera de São Lourenço, Guaratuba e Boraceia são regiões bem diferentes entre si, e a participação é analisada pela localização da clínica.',
       },
       {
         pergunta: 'Como funciona a depilação a laser?',
@@ -798,9 +798,9 @@ const cidadesSemClinicaAinda: Cidade[] = [
           'As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol, principalmente em cidade de praia, e conte se usa algum medicamento ou produto na região.',
       },
       {
-        pergunta: 'Moro em Bertioga e quero ser avisada quando entrar clínica?',
+        pergunta: 'Como agendar depilação a laser em Bertioga?',
         resposta:
-          'Chame o guia no WhatsApp (12) 98805-2097 e diga que procura depilação a laser em Bertioga. Registramos o interesse e avisamos quando houver clínica publicada na cidade.',
+          'Abra a página da clínica aqui do guia e chame no WhatsApp. É a clínica quem confirma data ou horário, áreas e valores.',
       },
     ],
   },
@@ -814,21 +814,21 @@ const cidadesSemClinicaAinda: Cidade[] = [
     mercado: [
       'São José dos Campos é a maior cidade do Vale do Paraíba, com população estimada em 729.153 pessoas pelo IBGE. O tamanho muda a lógica da escolha: pelo Censo 2022, as regiões Sul e Leste concentram cerca de 60% dos moradores, e Centro, Oeste, Sudeste e Norte funcionam como polos próprios de comércio e serviços. Quem procura depilação a laser em São José dos Campos normalmente compara clínicas da própria região, não da cidade inteira.',
       'Isso vale para bairros como Jardim Aquarius e Urbanova, na zona oeste, Jardim Satélite e Campo dos Alemães, na sul, Vila Industrial e Eugênio de Melo, na leste, e Santana, na norte. São mercados locais dentro da mesma cidade, cada um com sua rotina de deslocamento. Para a clínica que realiza Laser Day, aparecer bem na busca da sua região vale mais do que estar numa lista enorme sem recorte.',
-      'O Meu Laser Day trabalha com esse recorte: limite de 2 clínicas por região, página própria para cada clínica com endereço, mapa, datas do Laser Day e WhatsApp, e agendamento direto com a clínica. Em São José dos Campos, as vagas ainda estão abertas.',
+      'O Meu Laser Day trabalha com esse recorte: limite de 2 clínicas por região, página própria para cada clínica com endereço, mapa, datas do Laser Day e WhatsApp, e agendamento direto com a clínica.',
     ],
     faqLocal: [
       {
-        pergunta: 'Já tem clínica de depilação a laser em São José dos Campos no guia?',
+        pergunta: 'Onde fazer depilação a laser em São José dos Campos?',
         resposta:
-          'Ainda não. Nenhuma clínica de São José dos Campos foi publicada no Meu Laser Day até aqui, e esta página existe justamente para registrar a cidade e abrir as vagas por região. Quando as primeiras clínicas entrarem, elas aparecem nesta página com endereço, mapa, datas e WhatsApp.',
+          'Nesta página do guia, as clínicas participantes em São José dos Campos são apresentadas por bairro e região, com endereço, mapa, datas do Laser Day e WhatsApp. O agendamento é direto com a clínica.',
       },
       {
         pergunta: 'Sou clínica em São José dos Campos. Como divulgo meu Laser Day?',
         resposta:
-          'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Como a cidade é grande, a disponibilidade é verificada pela região onde você atende, porque o guia trabalha com limite de 2 clínicas por região.',
+          'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Como a cidade é grande, a participação é analisada pela região onde você atende, porque o guia trabalha com limite de 2 clínicas por região.',
       },
       {
-        pergunta: 'A vaga vale para a cidade inteira ou por região?',
+        pergunta: 'A participação no guia é por cidade inteira ou por região?',
         resposta:
           'Por região. São José dos Campos tem polos bem diferentes, como Centro, Jardim Aquarius, Jardim Satélite, Vila Industrial, Santana e Urbanova. A análise considera a localização da clínica para não concentrar concorrentes na mesma área.',
       },
@@ -843,9 +843,9 @@ const cidadesSemClinicaAinda: Cidade[] = [
           'Depende da área e da sua sensibilidade; o comum é sentir o calor e uns beliscões rápidos. Número de sessões igual para todo mundo não existe: muda com a região, a espessura do pelo, o tom de pele e como seu corpo responde. Quem define é a avaliação.',
       },
       {
-        pergunta: 'Moro em São José dos Campos e quero ser avisada quando entrar clínica?',
+        pergunta: 'Como agendar depilação a laser em São José dos Campos?',
         resposta:
-          'Chame o guia no WhatsApp (12) 98805-2097 e diga em qual região da cidade você procura depilação a laser. Registramos o interesse e avisamos quando houver clínica publicada.',
+          'Abra a página da clínica aqui do guia e chame no WhatsApp. É a clínica quem confirma data ou horário, áreas e valores.',
       },
     ],
   },
