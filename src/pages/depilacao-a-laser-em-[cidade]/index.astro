@@ -6,6 +6,8 @@ import {
   urlCidade,
   urlClinica,
   whatsappClinica,
+  whatsappLink,
+  WHATSAPP_GUIA,
 } from '../../data/clinicas';
 
 export function getStaticPaths() {
@@ -51,9 +53,20 @@ const trechoAgenda =
       : proximaDataISO
         ? `, com próxima data em ${dataCompleta(proximaDataISO)}`
         : ', com datas divulgadas no guia';
-const respostaDireta = `${prep === 'no' ? 'No' : 'Em'} ${cidade.nome}, o guia Meu Laser Day reúne clínicas que realizam Laser Day de depilação a laser ${trechoBairros}${trechoAgenda}. O agendamento é direto com a clínica.`;
+const semClinica = clinicas.length === 0;
+const respostaDireta = semClinica
+  ? `Em ${cidade.nome}, o guia Meu Laser Day ainda não tem clínica de depilação a laser publicada. A vaga da cidade está aberta para clínicas que realizam Laser Day divulgarem datas, endereço e WhatsApp em página própria, com limite de 2 clínicas por região.`
+  : `${prep === 'no' ? 'No' : 'Em'} ${cidade.nome}, o guia Meu Laser Day reúne clínicas que realizam Laser Day de depilação a laser ${trechoBairros}${trechoAgenda}. O agendamento é direto com a clínica.`;
+const whatsappVaga = whatsappLink(
+  WHATSAPP_GUIA,
+  `Olá! Tenho clínica em ${cidade.nome} e quero saber sobre a vaga para divulgar meu Laser Day no guia Meu Laser Day.`,
+);
+const whatsappInteresse = whatsappLink(
+  WHATSAPP_GUIA,
+  `Olá! Procuro depilação a laser em ${cidade.nome} e quero ser avisado quando houver clínica no guia Meu Laser Day.`,
+);
 
-const faq = [
+const faqPadrao = [
   {
     pergunta: `Onde fazer depilação a laser ${prep} ${cidade.nome}?`,
     resposta: `No guia, ${cidade.nome} tem clínica de depilação a laser em ${bairros}. Na lista acima você abre a página de cada uma, com endereço, mapa e WhatsApp.`,
@@ -80,6 +93,8 @@ const faq = [
   },
 ];
 
+const faq = cidade.faqLocal ?? faqPadrao;
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -91,17 +106,21 @@ const schema = {
       inLanguage: 'pt-BR',
       isPartOf: { '@id': 'https://www.meulaserday.com.br/#website' },
     },
-    {
-      '@type': 'ItemList',
-      name: `${tituloCidade}: clínicas no guia`,
-      numberOfItems: clinicas.length,
-      itemListElement: clinicas.map((c, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: c.nome,
-        url: new URL(urlClinica(c), Astro.site).href,
-      })),
-    },
+    ...(semClinica
+      ? []
+      : [
+          {
+            '@type': 'ItemList',
+            name: `${tituloCidade}: clínicas no guia`,
+            numberOfItems: clinicas.length,
+            itemListElement: clinicas.map((c, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: c.nome,
+              url: new URL(urlClinica(c), Astro.site).href,
+            })),
+          },
+        ]),
     {
       '@type': 'FAQPage',
       mainEntity: faq.map((f) => ({
@@ -128,7 +147,11 @@ const schema = {
 
 <Base
   title={`${tituloCidade} | Meu Laser Day`}
-  description={`No guia Meu Laser Day você encontra clínicas de depilação a laser ${prep} ${cidade.nome}, com datas de Laser Day no guia e agendamento direto com a clínica.`}
+  description={
+    semClinica
+      ? `Guia de depilação a laser ${prep} ${cidade.nome}: mercado local, como funciona o Laser Day, preparo e vaga aberta para clínicas divulgarem no Meu Laser Day.`
+      : `No guia Meu Laser Day você encontra clínicas de depilação a laser ${prep} ${cidade.nome}, com datas de Laser Day no guia e agendamento direto com a clínica.`
+  }
   canonicalPath={urlCidade(cidade.slug)}
   schema={schema}
 >
@@ -139,9 +162,11 @@ const schema = {
       </p>
       <h1>{tituloCidade}</h1>
       <p class="lead">
-        Aqui no guia Meu Laser Day você encontra clínicas {prep} {cidade.nome} que oferecem
-        depilação a laser. As datas do Laser Day são divulgadas aqui no guia e o agendamento
-        é realizado diretamente com a clínica, pelo WhatsApp da página de cada uma.
+        {
+          semClinica
+            ? `O guia Meu Laser Day está abrindo vagas em ${cidade.nome} para clínicas que realizam Laser Day de depilação a laser. A participação é limitada a 2 clínicas por região, cada uma com página própria, datas divulgadas no guia e agendamento direto pelo WhatsApp.`
+            : `Aqui no guia Meu Laser Day você encontra clínicas ${prep} ${cidade.nome} que oferecem depilação a laser. As datas do Laser Day são divulgadas aqui no guia e o agendamento é realizado diretamente com a clínica, pelo WhatsApp da página de cada uma.`
+        }
       </p>
       <p class="cidade-resposta-direta">{respostaDireta}</p>
     </div>
@@ -150,9 +175,53 @@ const schema = {
   <section class="section section-ivory cidade-guia" id="clinicas">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">No guia</p>
-        <h2>Clínicas de depilação a laser {prep} {cidade.nome}</h2>
+        <p class="eyebrow">{semClinica ? 'Vaga aberta' : 'No guia'}</p>
+        <h2>
+          {
+            semClinica
+              ? `Vaga aberta para clínicas de depilação a laser ${prep} ${cidade.nome}`
+              : `Clínicas de depilação a laser ${prep} ${cidade.nome}`
+          }
+        </h2>
       </div>
+      {
+        semClinica && (
+          <div class="cidade-vaga-aberta">
+            <p>
+              Ainda não há clínica de {cidade.nome} publicada no guia. A primeira clínica da
+              região entra com página própria para divulgar o Laser Day: apresentação, fotos,
+              endereço com mapa, próximas datas e botão de WhatsApp, aparecendo nesta página
+              do guia e nas buscas por depilação a laser {prep} {cidade.nome}.
+            </p>
+            <p>
+              A participação é limitada a <strong>2 clínicas por região</strong>. Consulte a
+              disponibilidade da sua área antes de entrar.
+            </p>
+            <div class="partner-actions">
+              <a
+                class="button button-whats"
+                href={whatsappVaga}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="clique_whatsapp_guia"
+                data-ga-origem="cidade-vaga-aberta"
+              >
+                Consultar vaga pelo WhatsApp
+              </a>
+              <a class="button button-outline" href="/para-clinicas/">
+                Divulgue seu Laser Day no guia
+              </a>
+            </div>
+            <p class="cidade-vaga-interesse">
+              Procura depilação a laser {prep} {cidade.nome}?{' '}
+              <a href={whatsappInteresse} target="_blank" rel="noopener noreferrer">
+                Avise seu interesse pelo WhatsApp
+              </a>{' '}
+              e avisamos quando houver clínica publicada.
+            </p>
+          </div>
+        )
+      }
       <ul class="cidade-guia-lista">
         {
           clinicas.map((c) => (
@@ -238,13 +307,23 @@ const schema = {
 
   <section class="section" id="como-funciona">
     <div class="wrap cidade-texto">
+      {
+        cidade.mercado && (
+          <>
+            <h2>{cidade.mercadoTitulo}</h2>
+            {cidade.mercado.map((paragrafo) => (
+              <p>{paragrafo}</p>
+            ))}
+          </>
+        )
+      }
       <h2>Depilação a laser {prep} {cidade.nome}: clínicas, Laser Day e agendamento</h2>
       <p>
-        Neste guia de depilação a laser {prep} {cidade.nome} você compara as clínicas da
-        cidade, vê o bairro de cada uma, a tecnologia do equipamento, a próxima data do
-        Laser Day ou o atendimento semanal e chama direto no WhatsApp. Valores, áreas
-        atendidas, pacotes de sessões e horários são confirmados pela clínica no
-        agendamento.
+        {
+          semClinica
+            ? `Neste guia de depilação a laser ${prep} ${cidade.nome}, quando as primeiras clínicas entrarem, você vai comparar bairro, tecnologia do equipamento, próxima data do Laser Day ou atendimento semanal e chamar direto no WhatsApp de cada uma. Valores, áreas atendidas, pacotes de sessões e horários são confirmados pela clínica no agendamento.`
+            : `Neste guia de depilação a laser ${prep} ${cidade.nome} você compara as clínicas da cidade, vê o bairro de cada uma, a tecnologia do equipamento, a próxima data do Laser Day ou o atendimento semanal e chama direto no WhatsApp. Valores, áreas atendidas, pacotes de sessões e horários são confirmados pela clínica no agendamento.`
+        }
       </p>
       <h2>Como funciona a depilação a laser</h2>
       <p>
@@ -316,13 +395,32 @@ const schema = {
     <div class="wrap">
       <div class="partner-band">
         <p class="eyebrow">Para clínicas</p>
-        <h2>Tem clínica {prep} {cidade.nome}? <em style="color:#f0cd8a">Entre para o guia.</em></h2>
+        <h2>
+          Tem clínica {prep} {cidade.nome}?{' '}
+          <em style="color:#f0cd8a">{semClinica ? 'A vaga está aberta.' : 'Entre para o guia.'}</em>
+        </h2>
         <p>
-          Sua clínica entra no guia com página própria para divulgar seu Laser Day.
-          Condições de participação pelo WhatsApp.
+          Sua clínica entra no guia com página própria para divulgar seu Laser Day, com
+          limite de 2 clínicas por região. Condições de participação pelo WhatsApp.
         </p>
         <div class="partner-actions">
-          <a class="button button-light" href="/para-clinicas/">Cadastre seu Laser Day em nosso guia</a>
+          <a class="button button-light" href="/para-clinicas/">
+            {semClinica ? 'Divulgue seu Laser Day no guia' : 'Cadastre seu Laser Day em nosso guia'}
+          </a>
+          {
+            semClinica && (
+              <a
+                class="button button-whats"
+                href={whatsappVaga}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="clique_whatsapp_guia"
+                data-ga-origem="cidade-faixa-final"
+              >
+                Consultar vaga pelo WhatsApp
+              </a>
+            )
+          }
         </div>
       </div>
     </div>
