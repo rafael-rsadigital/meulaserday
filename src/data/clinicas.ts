@@ -113,7 +113,7 @@ export interface Clinica {
     url?: string;
     nota: string;
     total: number;
-    depoimentos: { autor: string; texto: string }[];
+    depoimentos: { autor: string; texto: string; foto?: string }[];
   };
   fotoEquipamento?: MidiaClinica;
   /** Linha de origem das fotos da galeria, quando difere do padrão. */
@@ -384,7 +384,7 @@ export const clinicas: Clinica[] = [
     tema: { primaria: '#17624a', primariaEscura: '#0d3d2e', secundaria: '#b8862b', fundo: '#eef6f1', fundoAlt: '#dcefe3' },
     subtitulo:
       'Clínica de estética na Enseada, Guarujá: depilação a laser, drenagem linfática, limpeza de pele e terapias faciais, com avaliação sem custo e atendimento direto com Grazielle Diniz.',
-    diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 57 avaliações'],
+    diferenciais: ['Avaliação sem custo', 'Ácrus HTM Triple Wave', '5,0 no Google · 67 avaliações'],
     sobreTitulo: 'Sobre mim',
     sessaoIntro:
       'Laser Day toda semana: com equipamento próprio na clínica, atendo depilação a laser de segunda a sábado, com horário agendado. Não é preciso esperar uma data de Laser Day: você agenda no dia que funciona para você. Começamos pela avaliação, sem custo, em que defino com você áreas, parâmetros e o caminho do tratamento.',
@@ -452,17 +452,83 @@ export const clinicas: Clinica[] = [
     avaliacoes: {
       url: 'https://g.page/r/CYQx6nCFvMshEBM/review',
       nota: '5,0',
-      total: 57,
+      total: 67,
       depoimentos: [
         {
-          autor: 'Giovana Melhado',
-          texto: 'Eu nunca fui tão bem tratada, a melhor drenagem da vida! A Grazi é sensacional não largo mais ❤️',
+          autor: 'Paola Mariano',
+          texto: 'Fiz depilação a laser e na primeira sessão já tive um resultado muito bom, me surpreendeu. Grazi é um doce desde a conversa para tirar dúvidas até o procedimento! Recomendo demaiss',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjVU8zS3rJcquqOxMZuEXxPSP0FDYjWsIMHxEpo2JQkAuiGWA1U=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Jessica Pacheco',
+          texto: 'A Grazi é uma profissional maravilhosa, me senti em casa com ela! Ambiente muito limpinho, higienizado, fácil localização, saí super relaxada com a drenagem. Obrigado pela recepção Grazi Deus abençoe! Teremos uma longa relação a partir de hj kkkk 🥰🤩',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjXnTxVgNzsK6Y4jPOKClsPGbu-cA4zsXzrQt-RPws282PMM6gbKKQ=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Roberta Cruz',
+          texto: 'Fiz drenagem com a Grazi e eu simplesmente ameiii. Me senti super leve no dia seguinte e muito relaxada',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjVdOszgc12iCPtmc79bj-gzAjd19-i-QyoLp_-UrCFtcd7A19vg3Q=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Caroline Moura',
+          texto: 'Ótima primeira experiência! As meninas são super acolhedoras, assim como o espaço. Sem dúvidas, voltarei.',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjUWhfSvHcHPXt9Weavn2ZKi6u729_Wv6o4gBybSfWoOlL7xLmphVw=s120-c-rp-mo-br100',
         },
         {
           autor: 'Sueli Ferreira',
           texto: 'Profissional maravilhosa, gentil, competente!!! Minha família é atendida por ela!!! Indico para todos!!!',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjVZGFAdKZ6_1cYZaXXmMk6teZHJ4BbYZnzRXGirznINvDj8S9Ae=s120-c-rp-mo-br100',
         },
-        { autor: 'Graziellen Silva', texto: 'Melhor depilação a laser ❤️' },
+        {
+          autor: 'Alexsandra Bueno',
+          texto: 'Profissional maravilhosa!! Atualizada nos procedimentos e valor acessível Super recomendo!',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjWzYvVQtUlMNHU0qbWYREHr_nOSjPxP-7XbWvCZGRUM2-qavByN=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Graziellen Silva',
+          texto: 'Melhor depilação a laser ❤️',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjWFzelHJFv6C3yXBkaqtZY0aJTaacTvy8yXXKZ7NjQr5GX8qG-0=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Ana Teixeira',
+          texto: 'Ótima profissional, super educada, muito gentil, engraçada, faz ser tudo ótimo e tranquilo, fiquei super confortável, além dela explicar tudo certinho, vou fechar todas minhas sessões com ela 😍 O atendimento é de altíssima qualidade.',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjWhs4wdIYo6D_wMRPcI-GyqnDxf3BwRKEjRZpMBS77wiB6DEf_v=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Maria Eduarda',
+          texto: 'Experiência única, resultados maravilhosos. Profissional de ótima qualidade, recomendo 👏🏾',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjUBIeun9HN_sgwaIKdv2Spg7jZ81i5AQ8JToHyj8j1BU0if93kN=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Francisca',
+          texto: 'Profissionalismo e excelente nos procedimentos e atendimento',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjVIgJp-B49x6BnfQ8KsIdH1taTGxSx_umGQh0kgdzVJsmwPv98P-A=s120-c-rp-mo-ba12-br100',
+        },
+        {
+          autor: 'Kelly Silvestre',
+          texto: 'Magnífica, atendimento incrível, super atenciosa, cuidadosa.... amei cada segundo',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjVTVkoRb7P5Ww5j-ne7Gg9YXaSAh_AX1Hg2x9hf9s_8wOla4u7PIw=s120-c-rp-mo-ba12-br100',
+        },
+        {
+          autor: 'Carla Cordeiro',
+          texto: 'Atendimento excelente, tratamento vip. Sempre que vou me sinto em casa, à vontade.',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjVAtN-I9ouu_YwUAZbrQCom48apLdtXv8C0iQdLVuF12IkG_n2V=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Aline Costa',
+          texto: 'Amo o trabalho da Grazi, ela tem mãos mágicas, meus dias ficam mais leves e felizes depois de passar por lá. Espaço super aconchegante e bem cuidado. Uma das melhores profissionais que conheço. Não vivo sem minhas drenagens!',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjUaT1U0R7ln3MZnHIXRc36hUBwl3Bh4OxKAem1yVqaNCxDmfKKIkg=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Vivian Kellen',
+          texto: 'Grazi é maravilhosa, um atendimento excelente, indico para TODAS !!! Não troco por nada meninas',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjWv5PKEn3W_iU6Ag0JcOAhHYmFZz2J6SXQXbajSlGJBtVjBUc9Xsg=s120-c-rp-mo-br100',
+        },
+        {
+          autor: 'Helen Borges',
+          texto: 'Eu adorei tudo, foi a minha primeira vez no espaço da Grazi e fiquei encantada, ela me recebeu com uma plaquinha de boas vindas, amei esse carinho. Tudo muito limpo e organizado, e o atendimento dela é de excelência, fui muito bem atendida, a Grazi é muito atenciosa e me deixou muito a vontade durante todo o atendimento. Estou muito feliz por ter conhecido essa profissional maravilhosa.',
+          foto: 'https://lh3.googleusercontent.com/a-/ALV-UjXninysaVwUsuMxeRSZneDMsnGtVMwiIywUuskxsBBhqd1gHv8m=s120-c-rp-mo-br100',
+        },
       ],
     },
     servicos: [

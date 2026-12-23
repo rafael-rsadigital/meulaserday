@@ -3495,3 +3495,30 @@ h2 { font-size: clamp(23px, 2.6vw, 32px); }
   object-fit: cover;
   object-position: 50% top;
 }
+
+/* Depoimentos da Grazielle no esquema do site oficial: bolinha com
+   foto real de quem avaliou (inicial só como reserva), carrossel
+   infinito automático sem setas, cartão mais largo e ler mais. */
+.google-avatar-wrap {
+  position: relative; flex: none; display: block;
+  width: 42px; height: 42px;
+}
+.google-avatar-wrap .google-avatar-img {
+  position: absolute; inset: 0; object-fit: cover;
+}
+.reviews-carousel.reviews-infinite {
+  grid-auto-columns: minmax(min(360px, 88vw), 400px);
+  scroll-snap-type: none;
+  scrollbar-width: none;
+}
+.reviews-carousel.reviews-infinite::-webkit-scrollbar { display: none; }
+.reviews-infinite .google-review { scroll-snap-align: none; }
+.review-ler-mais {
+  align-self: flex-start; border: 0; background: none; padding: 0;
+  margin: 0 0 14px; cursor: pointer;
+  color: var(--lp-escura); font: inherit; font-size: 14px; font-weight: 700;
+}
+.review-ler-mais:hover { text-decoration: underline; }
+.review-ler-mais:focus-visible {
+  outline: 3px solid var(--lp-sec); outline-offset: 2px; border-radius: 4px;
+}

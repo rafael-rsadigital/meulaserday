@@ -21,6 +21,9 @@ interface Props {
 }
 const { clinica: c } = Astro.props;
 const onepage = c.formatoPagina === 'onepage' || c.visualOnepage === true;
+// Depoimentos no esquema do site oficial (foto real, carrossel
+// infinito sem setas e ler mais): só a Grazielle por enquanto.
+const depoimentosInfinitos = c.slug === 'graziellediniz';
 const prepCidade = c.cidadeSlug === 'guaruja' ? 'no' : 'em';
 const laserDayCidade = `Depilação a laser ${prepCidade} ${c.cidade}`;
 const prepBairro = c.bairro === 'Enseada' ? 'na' : 'no';
@@ -724,23 +727,69 @@ const schema = {
           </details>
         </div>
         <div class="reviews-carousel-wrap">
-          <div class="reviews-carousel" data-reviews-carousel tabindex="0" role="region" aria-label="Depoimentos de clientes no Google">
-            {c.avaliacoes.depoimentos.map((d) => (
-              <blockquote class="review-card lp-review google-review">
-                <div class="google-review-head">
-                  <span class="google-avatar" aria-hidden="true">{d.autor.trim().charAt(0)}</span>
-                  <span class="google-review-autor">
-                    <strong>{d.autor}</strong>
-                    <span class="google-stars" aria-label="Avaliação 5 de 5">★★★★★</span>
-                  </span>
-                  <span class="google-g" aria-hidden="true">G</span>
-                </div>
-                <p>{d.texto}</p>
-                <footer>Avaliação no Google</footer>
-              </blockquote>
-            ))}
+          <div
+            class:list={['reviews-carousel', { 'reviews-infinite': depoimentosInfinitos }]}
+            data-reviews-carousel
+            data-reviews-infinite={depoimentosInfinitos ? '' : undefined}
+            tabindex="0"
+            role="region"
+            aria-label="Depoimentos de clientes no Google"
+          >
+            {(depoimentosInfinitos
+              ? [...c.avaliacoes.depoimentos, ...c.avaliacoes.depoimentos]
+              : c.avaliacoes.depoimentos
+            ).map((d, i) => {
+              const duplicado = depoimentosInfinitos && i >= c.avaliacoes!.depoimentos.length;
+              const longo = depoimentosInfinitos && d.texto.length > 150;
+              return (
+                <blockquote
+                  class="review-card lp-review google-review"
+                  aria-hidden={duplicado ? 'true' : undefined}
+                >
+                  <div class="google-review-head">
+                    <span class="google-avatar-wrap" aria-hidden="true">
+                      <span class="google-avatar">{d.autor.trim().charAt(0)}</span>
+                      {d.foto && (
+                        <img
+                          class="google-avatar google-avatar-img"
+                          src={d.foto}
+                          alt=""
+                          width="42"
+                          height="42"
+                          loading="lazy"
+                          referrerpolicy="no-referrer"
+                          onerror="this.remove()"
+                        />
+                      )}
+                    </span>
+                    <span class="google-review-autor">
+                      <strong>{d.autor}</strong>
+                      <span class="google-stars" aria-label="Avaliação 5 de 5">★★★★★</span>
+                    </span>
+                    <span class="google-g" aria-hidden="true">G</span>
+                  </div>
+                  <p data-review-text>
+                    {longo ? `${d.texto.slice(0, 150)}…` : d.texto}
+                  </p>
+                  {longo && (
+                    <button
+                      type="button"
+                      class="review-ler-mais"
+                      data-review-toggle
+                      data-texto-completo={d.texto}
+                      data-texto-curto={`${d.texto.slice(0, 150)}…`}
+                      aria-expanded="false"
+                      tabindex={duplicado ? -1 : undefined}
+                    >
+                      Ler mais
+                    </button>
+                  )}
+                  <footer>Avaliação no Google</footer>
+                </blockquote>
+              );
+            })}
           </div>
-          {c.avaliacoes.depoimentos.length > 1 && (
+          {!depoimentosInfinitos && c.avaliacoes.depoimentos.length > 1 && (
             <div class="reviews-controls">
               <button type="button" data-reviews-prev aria-label="Depoimento anterior">←</button>
               <button type="button" data-reviews-next aria-label="Próximo depoimento">→</button>
@@ -1117,6 +1166,8 @@ const schema = {
     }
 
     // Carrossel de depoimentos: rolagem horizontal com snap e botões.
+    // Na Grazielle, esquema do site oficial: infinito automático,
+    // deslizando com o dedo, sem setas, pausa ao tocar ou expandir.
     const reviews = document.querySelector('[data-reviews-carousel]');
     if (reviews instanceof HTMLElement) {
       const step = () => Math.min(reviews.clientWidth * 0.9, 380);
@@ -1126,6 +1177,59 @@ const schema = {
       document.querySelector('[data-reviews-next]')?.addEventListener('click', () => {
         reviews.scrollBy({ left: step(), behavior: 'smooth' });
       });
+
+      if (reviews.hasAttribute('data-reviews-infinite')) {
+        let pausado = false;
+        let expandido = false;
+        let retomarTimer;
+        const pausar = () => {
+          pausado = true;
+          clearTimeout(retomarTimer);
+        };
+        const retomarLogo = () => {
+          clearTimeout(retomarTimer);
+          retomarTimer = setTimeout(() => {
+            pausado = false;
+          }, 2500);
+        };
+        ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((ev) =>
+          reviews.addEventListener(ev, pausar, { passive: true }),
+        );
+        ['pointerup', 'touchend', 'focusout'].forEach((ev) =>
+          reviews.addEventListener(ev, retomarLogo, { passive: true }),
+        );
+        reviews.addEventListener('mouseenter', pausar);
+        reviews.addEventListener('mouseleave', retomarLogo);
+
+        reviews.querySelectorAll('[data-review-toggle]').forEach((botao) => {
+          botao.addEventListener('click', () => {
+            const card = botao.closest('.google-review');
+            const texto = card?.querySelector('[data-review-text]');
+            if (!texto) return;
+            const aberto = botao.getAttribute('aria-expanded') === 'true';
+            texto.textContent = aberto
+              ? botao.dataset.textoCurto || ''
+              : botao.dataset.textoCompleto || '';
+            botao.textContent = aberto ? 'Ler mais' : 'Ler menos';
+            botao.setAttribute('aria-expanded', String(!aberto));
+            expandido = Boolean(
+              reviews.querySelector('[data-review-toggle][aria-expanded="true"]'),
+            );
+          });
+        });
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const andar = () => {
+            if (!pausado && !expandido) {
+              reviews.scrollLeft += 0.5;
+              const metade = reviews.scrollWidth / 2;
+              if (reviews.scrollLeft >= metade) reviews.scrollLeft -= metade;
+            }
+            requestAnimationFrame(andar);
+          };
+          requestAnimationFrame(andar);
+        }
+      }
     }
   </script>
 </div>
