@@ -48,7 +48,7 @@ const titulo = 'Termo de adesão | MeuLaserDay';
     <header><img src="/assets/images/logo-meulaserday.png" alt="MeuLaserDay" /></header>
     <main>
       <h1>Termo de adesão</h1>
-      <p class="apoio">Leia o termo preenchido com os dados da sua clínica e baixe o PDF. A contratação é validada mediante o pagamento da primeira parcela ou do valor total à vista, sem necessidade de assinatura eletrônica.</p>
+      <p class="apoio" id="apoio">Leia o termo preenchido com os dados da sua clínica e baixe o PDF. A contratação é validada mediante o pagamento da primeira parcela ou do valor total à vista, sem necessidade de assinatura eletrônica.</p>
 
       <p class="erro oculto" id="erro-link">Este link do termo está incompleto ou foi alterado. Peça um novo link à RSA Digital Consultoria.</p>
 
@@ -170,12 +170,16 @@ const titulo = 'Termo de adesão | MeuLaserDay';
           dados.cidade = dados.cidade || 'Santos/SP';
           dados.raio = dados.raio || '3';
           dados.distanciaMinima = dados.distanciaMinima || '1,5';
+          dados.condicaoPreco = dados.condicaoPreco || 'Paga';
           dados.clausulaIsencao = dados.clausulaIsencao || '';
           dados.clausulaPagamento = dados.clausulaPagamento || 'O pagamento é antecipado e a página será publicada após a confirmação da primeira mensalidade ou do plano anual.';
           dados.clausulaValidacao = dados.clausulaValidacao || 'Este termo não depende de assinatura eletrônica. A contratação é validada mediante o pagamento da primeira parcela da mensalidade ou do valor total do plano anual à vista. O pagamento, após o recebimento deste termo, formaliza a contratação e representa a concordância da CONTRATANTE com as condições estabelecidas.';
         } catch {
           $('erro-link').classList.remove('oculto');
           return;
+        }
+        if (String(dados.condicaoPreco).startsWith('Isento')) {
+          $('apoio').textContent = 'Leia o termo preenchido com os dados da sua clínica e baixe o PDF. A condição é Isento pela parceria comercial com a Áurea Laser Locação, enquanto durar a locação da Ácrus, sem necessidade de assinatura eletrônica.';
         }
         renderizar();
         $('conteudo').classList.remove('oculto');

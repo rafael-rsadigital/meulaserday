@@ -121,9 +121,9 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
         <label for="condicao-preco">Condição de preço</label>
         <select id="condicao-preco">
           <option value="paga" selected>Paga</option>
-          <option value="isenta-aurea">Isento — locação via Áurea Laser</option>
+          <option value="isenta-aurea">Isento — parceria comercial com a Áurea Laser Locação</option>
         </select>
-        <p class="apoio" id="apoio-isencao" style="margin-top:8px" hidden>Isenção enquanto durar a locação da Ácrus com a Áurea Laser. A vaga fica ocupada normalmente; encerrada a locação, a isenção termina e a clínica pode contratar nas condições vigentes.</p>
+        <p class="apoio" id="apoio-isencao" style="margin-top:8px" hidden>Isenção pela parceria comercial com a Áurea Laser Locação, enquanto durar a locação da Ácrus. A vaga fica ocupada normalmente; encerrada a locação, a isenção termina e a clínica pode contratar nas condições vigentes.</p>
         <div class="linha" id="valores-wrap">
           <div>
             <label for="valor-mensal">Mensalidade (R$)</label>
@@ -314,19 +314,19 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
           distanciaMinima: formatarKm(distanciaNumero),
           modalidades: modalidades.join(', '),
           vaga: $('vaga').value,
-          condicaoPreco: isenta ? 'Isento — locação via Áurea Laser' : 'Paga',
+          condicaoPreco: isenta ? 'Isento — parceria comercial com a Áurea Laser Locação' : 'Paga',
           valorMensal: isenta ? '0,00 (Isento)' : $('valor-mensal').value.trim(),
           valorAnual: isenta ? '0,00 (Isento)' : $('valor-anual').value.trim(),
           valorAdicional: isenta ? '0,00 (Isento)' : ($('valor-adicional').value.trim() || 'não contratado'),
           vencimento: isenta ? 'não se aplica durante a isenção' : $('vencimento').value,
           clausulaIsencao: isenta
-            ? '\nCondição especial de isenção: a CONTRATANTE está isenta dos valores acima enquanto durar a locação do equipamento Ácrus com a Áurea Laser Locação. Durante a isenção, a vaga contratada fica ocupada normalmente, com os mesmos limites de região e modalidade deste termo. Encerrada a locação, a isenção termina automaticamente e a divulgação poderá ser encerrada, podendo a clínica contratar a permanência no guia nas condições comerciais vigentes na ocasião.\n'
+            ? '\nCondição especial de isenção — parceria comercial com a Áurea Laser Locação: em razão da parceria comercial mantida entre o guia MeuLaserDay, operado pela RSA Digital Consultoria, e a Áurea Laser Locação, a CONTRATANTE está isenta dos valores acima enquanto durar a locação do equipamento Ácrus contratada com a Áurea Laser Locação. A isenção é um benefício vinculado a essa parceria e à vigência da locação, não gerando direito adquirido à gratuidade. Durante a isenção, a vaga contratada fica ocupada normalmente, com os mesmos limites de região e modalidade deste termo. Encerrada a locação, a isenção termina automaticamente e a divulgação poderá ser encerrada, podendo a clínica contratar a permanência no guia nas condições comerciais vigentes na ocasião.\n'
             : '',
           clausulaPagamento: isenta
-            ? 'Não há mensalidade nem plano anual a pagar enquanto vigorar a isenção vinculada à locação da Ácrus com a Áurea Laser Locação. Encerrada a locação, eventual permanência no guia dependerá de contratação nas condições vigentes.'
+            ? 'Não há mensalidade nem plano anual a pagar enquanto vigorar a isenção decorrente da parceria comercial com a Áurea Laser Locação e da locação da Ácrus. Encerrada a locação, eventual permanência no guia dependerá de contratação nas condições vigentes.'
             : 'O pagamento é antecipado e a página será publicada após a confirmação da primeira mensalidade ou do plano anual.',
           clausulaValidacao: isenta
-            ? 'Este termo não depende de assinatura eletrônica. A divulgação isenta é validada pela vigência da locação do equipamento Ácrus com a Áurea Laser Locação. O recebimento deste termo e a manutenção da locação formalizam a concordância da CONTRATANTE com as condições estabelecidas.'
+            ? 'Este termo não depende de assinatura eletrônica. A divulgação isenta, decorrente da parceria comercial com a Áurea Laser Locação, é validada pela vigência da locação do equipamento Ácrus. O recebimento deste termo e a manutenção da locação formalizam a concordância da CONTRATANTE com as condições estabelecidas.'
             : 'Este termo não depende de assinatura eletrônica. A contratação é validada mediante o pagamento da primeira parcela da mensalidade ou do valor total do plano anual à vista. O pagamento, após o recebimento deste termo, formaliza a contratação e representa a concordância da CONTRATANTE com as condições estabelecidas.',
         };
         const payload = base64url(JSON.stringify(dados));
@@ -338,7 +338,7 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
           'Modalidade(s): ' + dados.modalidades + ' | Vaga: ' + dados.vaga + ' vaga\n' +
           'Você pode visualizar e baixar o PDF do termo neste link: ' + link + '\n' +
           (isenta
-            ? 'Condição: Isento enquanto durar a locação da Ácrus com a Áurea Laser, sem necessidade de assinatura eletrônica.'
+            ? 'Condição: Isento pela parceria comercial com a Áurea Laser Locação, enquanto durar a locação da Ácrus, sem necessidade de assinatura eletrônica.'
             : 'A contratação é validada mediante o pagamento da primeira parcela ou do valor total à vista, sem necessidade de assinatura eletrônica.');
         let whats = $('whatsapp-cliente').value.replace(/\D/g, '');
         if (whats.length === 10 || whats.length === 11) whats = '55' + whats;

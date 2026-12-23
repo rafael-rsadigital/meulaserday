@@ -29,6 +29,8 @@ A exclusividade refere-se à participação de clínicas da mesma modalidade den
 
 ## 3. PREÇO E CONDIÇÕES COMERCIAIS
 
+Condição de preço: {condicaoPreco}
+
 Valor da contratação:
 
 - Mensalidade: R$ {valorMensal}
