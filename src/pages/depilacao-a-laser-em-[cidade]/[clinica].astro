@@ -366,7 +366,7 @@ const schema = {
           )}
         </div>
 
-        <figure class={c.fotoDestaque.largura <= 200 ? 'hero-photo hero-photo-pequena lp-photo' : 'hero-photo lp-photo'}>
+        <figure class={c.fotoDestaque.largura <= 200 ? 'hero-photo hero-photo-pequena lp-photo' : c.slug === 'graziellediniz' ? 'hero-photo hero-photo-retrato lp-photo' : 'hero-photo lp-photo'}>
           <img
             src={c.fotoDestaque.src}
             alt={c.fotoDestaque.alt}
