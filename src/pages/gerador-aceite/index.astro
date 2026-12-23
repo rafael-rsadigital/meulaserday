@@ -107,6 +107,7 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
             <select id="vaga">
               <option value="1ª">1ª vaga</option>
               <option value="2ª">2ª vaga</option>
+              <option value="1ª e 2ª">1ª e 2ª vagas (as duas)</option>
             </select>
           </div>
           <div>
@@ -118,6 +119,7 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
             </select>
           </div>
         </div>
+        <p class="apoio" id="apoio-duas-vagas" style="margin-top:8px" hidden>Compra das 2 vagas da modalidade na região: preço somado, sem desconto, R$ 108,00/mês (R$ 39,00 + R$ 69,00) ou R$ 1.080,00/ano à vista. Modalidade adicional: R$ 29,00 uma vez só, mesmo com as duas vagas.</p>
         <label for="condicao-preco">Condição de preço</label>
         <select id="condicao-preco">
           <option value="paga" selected>Paga</option>
@@ -209,6 +211,17 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
         }
       }
       $('condicao-preco').addEventListener('change', atualizarCondicaoPreco);
+
+      function atualizarVaga() {
+        const duas = $('vaga').value === '1ª e 2ª';
+        $('apoio-duas-vagas').hidden = !duas;
+        if (duas && $('condicao-preco').value !== 'isenta-aurea') {
+          $('valor-mensal').value = '108,00';
+          $('valor-anual').value = '1.080,00';
+          if (!$('valor-adicional').value.trim()) $('valor-adicional').value = '29,00';
+        }
+      }
+      $('vaga').addEventListener('change', atualizarVaga);
 
       let dadosGerados = null;
       function preencherTermo() {
@@ -319,6 +332,9 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
           valorAnual: isenta ? '0,00 (Isento)' : $('valor-anual').value.trim(),
           valorAdicional: isenta ? '0,00 (Isento)' : ($('valor-adicional').value.trim() || 'não contratado'),
           vencimento: isenta ? 'não se aplica durante a isenção' : $('vencimento').value,
+          clausulaDuasVagas: $('vaga').value === '1ª e 2ª'
+            ? '\nContratação das duas vagas: a CONTRATANTE contrata a 1ª e a 2ª vagas da(s) modalidade(s) indicada(s) na região, ocupando integralmente o limite de duas clínicas da mesma modalidade previsto neste termo, respeitados o raio e a distância mínima estabelecidos. O preço é a soma dos valores das duas vagas, sem desconto pela contratação conjunta: R$ 108,00 mensais (R$ 39,00 da 1ª vaga + R$ 69,00 da 2ª vaga) ou R$ 1.080,00 no plano anual à vista, salvo condição de isenção registrada neste termo. A modalidade adicional, quando contratada, é cobrada uma única vez, no valor de R$ 29,00 mensais ou o correspondente anual registrado, ainda que a CONTRATANTE ocupe as duas vagas. Se a CONTRATANTE cancelar uma das vagas, a vaga cancelada será liberada e poderá ser oferecida a outra clínica nas condições vigentes, sem preferência de retomada pela CONTRATANTE; a vaga remanescente seguirá nas condições então vigentes para uma única vaga.\n'
+            : '',
           clausulaIsencao: isenta
             ? '\nCondição especial de isenção — parceria comercial com a Áurea Laser Locação: em razão da parceria comercial mantida entre o guia MeuLaserDay, operado pela RSA Digital Consultoria, e a Áurea Laser Locação, a CONTRATANTE está isenta dos valores acima enquanto durar a locação do equipamento Ácrus contratada com a Áurea Laser Locação. A isenção é um benefício vinculado a essa parceria e à vigência da locação, não gerando direito adquirido à gratuidade. Durante a isenção, a vaga contratada fica ocupada normalmente, com os mesmos limites de região e modalidade deste termo. Encerrada a locação, a isenção termina automaticamente e a divulgação poderá ser encerrada, podendo a clínica contratar a permanência no guia nas condições comerciais vigentes na ocasião.\n'
             : '',
@@ -335,7 +351,7 @@ const titulo = 'Gerador do termo de adesão | MeuLaserDay';
         dadosGerados = dados;
         $('link').value = link;
         const mensagem = 'Olá! Segue o termo de adesão do guia MeuLaserDay para ' + dados.nome + '.\n' +
-          'Modalidade(s): ' + dados.modalidades + ' | Vaga: ' + dados.vaga + ' vaga\n' +
+          'Modalidade(s): ' + dados.modalidades + ' | Vaga: ' + dados.vaga + (dados.vaga === '1ª e 2ª' ? ' vagas' : ' vaga') + '\n' +
           'Você pode visualizar e baixar o PDF do termo neste link: ' + link + '\n' +
           (isenta
             ? 'Condição: Isento pela parceria comercial com a Áurea Laser Locação, enquanto durar a locação da Ácrus, sem necessidade de assinatura eletrônica.'

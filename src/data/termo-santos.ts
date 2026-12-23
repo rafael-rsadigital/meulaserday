@@ -24,6 +24,7 @@ Cada modalidade de Laser Day possui vagas independentes, limitadas a duas clíni
 Para esta contratação, será considerado um raio de {raio} km, com distância mínima de {distanciaMinima} km entre clínicas participantes da mesma modalidade, considerando a distância em linha reta.
 
 A vaga contratada é pessoal e intransferível.
+{clausulaDuasVagas}
 
 A exclusividade refere-se à participação de clínicas da mesma modalidade dentro do MeuLaserDay, respeitados os limites estabelecidos neste termo.
 
