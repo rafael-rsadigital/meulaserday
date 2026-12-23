@@ -751,6 +751,164 @@ export interface Cidade {
   faqLocal?: FaqItem[];
 }
 
+
+interface ConteudoGuiaCidade {
+  nome: string;
+  prep: 'em' | 'no';
+  laserDay: string[];
+  regioesIntro: string;
+  regioes: { titulo: string; texto: string }[];
+  participacao: string;
+}
+
+const secoesGuiaCidade = (c: ConteudoGuiaCidade): SecaoGuiaCidade[] => [
+  {
+    titulo: `Laser Day ${c.prep} ${c.nome}: datas e oportunidades`,
+    paragrafos: c.laserDay,
+  },
+  {
+    titulo: 'Clínicas por região: onde encontrar depilação a laser',
+    paragrafos: [c.regioesIntro],
+    itens: c.regioes,
+  },
+  {
+    titulo: 'Como participar do guia MeuLaserDay',
+    paragrafos: [
+      c.participacao,
+      'A clínica participante ganha uma página própria no guia para divulgar o seu Laser Day, com apresentação, fotos, endereço, mapa, próximas datas e botão de WhatsApp, além de aparecer nesta página da cidade. O link da página pode ser compartilhado nas redes sociais e enviado diretamente às clientes.',
+    ],
+    linkFinal: { rotulo: 'Conheça as condições para divulgar seu Laser Day no guia', href: '/para-clinicas/' },
+  },
+  {
+    titulo: 'Depilação a laser: o essencial antes de agendar',
+    paragrafos: [
+      'A depilação a laser emite uma luz absorvida pelo pigmento do pelo, que chega até a raiz e enfraquece o crescimento ao longo das sessões. Como nem todo pelo está na mesma fase ao mesmo tempo, o tratamento é progressivo e feito em sessões espaçadas, definidas na avaliação de cada pessoa.',
+      'Axilas, virilha, pernas, buço, barba e costas estão entre as áreas mais procuradas. Antes da sessão, a orientação mais comum é não arrancar o pelo pela raiz nos dias anteriores, proteger a pele do sol e avisar sobre medicamentos e produtos em uso. Áreas, valores e preparo exato são confirmados pela clínica no agendamento.',
+    ],
+    linkFinal: { rotulo: 'Leia o conteúdo completo sobre depilação a laser no blog do guia', href: '/blog/depilacao-a-laser/' },
+  },
+];
+
+const faqGuiaCidade = (c: ConteudoGuiaCidade, regioes: string): FaqItem[] => [
+  {
+    pergunta: `Onde encontrar as próximas datas de Laser Day ${c.prep} ${c.nome}?`,
+    resposta: `As próximas datas são divulgadas nesta página e na página de cada clínica participante do guia, com bairro, endereço e WhatsApp. Clínicas com atendimento semanal são identificadas como Laser Day Semanal.`,
+  },
+  {
+    pergunta: 'Qual é a diferença entre Laser Day e atendimento semanal?',
+    resposta:
+      'No Laser Day, a clínica concentra os atendimentos de depilação a laser em datas programadas, com horários agendados para aquele dia. No atendimento semanal, a agenda fica aberta em mais dias da semana. A diferença prática é a agenda: em data de Laser Day, vale reservar com antecedência.',
+  },
+  {
+    pergunta: 'Como agendar um horário em uma clínica participante?',
+    resposta:
+      'Abra a página da clínica aqui do guia e chame no WhatsApp. É a clínica quem confirma data ou horário, áreas atendidas e valores.',
+  },
+  {
+    pergunta: 'Os valores e as condições são iguais em todas as clínicas?',
+    resposta:
+      'Não. Valores, pacotes de sessões e formas de pagamento são definidos por cada clínica. O guia apresenta as opções da cidade para você comparar e confirmar as condições diretamente com a clínica escolhida.',
+  },
+  {
+    pergunta: 'Como encontrar uma clínica de depilação a laser perto do meu bairro?',
+    resposta: `Nesta página, as clínicas participantes ${c.prep} ${c.nome} são apresentadas por bairro e região: ${regioes}. Na página de cada uma você confere endereço, mapa e WhatsApp antes de agendar.`,
+  },
+  {
+    pergunta: 'Como uma clínica pode participar do MeuLaserDay?',
+    resposta:
+      'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Como a participação é limitada a 2 clínicas por região, a disponibilidade é analisada pela localização onde você atende.',
+  },
+];
+
+const conteudoSantos: ConteudoGuiaCidade = {
+  nome: 'Santos',
+  prep: 'em',
+  laserDay: [
+    'O Laser Day é o dia que a clínica reserva para concentrar os atendimentos de depilação a laser, com horários agendados. Algumas clínicas trabalham assim, em datas programadas ao longo do mês. Outras oferecem atendimento semanal, com agenda aberta em mais dias. As duas formas aparecem no guia, identificadas na página de cada clínica.',
+    'As próximas datas de Laser Day em Santos são divulgadas nesta página e na página de cada clínica participante, junto do bairro, do endereço e do WhatsApp. Como os horários de um Laser Day são limitados ao dia do evento, quem tem interesse em uma data específica deve entrar em contato com antecedência para confirmar disponibilidade, áreas atendidas e condições.',
+    'Valores, pacotes de sessões e formas de pagamento são definidos por cada clínica e confirmados diretamente com ela no agendamento. O guia reúne as informações para você comparar as opções da sua região antes de chamar no WhatsApp.',
+  ],
+  regioesIntro:
+    'Em Santos, a referência de endereço costuma ser o bairro e o canal mais próximo. A região onde a clínica fica pesa na rotina de quem fará sessões ao longo de meses, por isso o guia apresenta as clínicas participantes por bairro e região, sem transformar a cidade inteira em uma lista única.',
+  regioes: [
+    { titulo: 'Orla e zona intermediária', texto: 'José Menino, Pompéia, Gonzaga, Boqueirão, Embaré, Aparecida e Ponta da Praia formam a faixa da orla. Campo Grande, Marapé, Vila Belmiro, Encruzilhada e Macuco ficam logo atrás dela e concentram parte importante da rotina de comércio e serviços da área insular.' },
+    { titulo: 'Centro Histórico', texto: 'Centro, Valongo, Paquetá, Vila Nova e Vila Mathias reúnem a área histórica, administrativa e portuária. Para quem trabalha ou resolve a rotina no Centro, a proximidade pode pesar mais do que a distância até a orla.' },
+    { titulo: 'Zona Noroeste', texto: 'Areia Branca, Castelo, Santa Maria, Rádio Clube, Saboó e São Manoel formam uma região residencial com comércio e serviços próprios. Quem mora ali tende a comparar primeiro as opções do próprio entorno.' },
+    { titulo: 'Morros', texto: 'Monte Serrat, Nova Cintra, Vila Progresso e os demais bairros dos morros têm acessos e rotina diferentes da parte plana da ilha. O endereço exato e o trajeto até a clínica fazem diferença na escolha.' },
+    { titulo: 'Área Continental', texto: 'Caruara, Monte Cabrão e os outros bairros continentais ficam separados da área insular e têm deslocamento próprio. Por isso, a apresentação por região evita comparar como equivalentes clínicas que atendem rotinas muito diferentes.' },
+  ],
+  participacao:
+    'O Meu Laser Day trabalha com limite de 2 clínicas por região. Em Santos, a participação é analisada pela localização da clínica, considerando a diferença entre orla, zona intermediária, Centro, Zona Noroeste, Morros e Área Continental. O objetivo é não concentrar clínicas concorrentes na mesma área e dar espaço real de divulgação para cada participante.',
+};
+
+const conteudoGuaruja: ConteudoGuiaCidade = {
+  nome: 'Guarujá',
+  prep: 'no',
+  laserDay: [
+    'O Laser Day é o dia que a clínica reserva para concentrar os atendimentos de depilação a laser, com horários agendados. Algumas clínicas trabalham assim, em datas programadas ao longo do mês. Outras oferecem atendimento semanal, com agenda aberta em mais dias. As duas formas aparecem no guia, identificadas na página de cada clínica.',
+    'As próximas datas de Laser Day no Guarujá são divulgadas nesta página e na página de cada clínica participante, junto do bairro, do endereço e do WhatsApp. Como os horários de um Laser Day são limitados ao dia do evento, quem tem interesse em uma data específica deve entrar em contato com antecedência para confirmar disponibilidade, áreas atendidas e condições.',
+    'Valores, pacotes de sessões e formas de pagamento são definidos por cada clínica e confirmados diretamente com ela no agendamento. O guia reúne as informações para você comparar as opções da sua região antes de chamar no WhatsApp.',
+  ],
+  regioesIntro:
+    'No Guarujá, bairro e região mudam bastante o deslocamento. Orla, bairros internos e Vicente de Carvalho funcionam como rotinas diferentes, por isso o guia apresenta as clínicas participantes pela localização, e não apenas pelo nome da cidade.',
+  regioes: [
+    { titulo: 'Enseada, Pernambuco e Perequê', texto: 'A Enseada é a maior faixa de praia da cidade e reúne moradores, visitantes e serviços ao longo da orla. Pernambuco e Perequê ficam em outro trecho do município, com acesso e rotina próprios.' },
+    { titulo: 'Pitangueiras, Astúrias, Tombo e Guaiúba', texto: 'Pitangueiras concentra comércio e movimento na região central da orla. Astúrias, Tombo e Guaiúba formam trechos próximos, mas cada bairro tem seu entorno residencial e sua forma de acesso.' },
+    { titulo: 'Jardim Helena Maria e bairros internos', texto: 'Jardim Helena Maria, Santa Rosa, Santo Antônio, Jardim Primavera e Morrinhos ficam fora da faixa imediata da praia e atendem principalmente à rotina de quem mora na cidade durante todo o ano.' },
+    { titulo: 'Vicente de Carvalho', texto: 'O distrito de Vicente de Carvalho tem centro comercial próprio e bairros como Sítio Paecara, Jardim Boa Esperança, Conceiçãozinha e Vila Áurea. Para quem mora ou trabalha ali, ele funciona como uma região separada do restante do Guarujá.' },
+  ],
+  participacao:
+    'O Meu Laser Day trabalha com limite de 2 clínicas por região. No Guarujá, a participação é analisada pela localização da clínica, porque Enseada, Pitangueiras, bairros internos e Vicente de Carvalho atendem rotinas diferentes. O objetivo é não concentrar clínicas concorrentes na mesma área e dar espaço real de divulgação para cada participante.',
+};
+
+const conteudoBertioga: ConteudoGuiaCidade = {
+  nome: 'Bertioga',
+  prep: 'em',
+  laserDay: [
+    'O Laser Day é o dia que a clínica reserva para concentrar os atendimentos de depilação a laser, com horários agendados. Algumas clínicas trabalham assim, em datas programadas ao longo do mês. Outras oferecem atendimento semanal, com agenda aberta em mais dias. As duas formas aparecem no guia, identificadas na página de cada clínica.',
+    'As próximas datas de Laser Day em Bertioga são divulgadas nesta página e na página de cada clínica participante, junto do bairro, do endereço e do WhatsApp. Em uma cidade espalhada ao longo da costa, confirmar a região da clínica antes de reservar evita deslocamento desnecessário no dia do atendimento.',
+    'Valores, pacotes de sessões e formas de pagamento são definidos por cada clínica e confirmados diretamente com ela no agendamento. O guia reúne as informações para você comparar as opções da sua região antes de chamar no WhatsApp.',
+  ],
+  regioesIntro:
+    'Bertioga se distribui ao longo da costa, e bairros que parecem próximos no nome da cidade podem exigir deslocamentos bem diferentes. Por isso, o guia apresenta as clínicas participantes por bairro e trecho do município.',
+  regioes: [
+    { titulo: 'Centro e Enseada', texto: 'Centro e Enseada concentram comércio, serviços e parte importante da rotina administrativa e turística de Bertioga. É a referência mais imediata para quem está na área central.' },
+    { titulo: 'Indaiá e Vista Linda', texto: 'Indaiá e Vista Linda ficam em outro trecho da orla, com entorno residencial e de segunda residência. A proximidade com a praia e com a avenida principal orienta a escolha de quem mora ou passa temporada ali.' },
+    { titulo: 'São Lourenço e Riviera', texto: 'São Lourenço e a Riviera de São Lourenço formam uma região própria, afastada do Centro e com rotina ligada a moradores, condomínios e veraneio.' },
+    { titulo: 'Guaratuba e Boraceia', texto: 'Guaratuba e Boraceia ficam no trecho mais afastado do município. Para quem está ali, a distância até o Centro pesa na decisão e torna a localização da clínica ainda mais importante.' },
+  ],
+  participacao:
+    'O Meu Laser Day trabalha com limite de 2 clínicas por região. Em Bertioga, a participação é analisada pela localização da clínica ao longo da costa, e não pelo município inteiro. O objetivo é não concentrar clínicas concorrentes no mesmo trecho e dar espaço real de divulgação para cada participante.',
+};
+
+// Conteúdo editorial das cidades que já têm clínica no guia. Os cards
+// "No guia" continuam vindo dos dados reais das clínicas; este bloco só
+// acrescenta mercado, regiões, participação e FAQ ao redor deles.
+const editorialCidadesComClinica: Record<string, Partial<Cidade>> = {
+  santos: {
+    mercadoTitulo: 'O mercado de depilação a laser em Santos',
+    mercado: [
+      'Santos tem população estimada em 429.528 pessoas pelo IBGE e uma organização urbana bem marcada. A maior parte da rotina acontece na área insular, dividida entre orla e zona intermediária, Centro Histórico, Zona Noroeste e Morros, enquanto a Área Continental fica separada por canais e tem deslocamento próprio. Quem procura depilação a laser em Santos costuma partir do bairro, do canal de referência e do trajeto que já faz para trabalhar, estudar ou resolver a rotina.',
+      'Essa divisão também aparece na oferta de estética. A faixa da orla e os bairros logo atrás dela, como Campo Grande, Marapé e Vila Belmiro, concentram comércio e serviços voltados tanto a moradores quanto a visitantes. Centro, Zona Noroeste e Morros atendem rotinas mais locais, e a Área Continental não se confunde com a parte insular. Comparar clínicas só pelo nome da cidade esconde essas diferenças.',
+      'É com esse recorte que o Meu Laser Day organiza Santos: as clínicas participantes são apresentadas por bairro e região, cada uma com página própria, endereço, mapa, datas do Laser Day ou atendimento semanal e WhatsApp. Para quem procura, fica mais fácil encontrar uma opção compatível com a própria rotina. Para a clínica, a divulgação é local, sem disputar atenção numa lista genérica.',
+    ],
+    secoesGuia: secoesGuiaCidade(conteudoSantos),
+    faqTitulo: 'Dúvidas sobre depilação a laser e Laser Day em Santos',
+    faqLocal: faqGuiaCidade(conteudoSantos, 'orla e zona intermediária, Centro Histórico, Zona Noroeste, Morros e Área Continental'),
+  },
+  guaruja: {
+    mercadoTitulo: 'O mercado de depilação a laser no Guarujá',
+    mercado: [
+      'O Guarujá tem população estimada em 294.780 pessoas pelo IBGE e reúne realidades bem diferentes dentro do mesmo município. A orla vai de Guaiúba e Tombo a Pitangueiras, Astúrias, Enseada, Pernambuco e Perequê. Fora da faixa da praia, bairros como Jardim Helena Maria, Santa Rosa e Morrinhos sustentam a rotina de moradores durante todo o ano. Vicente de Carvalho, por sua vez, tem centro comercial próprio e funciona como uma região separada.',
+      'Essa geografia muda a procura por depilação a laser. Quem mora na Enseada, trabalha em Pitangueiras ou vive em Vicente de Carvalho não necessariamente compara as mesmas clínicas, porque o deslocamento e a rotina são diferentes. A sazonalidade turística também influencia a agenda em alguns trechos da orla, enquanto os bairros internos e Vicente de Carvalho mantêm demanda mais ligada ao morador.',
+      'É com esse recorte que o Meu Laser Day organiza o Guarujá: as clínicas participantes são apresentadas por bairro e região, cada uma com página própria, endereço, mapa, datas do Laser Day ou atendimento semanal e WhatsApp. Para quem procura, a escolha começa pela região onde a rotina acontece. Para a clínica, a divulgação é local, sem disputar atenção numa lista genérica da cidade inteira.',
+    ],
+    secoesGuia: secoesGuiaCidade(conteudoGuaruja),
+    faqTitulo: 'Dúvidas sobre depilação a laser e Laser Day no Guarujá',
+    faqLocal: faqGuiaCidade(conteudoGuaruja, 'Enseada e Perequê, Pitangueiras e Astúrias, bairros internos e Vicente de Carvalho'),
+  },
+};
+
 const cidadesComClinica: Cidade[] = Array.from(
   new Map(
     clinicas.map((c) => [
@@ -762,6 +920,7 @@ const cidadesComClinica: Cidade[] = Array.from(
         bairros: Array.from(
           new Set(clinicas.filter((x) => x.cidadeSlug === c.cidadeSlug).map((x) => x.bairro)),
         ),
+        ...editorialCidadesComClinica[c.cidadeSlug],
       },
     ]),
   ).values(),
@@ -779,44 +938,15 @@ const cidadesSemClinicaAinda: Cidade[] = [
     estado: 'SP',
     bairros: ['Centro', 'Enseada', 'Indaiá', 'Vista Linda', 'São Lourenço', 'Riviera de São Lourenço', 'Guaratuba', 'Boraceia'],
     semClinicaAinda: true,
-    mercadoTitulo: 'O mercado de estética em Bertioga',
+    mercadoTitulo: 'O mercado de depilação a laser em Bertioga',
     mercado: [
       'Bertioga é município turístico da Baixada Santista, com população estimada em 67.941 pessoas pelo IBGE e 33 km de praias. A cidade se espalha ao longo da costa: Centro e Enseada concentram comércio e serviços, enquanto Indaiá, Vista Linda, São Lourenço, Riviera de São Lourenço, Guaratuba e Boraceia ficam em trechos bem diferentes do município. Para quem procura depilação a laser, a distância entre um bairro e outro pesa tanto quanto o preço.',
-      'Outra característica local é a sazonalidade. Bertioga recebe muita gente de segunda residência e veraneio, então a procura por estética muda ao longo do ano: morador mantém rotina o ano todo e quem passa temporada concentra cuidado antes e durante os meses de praia. Para a clínica que trabalha com Laser Day, isso pede data divulgada com antecedência e agenda organizada, porque o aparelho costuma ficar poucos dias e os horários do dia fecham rápido.',
+      'Outra característica local é a sazonalidade. Bertioga recebe muita gente de segunda residência e veraneio, então a procura por estética muda ao longo do ano: morador mantém rotina o ano todo e quem passa temporada concentra cuidado antes e durante os meses de praia. Para a clínica que trabalha com Laser Day, isso pede data divulgada com antecedência e agenda organizada, porque os horários de uma data programada são limitados e podem fechar antes do dia do atendimento.',
       'É nesse cenário que o guia entra: em vez de a clínica disputar atenção numa lista genérica, ela ganha página própria com bairro, endereço, mapa, datas do Laser Day e WhatsApp, num guia que limita a participação a 2 clínicas por região.',
     ],
-    faqLocal: [
-      {
-        pergunta: 'Onde fazer depilação a laser em Bertioga?',
-        resposta:
-          'Nesta página do guia, as clínicas participantes em Bertioga são apresentadas por bairro e região, com endereço, mapa, datas do Laser Day e WhatsApp. O agendamento é direto com a clínica.',
-      },
-      {
-        pergunta: 'Sou clínica em Bertioga. Como divulgo meu Laser Day?',
-        resposta:
-          'Chame o guia no WhatsApp (12) 98805-2097 e informe o endereço da clínica. Explicamos as condições de participação, porque o guia trabalha com limite de 2 clínicas por região.',
-      },
-      {
-        pergunta: 'Quais regiões de Bertioga o guia considera?',
-        resposta:
-          'O guia considera a distribuição da cidade ao longo da costa: Centro, Enseada, Indaiá, Vista Linda, São Lourenço, Riviera de São Lourenço, Guaratuba e Boraceia são regiões bem diferentes entre si, e a participação é analisada pela localização da clínica.',
-      },
-      {
-        pergunta: 'Como funciona a depilação a laser?',
-        resposta:
-          'A luz do laser atinge a estrutura do pelo e o crescimento vai diminuindo ao longo das sessões. É tratamento progressivo: o pelo que está em outra fase do ciclo aparece depois, por isso o resultado vem com a sequência de sessões, não de uma vez só.',
-      },
-      {
-        pergunta: 'Como me preparar para a sessão?',
-        resposta:
-          'As orientações exatas vêm da clínica quando você agenda. Em geral: não arranque o pelo pela raiz nos dias antes, proteja a pele do sol, principalmente em cidade de praia, e conte se usa algum medicamento ou produto na região.',
-      },
-      {
-        pergunta: 'Como agendar depilação a laser em Bertioga?',
-        resposta:
-          'Abra a página da clínica aqui do guia e chame no WhatsApp. É a clínica quem confirma data ou horário, áreas e valores.',
-      },
-    ],
+    secoesGuia: secoesGuiaCidade(conteudoBertioga),
+    faqTitulo: 'Dúvidas sobre depilação a laser e Laser Day em Bertioga',
+    faqLocal: faqGuiaCidade(conteudoBertioga, 'Centro e Enseada, Indaiá e Vista Linda, São Lourenço e Riviera, Guaratuba e Boraceia'),
   },
   {
     slug: 'sao-jose-dos-campos',
